@@ -58,17 +58,17 @@ if (typeof document !== 'undefined' && !document.querySelector('meta[name="robot
 
 function DiagnosticLanding({ onStart }: { onStart: () => void }) {
   return (
-    <main className="flex min-h-[100dvh] w-full items-center justify-center bg-[#08090d] px-5 py-10 text-white">
-      <div className="mx-auto flex w-full max-w-2xl flex-col items-center text-center">
-        <p className="mb-5 text-xs font-medium uppercase tracking-[0.24em] text-white/45">ECOSS LEAD</p>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Conversemos sobre tus ventas</h1>
-        <p className="mt-4 max-w-lg text-sm leading-7 text-white/60 sm:text-base">
-          Soy Fernanda. Te haré unas preguntas para conocer cómo vendes por WhatsApp y detectar oportunidades de mejora.
+    <main className="zite-landing flex min-h-[100dvh] w-full items-center justify-center px-5 py-10">
+      <div className="mx-auto flex w-full max-w-2xl flex-col items-start text-left">
+        <p className="zite-eyebrow mb-5">Diagnóstico · Ventas por WhatsApp</p>
+        <h1 className="zite-display text-4xl font-semibold sm:text-5xl">Te mostraré qué puede estar frenando tus ventas <span className="zite-accent">online</span>.</h1>
+        <p className="mt-5 max-w-xl text-base leading-relaxed sm:text-lg">
+          En Ecoss Lead ayudamos a negocios que venden productos físicos por internet. Fernanda te hará algunas preguntas para comprender tu proceso comercial y preparar un diagnóstico inicial.
         </p>
         <button
           type="button"
           onClick={onStart}
-          className="mt-10 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#1717a8] px-7 py-3 text-sm font-medium text-white transition-colors hover:bg-[#2424c5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#08090d]"
+          className="zite-primary-button mt-10 inline-flex min-h-12 items-center gap-3 px-7 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
         >
           Iniciar mi diagnóstico
           <Send className="h-4 w-4" aria-hidden="true" />
@@ -87,27 +87,27 @@ function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
   const activeQuestion = step >= 0 && step < QUESTIONS.length ? QUESTIONS[step] : null;
 
   return (
-    <section className="flex h-[100dvh] min-h-0 w-full flex-col bg-[#08090d] text-white">
-      <header className="flex shrink-0 items-center gap-3 border-b border-white/10 px-4 py-3 sm:px-6">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1717a8] text-white">
+    <section className="zite-chat-shell flex h-[100dvh] min-h-0 w-full flex-col">
+      <header className="zite-chat-header flex shrink-0 items-center gap-3 border-b px-4 py-3 sm:px-6">
+        <span className="zite-chat-avatar flex h-9 w-9 items-center justify-center rounded-full">
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-medium leading-tight">Fernanda</p>
-          <p className="text-xs text-white/45">Ecoss Lead</p>
+          <p className="text-sm font-semibold leading-tight">Fernanda</p>
+          <p className="text-xs opacity-70">Asistente virtual · Ecoss Lead</p>
         </div>
-        <span className="flex items-center gap-1.5 text-xs text-white/45">
+        <span className="zite-online flex items-center gap-1.5 text-xs">
           <span className="h-2 w-2 rounded-full bg-emerald-500" /> En línea
         </span>
       </header>
 
-      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-8">
+      <div className="zite-chat-scroll flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-8">
         <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6">
           <div className="flex max-w-[88%] items-end gap-2 self-start">
-            <span className="mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+            <span className="zite-chat-avatar mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full">
               <MessageCircle className="h-3.5 w-3.5" />
             </span>
-            <div className="rounded-2xl rounded-bl-sm border border-white/10 bg-[#17181f] px-4 py-3 text-sm leading-relaxed text-white/90">
+            <div className="zite-assistant-bubble rounded-2xl rounded-bl-sm border px-4 py-3 text-sm leading-relaxed">
               ¡Hola! Soy Fernanda, asistente de Ecoss Lead. Voy a hacerte unas preguntas para conocer cómo funciona tu proceso de ventas por WhatsApp.
               <p className="mt-2 font-medium text-white">¿Comenzamos?</p>
             </div>
@@ -118,7 +118,7 @@ function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
               <button
                 type="button"
                 onClick={onStart}
-                className="rounded-full bg-[#1717a8] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#2424c5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                className="zite-primary-button rounded-full px-5 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2"
               >
                 Sí, comencemos
               </button>
@@ -127,10 +127,10 @@ function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
 
           {QUESTIONS.slice(0, Math.max(0, step)).map((question, index) => (
             <div key={question.key} className="space-y-2">
-              <div className="max-w-[88%] rounded-2xl rounded-bl-sm border border-white/10 bg-[#17181f] px-4 py-3 text-sm leading-relaxed text-white/90">
+              <div className="zite-assistant-bubble max-w-[88%] rounded-2xl rounded-bl-sm border px-4 py-3 text-sm leading-relaxed">
                 {question.title}
               </div>
-              <div className="max-w-[82%] self-end rounded-2xl rounded-br-sm bg-primary px-4 py-3 text-sm text-primary-foreground shadow-sm">
+              <div className="zite-user-bubble max-w-[82%] self-end rounded-2xl rounded-br-sm px-4 py-3 text-sm shadow-sm">
                 {answers[question.key]}
               </div>
             </div>
@@ -142,7 +142,7 @@ function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
                 <span className="mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
                   <MessageCircle className="h-3.5 w-3.5" />
                 </span>
-                <div className="rounded-2xl rounded-bl-sm border bg-card px-4 py-3 text-sm leading-relaxed shadow-sm">
+                <div className="zite-assistant-bubble rounded-2xl rounded-bl-sm border px-4 py-3 text-sm leading-relaxed">
 {activeQuestion.title}
                 </div>
               </div>
@@ -152,7 +152,7 @@ function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
                     key={option}
                     type="button"
                     onClick={() => onSelect(option)}
-                    className="rounded-full border border-white/15 bg-[#111219] px-4 py-2.5 text-left text-sm font-medium text-white/85 transition-colors hover:border-blue-500 hover:bg-[#1717a8] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                    className="zite-option-chip rounded-xl border px-4 py-2.5 text-left text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2"
                   >
                     {option}
                   </button>
@@ -161,7 +161,7 @@ function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
             </div>
           )}
 
-          <div className="mt-auto pt-5 text-center text-xs text-white/35">
+          <div className="zite-chat-hint mt-auto pt-5 text-center text-xs">
             Puedes responder seleccionando una opción.
           </div>
         </div>
