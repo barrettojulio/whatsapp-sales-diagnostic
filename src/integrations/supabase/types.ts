@@ -131,6 +131,7 @@ export type Database = {
           numero: number
           origen: string | null
           plataforma_de_tienda: string | null
+          presupuesto_minimo_usd200: boolean | null
           problema_comercial_concreto: boolean | null
           proximo_seguimiento: string | null
           resumen_del_lead: string | null
@@ -173,6 +174,7 @@ export type Database = {
           numero?: never
           origen?: string | null
           plataforma_de_tienda?: string | null
+          presupuesto_minimo_usd200?: boolean | null
           problema_comercial_concreto?: boolean | null
           proximo_seguimiento?: string | null
           resumen_del_lead?: string | null
@@ -214,6 +216,7 @@ export type Database = {
           numero?: never
           origen?: string | null
           plataforma_de_tienda?: string | null
+          presupuesto_minimo_usd200?: boolean | null
           problema_comercial_concreto?: boolean | null
           proximo_seguimiento?: string | null
           resumen_del_lead?: string | null
@@ -232,7 +235,7 @@ export type Database = {
         Row: {
           calificada: boolean | null
           criterio_autoridad_de_decision: boolean | null
-          criterio_disposicion_a_invertir: boolean | null
+          criterio_presupuesto_usd200: boolean | null
           criterio_problema_comercial: boolean | null
           criterio_sector_elegible: boolean | null
           criterio_urgencia: boolean | null
@@ -249,7 +252,7 @@ export type Database = {
         Insert: {
           calificada?: boolean | null
           criterio_autoridad_de_decision?: boolean | null
-          criterio_disposicion_a_invertir?: boolean | null
+          criterio_presupuesto_usd200?: boolean | null
           criterio_problema_comercial?: boolean | null
           criterio_sector_elegible?: boolean | null
           criterio_urgencia?: boolean | null
@@ -265,7 +268,7 @@ export type Database = {
         Update: {
           calificada?: boolean | null
           criterio_autoridad_de_decision?: boolean | null
-          criterio_disposicion_a_invertir?: boolean | null
+          criterio_presupuesto_usd200?: boolean | null
           criterio_problema_comercial?: boolean | null
           criterio_sector_elegible?: boolean | null
           criterio_urgencia?: boolean | null
