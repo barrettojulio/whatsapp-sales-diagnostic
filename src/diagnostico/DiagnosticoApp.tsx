@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Lightbulb, Loader2, MessageCircle, Package, RefreshCw } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Lightbulb, Loader2, MessageCircle, Package, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Progress } from '@/components/ui/progress';
 import QualifyChat, { type ChatResult } from './QualifyChat';
 import { QUESTIONS, type FieldKey } from './questions';
 import { Booking, DiagnosisResult, TIPS } from './Steps';
@@ -102,6 +101,18 @@ function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
             </div>
           </div>
 
+          {step === -1 && (
+            <div className="pl-9">
+              <button
+                type="button"
+                onClick={onStart}
+                className="rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                Sí, comencemos
+              </button>
+            </div>
+          )}
+
           {step >= 0 && (
             <div className="max-w-[82%] self-end rounded-2xl rounded-br-sm bg-primary px-4 py-3 text-sm text-primary-foreground shadow-sm">
               Sí, comencemos.
@@ -198,7 +209,6 @@ function Discard() {
 }
 
 const DISCARD_STEP = QUESTIONS.length + 1;
-const TOTAL = QUESTIONS.length;
 const CHAT_STEP = QUESTIONS.length + 5;
 const RESULT_STEP = QUESTIONS.length + 6;
 const BOOKING_STEP = QUESTIONS.length + 7;
@@ -249,14 +259,7 @@ export default function App() {
     advanceQuestion(step, v);
   };
 
-  const goNext = () => {
-    const question = QUESTIONS[step];
-    if (!question) return;
-    advanceQuestion(step, answers[question.key] ?? '');
-  };
-
   const inQuestions = step >= 0 && step < QUESTIONS.length;
-  const isLast = step === QUESTIONS.length - 1;
   const chatContext = [
     'CONTEXTO PREVIO DEL FORMULARIO:',
     ...QUESTIONS.map((q) => `${q.title} Respuesta: ${answers[q.key] ?? 'No respondida'}`),
