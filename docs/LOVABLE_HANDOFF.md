@@ -191,3 +191,14 @@ No marcar la migración como completada mientras exista una prueba crítica fall
 4. `deleteLead.functions.ts` debe probarse con referencias desde clientes, sesiones y actividad. Definir si la eliminación debe ser física o lógica y evitar huérfanos.
 5. Las funciones de diagnóstico son públicas y dependen del ID/token de sesión. Validar entropía, expiración, rate limiting y que ningún ID por sí solo permita leer o modificar sesiones ajenas.
 6. La tabla `actividad_leads` almacena relaciones como arreglo UUID. Verificar consistencia al agregar o eliminar leads y que el índice GIN exista.
+
+
+## Implementación de rutas y limpieza de pre-reservas
+
+- `src/routes/index.tsx` debe renderizar `src/diagnostico/DiagnosticoApp.tsx` como portada.
+- `src/routes/crm.tsx` renderiza `src/crm/CrmApp.tsx`, pero primero llama a `assertCrmAccess` en `beforeLoad`.
+- `src/lib/crm-auth.ts` exige que el correo autenticado sea exactamente `ecosslead@gmail.com` (comparación sin distinguir mayúsculas) y además que el usuario tenga rol Supabase `admin`. La protección se aplica también a cada función de servidor CRM mediante `requireCrmAdmin`; ocultar la ruta en el navegador no se considera seguridad.
+- Las pre-reservas nuevas vencen a los 15 minutos. El endpoint `/api/public/cleanup-holds` acepta GET/POST, exige `Authorization: Bearer <LOVABLE_CRON_SECRET>` y elimina únicamente eventos Google Calendar de tipo `ecoss-payment-hold` cuyo `holdExpiresAt` ya venció. Al confirmar un pago, el evento cambia a `ecoss-confirmed-diagnosis` y deja de ser elegible para limpieza.
+- Configurar `LOVABLE_CRON_SECRET` como secreto fuerte en Lovable Cloud y programar una invocación periódica del endpoint (por ejemplo, cada minuto). No incluir el secreto en la URL ni en el cliente.
+- La limpieza es idempotente: si un evento ya fue eliminado, no vuelve a aparecer como una pre-reserva activa. El endpoint devuelve el número de eventos eliminados.
+- Probar el endpoint sin token (401), con token inválido (401), con secreto no configurado (500), con pre-reserva vencida (eliminada) y con evento confirmado (conservado).
