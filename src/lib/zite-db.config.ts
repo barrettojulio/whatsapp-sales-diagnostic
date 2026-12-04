@@ -81,7 +81,7 @@ export const TABLES = {
    "calificada": "calificada",
    "criterioSectorElegible": "criterio_sector_elegible",
    "criterioProblemaComercial": "criterio_problema_comercial",
-   "criterioDisposicionAInvertir": "criterio_disposicion_a_invertir",
+   "criterioDisposicionAInvertir": "criterio_presupuesto_usd200",
    "criterioAutoridadDeDecision": "criterio_autoridad_de_decision",
    "criterioUrgencia": "criterio_urgencia",
    "leadAsociado": "lead_asociado_id"
