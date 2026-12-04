@@ -153,3 +153,41 @@ Antes de cualquier despliegue, devolver:
 - riesgos restantes y plan de migración de datos.
 
 No marcar la migración como completada mientras exista una prueba crítica fallida.
+
+
+## Mapa del código que Lovable debe conservar y validar
+
+### Diagnóstico conversacional
+- `src/lib/diagnostico/createSession.functions.ts`: crea sesión y estado inicial.
+- `src/lib/diagnostico/getSession.functions.ts`: recupera sesión y aplica expiración.
+- `src/lib/diagnostico/qualifyChat.functions.ts`: orquesta conversación, evaluación de criterios y resultado del diagnóstico.
+- `src/lib/diagnostico/saveLeadDetails.functions.ts`: persiste los tres datos de contacto y confirma el proceso.
+- `src/lib/diagnostico/submitDiagnostico.functions.ts`: crea lead/cliente, asocia la sesión y evita duplicados.
+- `src/lib/diagnostico/getSlots.functions.ts` y `bookSlot.functions.ts`: disponibilidad y reserva.
+
+### CRM
+- `src/lib/crm/listLeads.functions.ts`: listado y paginación de leads/clientes.
+- `src/lib/crm/listActivity.functions.ts`: historial de actividad.
+- `src/lib/crm/addActivity.functions.ts`: registro de actividad.
+- `src/lib/crm/updateLead.functions.ts`: edición de lead, cliente, etapa y evento Purchase.
+- `src/lib/crm/confirmPayment.functions.ts`: confirmación de pago y acciones relacionadas.
+- `src/lib/crm/getPendingBooking.functions.ts`: recuperación de reserva pendiente.
+- `src/lib/crm/deleteLead.functions.ts`: eliminación de lead.
+
+### Servicios compartidos
+- `src/lib/zite-db.server.ts`: adaptador de datos actual sobre Supabase; el nombre es legado y no implica dependencia del SDK Zite.
+- `src/lib/zite-db.config.ts`: mapa de nombres de dominio a tablas/columnas Supabase.
+- `src/lib/crm-auth.ts` y `src/integrations/supabase/auth-middleware.ts`: autorización del CRM.
+- `src/lib/fernanda-model.server.ts`: llamada a Haiku mediante AI Gateway.
+- `src/lib/gateway.server.ts`, `google-calendar.server.ts`, `email.server.ts`: conectores de Google.
+- `src/lib/zoom.server.ts`: reuniones Zoom.
+- `src/lib/calendar.server.ts`: lógica de calendario y disponibilidad.
+
+## Riesgos técnicos adicionales detectados
+
+1. `submitDiagnostico.functions.ts` realiza varios writes y compensaciones (rollback) para crear cliente, lead y asociar sesión. Revisar concurrencia: dos solicitudes simultáneas pueden superar una comprobación previa de duplicado. Preferir una transacción/RPC o una restricción única con operación idempotente, sin perder el comportamiento de recuperación.
+2. `updateLead.functions.ts` actualiza el lead/cliente y después envía Purchase a Stape y registra la actividad. Definir una estrategia de reintentos/idempotencia que no duplique el evento ni deje el estado de pago inconsistente cuando Stape no responde.
+3. `listLeads.functions.ts` carga leads y clientes por separado. Verificar límites de paginación y rendimiento con el volumen esperado; evitar descargar miles de registros innecesariamente.
+4. `deleteLead.functions.ts` debe probarse con referencias desde clientes, sesiones y actividad. Definir si la eliminación debe ser física o lógica y evitar huérfanos.
+5. Las funciones de diagnóstico son públicas y dependen del ID/token de sesión. Validar entropía, expiración, rate limiting y que ningún ID por sí solo permita leer o modificar sesiones ajenas.
+6. La tabla `actividad_leads` almacena relaciones como arreglo UUID. Verificar consistencia al agregar o eliminar leads y que el índice GIN exista.
