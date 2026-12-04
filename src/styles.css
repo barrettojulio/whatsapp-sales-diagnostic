@@ -176,6 +176,19 @@
 
 .zite-landing,
 .zite-chat {
+  --background: #F6F1E9;
+  --foreground: #0B0C0D;
+  --card: #FBF9F5;
+  --card-foreground: #0B0C0D;
+  --primary: #FF4802;
+  --primary-foreground: #FFFFFF;
+  --muted: #EFE7D9;
+  --muted-foreground: #4A463E;
+  --accent: #EFE7D9;
+  --accent-foreground: #0B0C0D;
+  --border: #DED5C8;
+  --input: #D8CFC2;
+  --ring: #FF4802;
   --zite-cream: #F6F1E9;
   --zite-paper: #FBF9F5;
   --zite-sand: #EFE7D9;
@@ -294,4 +307,29 @@
 .zite-chat-input:focus {
   border-color: var(--zite-orange);
   --tw-ring-color: rgba(255,72,2,.2);
+}
+
+.zite-chat input,
+.zite-chat textarea,
+.zite-chat select {
+  background: var(--zite-paper);
+  border-color: #D8CFC2;
+  color: var(--zite-ink);
+}
+.zite-chat input:focus,
+.zite-chat textarea:focus,
+.zite-chat select:focus {
+  border-color: var(--zite-orange);
+  outline-color: var(--zite-orange);
+}
+.zite-chat [role="alert"] {
+  background: #FCE2D7;
+  border-color: #F0C3B2;
+  color: #8C2D0C;
+}
+.zite-chat .zite-contact-card label {
+  color: var(--zite-ink);
+}
+.zite-chat .text-muted-foreground {
+  color: var(--zite-muted);
 }
