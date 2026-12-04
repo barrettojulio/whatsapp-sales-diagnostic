@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Bot, Lightbulb, MessageCircle, Package, RefreshCw, Send } from 'lucide-react';
+import { ArrowUpRight, Lightbulb, MessageCircle, Package, RefreshCw, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import QualifyChat, { type ChatResult } from './QualifyChat';
 import { QUESTIONS, type FieldKey } from './questions';
@@ -58,34 +58,21 @@ if (typeof document !== 'undefined' && !document.querySelector('meta[name="robot
 
 function DiagnosticLanding({ onStart }: { onStart: () => void }) {
   return (
-    <main className="relative flex min-h-[100dvh] w-full items-center justify-center overflow-hidden bg-[#f4f5f7] px-5 py-12">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(186,225,245,0.48)_0%,_rgba(244,245,247,0)_58%)]" />
-      <div className="relative z-10 mx-auto flex w-full max-w-4xl -translate-y-5 flex-col items-center text-center">
-        <div className="mb-5 flex h-28 w-28 items-center justify-center rounded-full border border-white/80 bg-white/90 shadow-[0_8px_30px_rgba(35,70,100,0.08)]">
-          <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-sky-100 to-blue-200 text-slate-700">
-            <Bot className="h-12 w-12" strokeWidth={1.5} aria-hidden="true" />
-          </div>
-        </div>
-        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">ECOSS LEAD</p>
-        <h1 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Diagnóstico comercial</h1>
-        <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-          👋 Descubre cómo está funcionando tu proceso de ventas por WhatsApp y dónde puedes mejorar.
+    <main className="flex min-h-[100dvh] w-full items-center justify-center bg-[#08090d] px-5 py-10 text-white">
+      <div className="mx-auto flex w-full max-w-2xl flex-col items-center text-center">
+        <p className="mb-5 text-xs font-medium uppercase tracking-[0.24em] text-white/45">ECOSS LEAD</p>
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Conversemos sobre tus ventas</h1>
+        <p className="mt-4 max-w-lg text-sm leading-7 text-white/60 sm:text-base">
+          Soy Fernanda. Te haré unas preguntas para conocer cómo vendes por WhatsApp y detectar oportunidades de mejora.
         </p>
-
         <button
           type="button"
           onClick={onStart}
-          className="mt-16 flex min-h-[126px] w-full max-w-3xl flex-col justify-between rounded-[22px] border border-white bg-white px-5 py-5 text-left shadow-[0_12px_36px_rgba(20,35,50,0.07)] transition-shadow hover:shadow-[0_16px_42px_rgba(20,35,50,0.11)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-4 sm:px-7"
+          className="mt-10 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#1717a8] px-7 py-3 text-sm font-medium text-white transition-colors hover:bg-[#2424c5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#08090d]"
         >
-          <span className="text-sm text-slate-400 sm:text-base">Inicia tu diagnóstico comercial...</span>
-          <span className="flex items-center justify-between">
-            <span className="text-xs text-slate-400">Te tomará unos minutos</span>
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-800 transition-colors group-hover:bg-slate-200">
-              <Send className="h-5 w-5" aria-hidden="true" />
-            </span>
-          </span>
+          Iniciar mi diagnóstico
+          <Send className="h-4 w-4" aria-hidden="true" />
         </button>
-        <p className="mt-5 text-xs text-slate-400">Conversación guiada con Fernanda, asistente de Ecoss Lead</p>
       </div>
     </main>
   );
@@ -98,41 +85,31 @@ function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
   onSelect: (value: string) => void;
 }) {
   const activeQuestion = step >= 0 && step < QUESTIONS.length ? QUESTIONS[step] : null;
-  const progress = step >= 0 ? Math.round(((step + 1) / QUESTIONS.length) * 100) : 0;
 
   return (
-    <section className="flex h-[100dvh] min-h-0 w-full flex-col bg-background">
-      <header className="flex shrink-0 items-center gap-3 border-b bg-card px-4 py-3 sm:px-6">
-        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground">
-          <MessageCircle className="h-5 w-5" aria-hidden="true" />
+    <section className="flex h-[100dvh] min-h-0 w-full flex-col bg-[#08090d] text-white">
+      <header className="flex shrink-0 items-center gap-3 border-b border-white/10 px-4 py-3 sm:px-6">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1717a8] text-white">
+          <MessageCircle className="h-4 w-4" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="font-semibold leading-tight">Fernanda</p>
-          <p className="text-xs text-muted-foreground">Asistente de Ecoss Lead</p>
+          <p className="text-sm font-medium leading-tight">Fernanda</p>
+          <p className="text-xs text-white/45">Ecoss Lead</p>
         </div>
-        <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+        <span className="flex items-center gap-1.5 text-xs text-white/45">
           <span className="h-2 w-2 rounded-full bg-emerald-500" /> En línea
         </span>
       </header>
 
-      {step >= 0 && (
-        <div className="h-1 shrink-0 bg-muted">
-          <div className="h-full bg-primary transition-all duration-300" style={{ width: `${progress}%` }} />
-        </div>
-      )}
-
-      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-muted/20 px-4 py-6 sm:px-8">
-        <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4">
-          <p className="py-2 text-center text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-            Diagnóstico comercial inicial
-          </p>
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-8">
+        <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6">
           <div className="flex max-w-[88%] items-end gap-2 self-start">
             <span className="mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
               <MessageCircle className="h-3.5 w-3.5" />
             </span>
-            <div className="rounded-2xl rounded-bl-sm border bg-card px-4 py-3 text-sm leading-relaxed shadow-sm">
-              Hola. Soy Fernanda, asistente de Ecoss Lead. Te acompañaré con unas preguntas para conocer cómo funciona actualmente tu proceso de ventas y detectar oportunidades de mejora.
-              <p className="mt-2 font-medium">Vamos a iniciar con tu diagnóstico comercial inicial. ¿Comenzamos?</p>
+            <div className="rounded-2xl rounded-bl-sm border border-white/10 bg-[#17181f] px-4 py-3 text-sm leading-relaxed text-white/90">
+              ¡Hola! Soy Fernanda, asistente de Ecoss Lead. Voy a hacerte unas preguntas para conocer cómo funciona tu proceso de ventas por WhatsApp.
+              <p className="mt-2 font-medium text-white">¿Comenzamos?</p>
             </div>
           </div>
 
@@ -141,7 +118,7 @@ function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
               <button
                 type="button"
                 onClick={onStart}
-                className="rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="rounded-full bg-[#1717a8] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#2424c5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
               >
                 Sí, comencemos
               </button>
@@ -149,14 +126,14 @@ function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
           )}
 
           {step >= 0 && (
-            <div className="max-w-[82%] self-end rounded-2xl rounded-br-sm bg-primary px-4 py-3 text-sm text-primary-foreground shadow-sm">
+            <div className="max-w-[82%] self-end rounded-2xl rounded-br-sm bg-[#1717a8] px-4 py-3 text-sm text-white">
               Sí, comencemos.
             </div>
           )}
 
           {QUESTIONS.slice(0, Math.max(0, step)).map((question, index) => (
             <div key={question.key} className="space-y-2">
-              <div className="max-w-[88%] rounded-2xl rounded-bl-sm border bg-card px-4 py-3 text-sm leading-relaxed shadow-sm">
+              <div className="max-w-[88%] rounded-2xl rounded-bl-sm border border-white/10 bg-[#17181f] px-4 py-3 text-sm leading-relaxed text-white/90">
                 {question.title}
               </div>
               <div className="max-w-[82%] self-end rounded-2xl rounded-br-sm bg-primary px-4 py-3 text-sm text-primary-foreground shadow-sm">
@@ -184,7 +161,7 @@ function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
                     key={option}
                     type="button"
                     onClick={() => onSelect(option)}
-                    className="rounded-full border border-primary/25 bg-card px-4 py-2.5 text-left text-sm font-medium transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="rounded-full border border-white/15 bg-[#111219] px-4 py-2.5 text-left text-sm font-medium text-white/85 transition-colors hover:border-blue-500 hover:bg-[#1717a8] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                   >
                     {option}
                   </button>
@@ -193,8 +170,8 @@ function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
             </div>
           )}
 
-          <div className="mt-auto pt-5 text-center text-xs text-muted-foreground">
-            Tus respuestas nos ayudarán a preparar un diagnóstico más preciso.
+          <div className="mt-auto pt-5 text-center text-xs text-white/35">
+            Puedes responder seleccionando una opción.
           </div>
         </div>
       </div>
