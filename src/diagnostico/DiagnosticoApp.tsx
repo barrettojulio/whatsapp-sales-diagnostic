@@ -213,11 +213,11 @@ if (typeof window !== 'undefined' && !localStorage.getItem(ORIGIN_KEY)) {
 
 
 export default function App() {
-  const saved = (() => { try { return JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch { return null; } })();
-  const resumable = saved && saved.step >= 0 && saved.step < QUESTIONS.length;
-  const [step, setStep] = useState<number>(resumable ? saved.step : -1); // -1 intro, QUESTIONS.length = done
-  const [chatStarted, setChatStarted] = useState<boolean>(Boolean(resumable));
-  const [answers, setAnswers] = useState<Answers>(resumable ? saved.answers ?? {} : {});
+  // Cada visita comienza en la portada solicitada. No se restaura un paso anterior
+  // porque eso podía saltarse la portada y la presentación de Fernanda.
+  const [step, setStep] = useState<number>(-1); // -1 antes de iniciar, QUESTIONS.length = done
+  const [chatStarted, setChatStarted] = useState(false);
+  const [answers, setAnswers] = useState<Answers>({});
   const [chat, setChat] = useState<ChatResult | null>(null);
   const [recordId, setRecordId] = useState('');
   useEffect(() => {
