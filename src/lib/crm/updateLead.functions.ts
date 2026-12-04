@@ -89,11 +89,11 @@ export const updateLead = createServerFn({ method: 'POST' }).middleware([require
             ciudad: current?.ciudad || null,
             estado: 'Prospecto',
             origen: current?.origen || null,
+            leads: [id],
           },
         });
         linkedClientId = client.id;
         createdClientId = client.id;
-        record.clientes = client.id;
       }
 
       await zite.diagnosticosWhatsApp.update({ id, record });

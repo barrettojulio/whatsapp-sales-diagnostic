@@ -277,7 +277,7 @@ export default function App() {
               <ArrowLeft className="mr-2 h-4 w-4" /> Atrás
             </Button>
             {isLast ? (
-              <Button data-btn disabled={!answers[QUESTIONS[step].key] || sending}
+              <Button data-btn disabled={!answers[QUESTIONS[step].key]}
                 onClick={() => setStep(CHAT_STEP)}>
                 Siguiente
               </Button>

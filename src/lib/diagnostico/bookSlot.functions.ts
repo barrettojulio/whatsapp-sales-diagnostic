@@ -45,7 +45,7 @@ export const bookSlot = createServerFn({ method: 'POST' })
       throw new Error('El diagnóstico no está calificado.');
     }
     // 1b. Verificar los cinco criterios de calificación en el servidor
-    if (!(session.criterioSectorElegible && session.criterioProblemaComercial && session.criterioPresupuestoUsd200 && session.criterioAutoridadDeDecision && session.criterioUrgencia)) {
+    if (!(session.criterioSectorElegible && session.criterioProblemaComercial && session.criterioDisposicionAInvertir && session.criterioAutoridadDeDecision && session.criterioUrgencia)) {
       throw new Error('No se cumplen los cinco criterios de calificación.');
     }
     // 2. Verificar que la sesión esté vinculada a este diagnóstico
