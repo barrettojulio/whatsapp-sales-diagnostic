@@ -193,7 +193,7 @@ export async function cleanupExpiredPaymentHolds(cal: calendar_v3.Calendar, now 
   const events = await listPaymentHoldEvents(cal, undefined, now);
   const expired = events.filter((event) => {
     const expiresAt = Date.parse(event.extendedProperties?.private?.holdExpiresAt ?? '');
-    return Number.isFinite(expiresAt) && expiresAt <= now && event.id;
+    return event.status === 'tentative' && Number.isFinite(expiresAt) && expiresAt <= now && !!event.id;
   });
   await Promise.all(expired.map((event) =>
     cal.events.delete({ calendarId: 'primary', eventId: event.id!, sendUpdates: 'none' })
