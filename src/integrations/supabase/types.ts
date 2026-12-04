@@ -214,7 +214,6 @@ export type Database = {
           numero?: never
           origen?: string | null
           plataforma_de_tienda?: string | null
-          presupuesto_minimo_usd200?: boolean | null
           problema_comercial_concreto?: boolean | null
           proximo_seguimiento?: string | null
           resumen_del_lead?: string | null
