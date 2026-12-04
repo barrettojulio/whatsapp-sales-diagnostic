@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Badge } from '@project/components/ui/badge';
-import { Button } from '@project/components/ui/button';
-import { Skeleton } from '@project/components/ui/skeleton';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@project/components/ui/table';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import type { Lead } from './LeadSheet';
 import { STAGES } from './Kanban';
 import { fmtMoney } from './utils';

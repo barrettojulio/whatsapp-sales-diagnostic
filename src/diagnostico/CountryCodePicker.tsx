@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import { getCountries, getCountryCallingCode } from 'libphonenumber-js';
 import { ChevronDown } from 'lucide-react';
-import { Button } from '@project/components/ui/button';
-import { Popover, PopoverContent, PopoverTrigger } from '@project/components/ui/popover';
-import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from '@project/components/ui/command';
+import { Button } from '@/components/ui/button';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 
 const flag = (iso: string) => String.fromCodePoint(...[...iso].map((c) => 0x1f1a5 + c.charCodeAt(0)));
 const names = new Intl.DisplayNames(['es'], { type: 'region' });

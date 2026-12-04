@@ -2,7 +2,7 @@ import * as React from 'react';
 import { format, isValid, parse } from 'date-fns';
 import { Calendar as CalendarIcon, X } from 'lucide-react';
 
-import { cn } from '../lib/utils';
+import { cn } from '@/lib/utils';
 import { Calendar } from './calendar';
 import { Input } from './input';
 import {

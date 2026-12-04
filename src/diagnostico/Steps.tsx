@@ -2,11 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { es } from 'date-fns/locale';
 import { ArrowRight, ArrowUpRight, Banknote, CalendarDays, Check, Clock3, Copy, CreditCard, Loader2, MessageCircle, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
-import { Button, buttonVariants } from '@project/components/ui/button';
-import { Calendar } from '@project/components/ui/calendar';
-import { Skeleton } from '@project/components/ui/skeleton';
-import { getSlots } from './functions/getSlots.functions';
-import { bookSlot } from './functions/bookSlot.functions';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { Calendar } from '@/components/ui/calendar';
+import { Skeleton } from '@/components/ui/skeleton';
+import { getSlots } from '@/lib/diagnostico/getSlots.functions';
+import { bookSlot } from '@/lib/diagnostico/bookSlot.functions';
 import { SYSTEM_LEVEL_LABELS, SUPPLEMENTAL_SERVICE_LABELS, type QualificationProfile } from './QualifyChat';
 
 export function DiagnosisResult({ items, profile, recomendaciones, onNext }: { items: string[]; profile: QualificationProfile; recomendaciones: { servicio: string; prioridad: number; problema: string; evidencia: string; objetivo: string }[]; onNext: () => void }) {

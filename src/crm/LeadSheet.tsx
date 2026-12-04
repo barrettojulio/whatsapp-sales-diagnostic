@@ -1,19 +1,19 @@
 import { useEffect, useState } from 'react';
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@project/components/ui/sheet';
-import { Badge } from '@project/components/ui/badge';
-import { Button } from '@project/components/ui/button';
-import { Input } from '@project/components/ui/input';
-import { DatePicker } from '@project/components/ui/date-picker';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
-import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@project/components/ui/alert-dialog';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { DatePicker } from '@/components/ui/date-picker';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { CheckCircle2, Loader2, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import Activity from './Activity';
 import { STAGES } from './Kanban';
 import { fromDateOnly, toDateOnly } from './utils';
-import type { ListLeadsOutputType } from './functions/listLeads.functions';
-import { getPendingBooking, type GetPendingBookingOutputType } from './functions/getPendingBooking.functions';
-import { confirmPayment } from './functions/confirmPayment.functions';
+import type { ListLeadsOutputType } from '@/lib/crm/listLeads.functions';
+import { getPendingBooking, type GetPendingBookingOutputType } from '@/lib/crm/getPendingBooking.functions';
+import { confirmPayment } from '@/lib/crm/confirmPayment.functions';
 
 export type Lead = ListLeadsOutputType['leads'][0];
 

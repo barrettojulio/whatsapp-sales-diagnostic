@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { Button } from '@project/components/ui/button';
-import { Textarea } from '@project/components/ui/textarea';
-import { Skeleton } from '@project/components/ui/skeleton';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
-import { addActivity } from './functions/addActivity.functions';
-import { listActivity, type ListActivityOutputType } from './functions/listActivity.functions';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { addActivity } from '@/lib/crm/addActivity.functions';
+import { listActivity, type ListActivityOutputType } from '@/lib/crm/listActivity.functions';
 
 const TYPES = ['Nota', 'Llamada', 'WhatsApp', 'Correo', 'Reunión'];
 

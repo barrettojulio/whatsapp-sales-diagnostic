@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Bot, Loader2, Send, ThumbsDown, ThumbsUp } from 'lucide-react';
-import { qualifyChat, type QualifyChatOutputType } from './functions/qualifyChat.functions';
-import { createSession } from './functions/createSession.functions';
-import { getSession } from './functions/getSession.functions';
-import { saveLeadDetails } from './functions/saveLeadDetails.functions';
-import { submitDiagnostico } from './functions/submitDiagnostico.functions';
+import { qualifyChat, type QualifyChatOutputType } from '@/lib/diagnostico/qualifyChat.functions';
+import { createSession } from '@/lib/diagnostico/createSession.functions';
+import { getSession } from '@/lib/diagnostico/getSession.functions';
+import { saveLeadDetails } from '@/lib/diagnostico/saveLeadDetails.functions';
+import { submitDiagnostico } from '@/lib/diagnostico/submitDiagnostico.functions';
 import { getCountryCallingCode, isValidPhoneNumber, parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js';
 import CountryCodePicker from './CountryCodePicker';
 
