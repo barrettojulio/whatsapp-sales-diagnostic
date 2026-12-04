@@ -181,7 +181,7 @@ export const submitDiagnostico = createServerFn({ method: 'POST' })
 <h3>Resumen</h3><p>${esc(resumenDelLead).replace(/\n/g, '<br>')}</p>
 <h3>Respuestas</h3><p>Tipo de WhatsApp: ${esc(storedResponses.tipoDeWhatsApp)}<br>Cómo muestra productos: ${esc(storedResponses.comoMuestraProductos)}<br>Gestión: ${esc(storedResponses.gestionDeConversaciones)}<br>Publicidad: ${esc(storedResponses.inversionEnPublicidad)}<br>Disposición: ${esc(storedResponses.disposicionAInvertir)}</p>
 ${input.whatsApp ? `<p><a href="https://wa.me/${input.whatsApp.replace(/\D/g, '')}">Escribirle por WhatsApp</a></p>` : ''}`,
-      }).catch((e) => console.error('Aviso por correo falló', e));
+      }).catch((e) => console.error('Aviso por correo falló:', JSON.stringify({ name: e instanceof Error ? e.name : 'UnknownError' })));
     }
 
     return { success: true, id: rec.id, estadoComercial: 'proceso_confirmado' as const };
