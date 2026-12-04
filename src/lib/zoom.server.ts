@@ -1,13 +1,16 @@
 const ZOOM_API = 'https://api.zoom.us/v2';
 
+function requiredEnv(name: string): string {
+  const value = process.env[name]?.trim();
+  if (!value) throw new Error(`Falta configurar el secreto ${name} en Lovable Cloud.`);
+  return value;
+}
+
 async function getZoomAccessToken() {
-  const accountId = 'UvbWRlloQ-S0BUEmcL7Qow';
-  const clientId = 'r7oIdX7HRXaHmGb8HE1a6g';
-  const clientSecret = process.env.ZOOM_CLIENT_SECRET;
-  const hostEmail = 'ecosslead@gmail.com';
-  if (!clientSecret) {
-    throw new Error('Configura el secreto ZITE_ZOOM_CLIENT_SECRET en Zite.');
-  }
+  const accountId = requiredEnv('ZOOM_ACCOUNT_ID');
+  const clientId = requiredEnv('ZOOM_CLIENT_ID');
+  const clientSecret = requiredEnv('ZOOM_CLIENT_SECRET');
+  const hostEmail = requiredEnv('ZOOM_HOST_EMAIL');
 
   const response = await fetch('https://zoom.us/oauth/token', {
     method: 'POST',
