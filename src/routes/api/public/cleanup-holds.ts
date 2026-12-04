@@ -11,7 +11,7 @@ async function cleanupHandler({ request }: { request: Request }) {
     const result = await cleanupExpiredPaymentHolds(calendar);
     return Response.json({ success: true, ...result });
   } catch (error) {
-    console.error('No se pudieron liberar las pre-reservas vencidas:', error);
+    console.error('No se pudieron liberar las pre-reservas vencidas:', JSON.stringify({ name: error instanceof Error ? error.name : 'UnknownError' }));
     return Response.json({ success: false, error: 'No se pudo completar la limpieza.' }, { status: 500 });
   }
 }
