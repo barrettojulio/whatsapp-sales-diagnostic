@@ -464,10 +464,10 @@ export default function QualifyChat({ initialContext, onDone, onDiscard, formAns
   };
 
   return (
-    <div className="flex h-[100dvh] min-h-0 w-full flex-col overflow-hidden rounded-none border-0 bg-card shadow-none">
-        <div className="flex items-center gap-3 border-b bg-foreground px-4 py-3 text-background">
+    <div className="zite-chat flex h-[100dvh] min-h-0 w-full flex-col overflow-hidden rounded-none border-0 shadow-none">
+        <div className="zite-chat-header flex items-center gap-3 border-b px-4 py-3">
           <motion.span
-            className="relative flex h-9 w-9 items-center justify-center rounded-full bg-rose-200 text-rose-800"
+            className="zite-chat-avatar relative flex h-9 w-9 items-center justify-center rounded-full"
             animate={{ y: [0, -2, 0], rotate: typing ? [0, -3, 3, 0] : 0 }}
             transition={{ duration: typing ? 0.8 : 2, repeat: Infinity, ease: 'easeInOut' }}
             aria-hidden="true"
@@ -476,7 +476,7 @@ export default function QualifyChat({ initialContext, onDone, onDiscard, formAns
           </motion.span>
           <div className="min-w-0 flex-1">
             <p className="font-semibold leading-tight">Fernanda</p>
-            <p className="text-xs opacity-80">Diagnóstico personalizado</p>
+            <p className="text-xs opacity-70">Asistente virtual · Ecoss Lead</p>
           </div>
           <span className="inline-flex items-center gap-1 text-right text-xs opacity-80" role="status" aria-live="polite">
             {finishingDiscard
@@ -489,7 +489,7 @@ export default function QualifyChat({ initialContext, onDone, onDiscard, formAns
           </span>
         </div>
         <div
-          className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto bg-background/60 p-4 sm:px-8"
+          className="zite-chat-scroll flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4 sm:px-8"
           role="log"
           aria-label="Conversación con Fernanda"
           aria-live="polite"
@@ -499,7 +499,7 @@ export default function QualifyChat({ initialContext, onDone, onDiscard, formAns
             {msgs.map((m, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
                 className={`flex max-w-[85%] flex-col ${m.role === 'assistant' ? 'self-start' : 'self-end'}`}>
-                <div className={`whitespace-pre-wrap rounded-2xl px-3.5 py-2 text-sm leading-relaxed ${m.role === 'assistant' ? 'rounded-tl-sm bg-card text-foreground shadow-sm' : 'rounded-tr-sm bg-primary text-primary-foreground'}`}>
+                <div className={`whitespace-pre-wrap rounded-2xl px-3.5 py-2 text-sm leading-relaxed ${m.role === 'assistant' ? 'zite-assistant-bubble rounded-tl-sm border' : 'zite-user-bubble rounded-tr-sm'}`}>
                   {m.content}
                 </div>
                 {m.role === 'assistant' && (
@@ -529,12 +529,12 @@ export default function QualifyChat({ initialContext, onDone, onDiscard, formAns
             ))}
           </AnimatePresence>
           {finishingDiscard && (
-            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-2 self-start rounded-2xl rounded-tl-sm bg-card px-3.5 py-3 text-sm text-muted-foreground shadow-sm" role="status" aria-live="polite">
+            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="zite-assistant-bubble flex items-center gap-2 self-start rounded-2xl rounded-tl-sm border px-3.5 py-3 text-sm" role="status" aria-live="polite">
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />Finalizando conversación…
             </motion.div>
           )}
           {typing && (
-            <div className="flex gap-1 self-start rounded-2xl rounded-tl-sm bg-card px-3.5 py-3 shadow-sm" aria-label="El asistente está preparando una respuesta">
+            <div className="zite-assistant-bubble flex gap-1 self-start rounded-2xl rounded-tl-sm border px-3.5 py-3" aria-label="El asistente está preparando una respuesta">
               {[0, 1, 2].map((d) => (
                 <motion.span key={d} className="h-1.5 w-1.5 rounded-full bg-muted-foreground" aria-hidden="true"
                   animate={{ opacity: [0.3, 1, 0.3] }} transition={{ duration: 0.9, repeat: Infinity, delay: d * 0.15 }} />
@@ -552,11 +552,11 @@ export default function QualifyChat({ initialContext, onDone, onDiscard, formAns
           </div>
         )}
         {contactStep !== null && !finished && (
-          <form onSubmit={submitContactAnswer} className="border-t bg-muted/20 p-3">
-            <div className="space-y-3 rounded-xl border bg-card p-4 shadow-sm">
+          <form onSubmit={submitContactAnswer} className="zite-contact-panel border-t p-3">
+            <div className="zite-contact-card space-y-3 rounded-xl border p-4">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-sm font-semibold text-foreground">Confirmación de datos</span>
-                <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">Dato {contactStep + 1} de 3</span>
+                <span className="zite-contact-step rounded-full px-3 py-1 text-xs font-semibold">Dato {contactStep + 1} de 3</span>
               </div>
               <div className="h-1.5 overflow-hidden rounded-full bg-muted">
                 <div className="h-full rounded-full bg-primary transition-all duration-300" style={{ width: `${((contactStep + 1) / 3) * 100}%` }} />
@@ -580,7 +580,7 @@ export default function QualifyChat({ initialContext, onDone, onDiscard, formAns
                 </>}
               </div>
               {contactError && <p role="alert" className="text-sm text-destructive">{contactError}</p>}
-              <button type="submit" disabled={contactSaving || (contactStep === 0 ? !contactName.trim() : contactStep === 1 ? !contactPhone.trim() : !contactBusiness.trim())} className="flex h-11 w-full items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition hover:opacity-90 disabled:opacity-50">
+              <button type="submit" disabled={contactSaving || (contactStep === 0 ? !contactName.trim() : contactStep === 1 ? !contactPhone.trim() : !contactBusiness.trim())} className="zite-primary-button flex h-11 w-full items-center justify-center rounded-lg px-4 text-sm font-medium transition hover:opacity-90 disabled:opacity-50">
                 {contactSaving ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Guardando datos…</> : contactStep === 2 ? 'Confirmar y ver mi diagnóstico' : 'Continuar'}
                 {!contactSaving && <Send className="ml-2 h-4 w-4" />}
               </button>
@@ -590,7 +590,7 @@ export default function QualifyChat({ initialContext, onDone, onDiscard, formAns
         {showQuickReplies && (
           <div className="flex flex-wrap gap-2 border-t px-3 py-3" role="group" aria-label="Respuestas rápidas">
             {['Sí', 'No', 'No lo sé'].map((reply) => (
-              <button key={reply} type="button" onClick={() => send(reply)} className="rounded-full border border-primary/30 bg-background px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <button key={reply} type="button" onClick={() => send(reply)} className="zite-option-chip rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2">
                 {reply}
               </button>
             ))}
@@ -608,10 +608,10 @@ export default function QualifyChat({ initialContext, onDone, onDiscard, formAns
                 rows={1}
                 placeholder="Escribe tu respuesta…"
                 disabled={typing}
-                className="max-h-28 min-h-11 flex-1 resize-y rounded-2xl border border-border bg-card px-4 py-3 text-sm outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/30 disabled:opacity-60"
+                className="zite-chat-input max-h-28 min-h-11 flex-1 resize-y rounded-2xl border px-4 py-3 text-sm outline-none focus-visible:ring-2 disabled:opacity-60"
               />
               <button type="submit" disabled={typing || !text.trim()} aria-label="Enviar respuesta"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-40">
+                className="zite-primary-button flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-opacity focus-visible:outline-none focus-visible:ring-2 disabled:opacity-40">
                 <Send className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
