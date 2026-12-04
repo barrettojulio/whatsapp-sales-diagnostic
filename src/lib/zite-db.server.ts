@@ -122,3 +122,11 @@ export async function listLeadActivity(leadId: string) {
   if (error) throw new Error(error.message);
   return (data ?? []) as AnyRecord[];
 }
+
+
+export async function hasLeadActivity(leadId: string, tipo: string, nota: string) {
+  const { data, error } = await db().from('actividad_leads').select('id')
+    .contains('lead_ids', [leadId]).eq('tipo', tipo).eq('nota', nota).limit(1).maybeSingle();
+  if (error) throw new Error(error.message);
+  return !!data;
+}
