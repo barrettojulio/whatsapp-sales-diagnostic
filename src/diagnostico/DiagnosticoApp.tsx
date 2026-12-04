@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Check, Lightbulb, Loader2, MessageCircle, Package, RefreshCw } from 'lucide-react';
+import { ArrowUpRight, Check, Lightbulb, Loader2, MessageCircle, Package, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import QualifyChat, { type ChatResult } from './QualifyChat';
 import { QUESTIONS, type FieldKey } from './questions';
@@ -63,7 +63,7 @@ function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
   onSelect: (value: string) => void;
 }) {
   const activeQuestion = step >= 0 && step < QUESTIONS.length ? QUESTIONS[step] : null;
-  const progress = step >= 0 ? Math.round((step / QUESTIONS.length) * 100) : 0;
+  const progress = step >= 0 ? Math.round(((step + 1) / QUESTIONS.length) * 100) : 0;
 
   return (
     <section className="flex h-[100dvh] min-h-[620px] w-full flex-col bg-background">
