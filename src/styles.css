@@ -343,3 +343,16 @@
   letter-spacing: .08em;
   text-transform: uppercase;
 }
+
+
+/* Contraste fijo para las respuestas del prospecto en todas las etapas del chat */
+.zite-chat-shell .zite-user-bubble,
+.zite-chat .zite-user-bubble {
+  background-color: #FF4802 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #FF4802 !important;
+}
+.zite-chat-shell .zite-user-bubble *,
+.zite-chat .zite-user-bubble * {
+  color: #FFFFFF !important;
+}
