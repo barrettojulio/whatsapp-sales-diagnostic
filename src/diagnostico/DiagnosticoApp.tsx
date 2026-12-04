@@ -149,10 +149,7 @@ function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
                   <MessageCircle className="h-3.5 w-3.5" />
                 </span>
                 <div className="rounded-2xl rounded-bl-sm border bg-card px-4 py-3 text-sm leading-relaxed shadow-sm">
-                  <span className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-                    Pregunta {step + 1} de {QUESTIONS.length}
-                  </span>
-                  {activeQuestion.title}
+{activeQuestion.title}
                 </div>
               </div>
               <div className="flex flex-wrap gap-2 pl-9">
