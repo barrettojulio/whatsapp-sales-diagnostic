@@ -131,6 +131,19 @@ export const submitDiagnostico = createServerFn({ method: 'POST' })
       throw new Error(`No se pudo crear el diagnóstico: ${err instanceof Error ? err.message : String(err)}`);
     }
 
+    // 10b. Persistir la relación inversa que utiliza el CRM para recuperar el cliente.
+    // La tabla de diagnósticos no tiene una columna clientes; la relación vive en clientes.leads_ids.
+    try {
+      await zite.clientes.update({
+        id: client.id,
+        record: { leads: [rec.id] },
+      });
+    } catch (err) {
+      await zite.diagnosticosWhatsApp.delete({ id: rec.id }).catch(() => {});
+      await zite.clientes.delete({ id: client.id }).catch(() => {});
+      throw new Error(`No se pudo vincular el cliente con el diagnóstico: ${err instanceof Error ? err.message : String(err)}`);
+    }
+
     // 11. Vincular el diagnóstico a la sesión solo si aún no tiene lead.
     //     Zite no expone UPDATE condicional, así que escribimos el lead y luego verificamos
     //     que el valor quede nuestro. Si otro request ya ganó, eliminamos este diagnóstico
