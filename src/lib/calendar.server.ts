@@ -206,7 +206,8 @@ export async function freeSlots() {
   const cal = await calendarClient();
   const tz = (await cal.settings.get({ setting: 'timezone' })).data.value || 'America/Guayaquil';
   const now = Date.now();
-  await cleanupExpiredPaymentHolds(cal, now);
+  // La consulta pública de disponibilidad nunca debe modificar Google Calendar.
+  // La limpieza de holds vencidos se ejecuta únicamente desde el cron autenticado.
   const minStart = now + 4 * 3600_000;
   const end = now + (DAYS + 2) * 86400_000;
   const fb = await cal.freebusy.query({ requestBody: { timeMin: new Date(now).toISOString(), timeMax: new Date(end).toISOString(), items: [{ id: 'primary' }] } });
