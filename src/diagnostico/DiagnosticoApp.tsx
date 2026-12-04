@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Lightbulb, MessageCircle, Package, RefreshCw, Send } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { MessageCircle, Send, ThumbsDown, ThumbsUp } from 'lucide-react';
 import QualifyChat, { type ChatResult } from './QualifyChat';
 import { QUESTIONS, type FieldKey } from './questions';
 import { Booking, DiagnosisResult, TIPS } from './Steps';
@@ -10,7 +9,6 @@ type Answers = Partial<Record<FieldKey, string>>;
 
 // Google Tag Manager
 const GTM_ID = 'GTM-NVJ2FLNP';
-const DISCARD_TIP_ICONS = [MessageCircle, Package, RefreshCw];
 
 function installGtm() {
   if (typeof window === 'undefined' || document.getElementById('gtm-script')) return;
@@ -78,13 +76,21 @@ function DiagnosticLanding({ onStart }: { onStart: () => void }) {
   );
 }
 
-function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
+function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
   step: number;
   answers: Answers;
-  onStart: () => void;
   onSelect: (value: string) => void;
+  discarded?: boolean;
 }) {
-  const activeQuestion = step >= 0 && step < QUESTIONS.length ? QUESTIONS[step] : null;
+  const [feedback, setFeedback] = useState<Record<string, 'like' | 'dislike'>>({});
+  const rate = (key: string, value: 'like' | 'dislike') => setFeedback((current) => ({ ...current, [key]: value }));
+  const activeQuestion = !discarded && step >= 0 && step < QUESTIONS.length ? QUESTIONS[step] : null;
+  const Feedback = ({ id }: { id: string }) => (
+    <div className="mt-1 flex items-center gap-1">
+      <button type="button" aria-label="Me gustó esta respuesta" aria-pressed={feedback[id] === 'like'} onClick={() => rate(id, 'like')} className={`rounded-md p-1.5 ${feedback[id] === 'like' ? 'text-primary' : 'text-muted-foreground'}`}><ThumbsUp className="h-4 w-4" /></button>
+      <button type="button" aria-label="No me gustó esta respuesta" aria-pressed={feedback[id] === 'dislike'} onClick={() => rate(id, 'dislike')} className={`rounded-md p-1.5 ${feedback[id] === 'dislike' ? 'text-primary' : 'text-muted-foreground'}`}><ThumbsDown className="h-4 w-4" /></button>
+    </div>
+  );
 
   return (
     <section className="zite-chat-shell flex h-[100dvh] min-h-0 w-full flex-col">
@@ -107,30 +113,17 @@ function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
             <span className="zite-chat-avatar mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full">
               <MessageCircle className="h-3.5 w-3.5" />
             </span>
-            <div className="zite-assistant-bubble rounded-2xl rounded-bl-sm border px-4 py-3 text-sm leading-relaxed">
-              ¡Hola! Soy Fernanda, asistente de Ecoss Lead. Voy a hacerte unas preguntas para conocer cómo funciona tu proceso de ventas por WhatsApp.
-              <p className="mt-2 font-medium text-white">¿Comenzamos?</p>
+            <div className="max-w-[88%] text-sm leading-relaxed text-foreground">
+              ¡Hola! Soy Fernanda, asistente de Ecoss Lead. Voy a hacerte unas preguntas para conocer cómo funciona tu proceso de ventas por WhatsApp. ¿Comenzamos?
             </div>
+            <Feedback id="welcome" />
           </div>
 
-          {step === -1 && (
-            <div className="pl-9">
-              <button
-                type="button"
-                onClick={onStart}
-                className="zite-primary-button rounded-full px-5 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2"
-              >
-                Sí, comencemos
-              </button>
-            </div>
-          )}
-
-          {QUESTIONS.slice(0, Math.max(0, step)).map((question, index) => (
-            <div key={question.key} className="space-y-2">
-              <div className="zite-assistant-bubble max-w-[88%] rounded-2xl rounded-bl-sm border px-4 py-3 text-sm leading-relaxed">
-                {question.title}
-              </div>
-              <div className="zite-user-bubble max-w-[82%] self-end rounded-2xl rounded-br-sm px-4 py-3 text-sm shadow-sm">
+          {QUESTIONS.slice(0, Math.min(QUESTIONS.length, Math.max(0, step))).map((question) => (
+            <div key={question.key} className="space-y-1">
+              <p className="max-w-[88%] text-sm leading-relaxed text-foreground">{question.title}</p>
+              <Feedback id={`question-${question.key}`} />
+              <div className="zite-user-bubble ml-auto w-fit max-w-[82%] rounded-2xl rounded-br-sm px-4 py-2.5 text-sm shadow-sm">
                 {answers[question.key]}
               </div>
             </div>
@@ -142,10 +135,9 @@ function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
                 <span className="mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
                   <MessageCircle className="h-3.5 w-3.5" />
                 </span>
-                <div className="zite-assistant-bubble rounded-2xl rounded-bl-sm border px-4 py-3 text-sm leading-relaxed">
-{activeQuestion.title}
-                </div>
+                <p className="text-sm leading-relaxed text-foreground">{activeQuestion.title}</p>
               </div>
+              <Feedback id={`question-${activeQuestion.key}`} />
               <div className="flex flex-wrap gap-2 pl-9">
                 {activeQuestion.options.map((option) => (
                   <button
@@ -161,55 +153,21 @@ function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
             </div>
           )}
 
-          <div className="zite-chat-hint mt-auto pt-5 text-center text-xs">
-            Puedes responder seleccionando una opción.
-          </div>
+          {discarded && (
+            <div className="space-y-3 pt-2">
+              <p className="text-sm leading-relaxed text-foreground">Gracias por responder. Por ahora, tu negocio no cumple las condiciones para continuar con este diagnóstico. Esto no significa que no puedas mejorar tu proceso comercial; puedes empezar por estas acciones:</p>
+              <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground">{TIPS.map((tip) => <li key={tip}>{tip}</li>)}</ul>
+              <p className="text-sm text-foreground">Cuando tu proceso esté más preparado, puedes volver a realizar el diagnóstico.</p>
+              <Feedback id="discard" />
+            </div>
+          )}
+          {!discarded && <div className="zite-chat-hint mt-auto pt-5 text-center text-xs">Puedes responder seleccionando una opción.</div>}
         </div>
       </div>
     </section>
   );
 }
 
-function Discard() {
-  return (
-    <div className="mx-auto w-full max-w-lg space-y-6 text-center">
-      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-accent text-primary">
-        <Lightbulb className="h-7 w-7" aria-hidden="true" />
-      </div>
-      <div className="space-y-2">
-        <p className="mono-label text-muted-foreground">POR AHORA, NO CONTINUARÉ CON TU DIAGNÓSTICO</p>
-        <h2 className="text-2xl font-semibold">Gracias por responder</h2>
-        <p className="text-muted-foreground">
-          Por tus respuestas, por ahora no se cumplen las condiciones necesarias para realizar el diagnóstico comercial inicial. Estas ideas pueden ayudarte a preparar tu proceso de ventas para dar ese siguiente paso:
-        </p>
-      </div>
-      <section className="space-y-3 text-left">
-        <h3 className="font-semibold">Si estuviera en tu lugar, empezaría por aquí</h3>
-        <div className="space-y-3">
-          {TIPS.map((tip, index) => {
-            const TipIcon = DISCARD_TIP_ICONS[index] ?? Lightbulb;
-            return (
-              <article key={tip} className="flex items-start gap-3 rounded-xl border bg-card p-4 shadow-sm">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent text-primary">
-                  <TipIcon className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <p className="pt-1 text-sm leading-relaxed text-muted-foreground">{tip}</p>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-      <div className="space-y-3">
-        <p className="text-sm text-muted-foreground">También comparto ideas y estrategias prácticas en YouTube.</p>
-        <Button data-btn asChild size="lg">
-          <a href="https://www.youtube.com/@barrettojulio" target="_blank" rel="noopener noreferrer">
-            Ver más ideas <ArrowUpRight className="ml-2 h-4 w-4" />
-          </a>
-        </Button>
-      </div>
-    </div>
-  );
-}
 
 const DISCARD_STEP = QUESTIONS.length + 1;
 const CHAT_STEP = QUESTIONS.length + 5;
@@ -264,6 +222,13 @@ export default function App() {
   };
 
   const inQuestions = step >= 0 && step < QUESTIONS.length;
+  const initialMessages = [
+    { role: 'assistant' as const, content: '¡Hola! Soy Fernanda, asistente de Ecoss Lead. Voy a hacerte unas preguntas para conocer cómo funciona tu proceso de ventas por WhatsApp. ¿Comenzamos?' },
+    ...QUESTIONS.slice(0, QUESTIONS.findIndex((question) => !answers[question.key]) < 0 ? QUESTIONS.length : QUESTIONS.findIndex((question) => !answers[question.key])).flatMap((question) => [
+      { role: 'assistant' as const, content: question.title },
+      { role: 'user' as const, content: answers[question.key] ?? '' },
+    ]),
+  ];
   const chatContext = [
     'CONTEXTO PREVIO DEL FORMULARIO:',
     ...QUESTIONS.map((q) => `${q.title} Respuesta: ${answers[q.key] ?? 'No respondida'}`),
@@ -273,22 +238,17 @@ export default function App() {
     <div className="min-h-[100dvh] w-full bg-background">
       {step === -1 && !chatStarted ? (
         <DiagnosticLanding onStart={() => { pushGtmEvent('form_start'); setChatStarted(true); setStep(0); }} />
-      ) : step === -1 || inQuestions ? (
-        <InitialDiagnosticChat
-          step={step}
-          answers={answers}
-          onStart={() => { pushGtmEvent('form_start'); setStep(0); }}
-          onSelect={select}
-        />
+      ) : inQuestions || step === DISCARD_STEP ? (
+        <InitialDiagnosticChat step={step} answers={answers} onSelect={select} discarded={step === DISCARD_STEP} />
       ) : (
         <main className="mx-auto flex min-h-[100dvh] w-full max-w-5xl flex-col justify-center px-3 py-4 sm:px-6 sm:py-8">
           <AnimatePresence mode="wait">
             <motion.div key={step} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.25 }} className="w-full">
-              {step === DISCARD_STEP && <Discard />}
               {step === CHAT_STEP && (
                 <QualifyChat
                   initialContext={chatContext}
                   formAnswers={answers}
+                  initialMessages={initialMessages}
                   onDone={(result) => { setChat(result); setRecordId(result.recordId); storeGtmUserData(result); pushGtmEvent('qualified_lead'); setStep(RESULT_STEP); }}
                   onDiscard={() => setStep(DISCARD_STEP)}
                 />
