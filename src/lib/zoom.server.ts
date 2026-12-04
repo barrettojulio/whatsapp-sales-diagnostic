@@ -3,7 +3,7 @@ const ZOOM_API = 'https://api.zoom.us/v2';
 async function getZoomAccessToken() {
   const accountId = 'UvbWRlloQ-S0BUEmcL7Qow';
   const clientId = 'r7oIdX7HRXaHmGb8HE1a6g';
-  const clientSecret = process.env.ZITE_ZOOM_CLIENT_SECRET;
+  const clientSecret = process.env.ZOOM_CLIENT_SECRET;
   const hostEmail = 'ecosslead@gmail.com';
   if (!clientSecret) {
     throw new Error('Configura el secreto ZITE_ZOOM_CLIENT_SECRET en Zite.');
