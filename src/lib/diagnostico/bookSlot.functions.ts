@@ -58,7 +58,7 @@ export const bookSlot = createServerFn({ method: 'POST' })
     // 3. Buscar el diagnóstico y verificar que esté calificado
     const rec = await zite.diagnosticosWhatsApp.findOne({ id: input.recordId });
     if (!rec || !rec.califica || !rec.correo) throw new Error('No se puede agendar para este registro.');
-    const { slots, cal, timeZone } = await freeSlots();
+    const { slots, cal } = await freeSlots();
     const confirmedEvents = await listConfirmedDiagnosisEvents(cal, rec.id, rec.citaAgendada);
     if (confirmedEvents.length > 1) {
       throw new Error('Este lead tiene más de una cita confirmada; revisa Google Calendar y el CRM antes de agendar.');
