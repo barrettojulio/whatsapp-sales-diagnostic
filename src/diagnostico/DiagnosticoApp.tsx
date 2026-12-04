@@ -57,29 +57,50 @@ if (typeof document !== 'undefined' && !document.querySelector('meta[name="robot
 function DiagnosticLanding({ onStart }: { onStart: () => void }) {
   return (
     <main className="zite-landing flex min-h-[100dvh] w-full items-center justify-center px-5 py-10">
-      <div className="mx-auto flex w-full max-w-2xl flex-col items-start text-left">
-        <p className="zite-eyebrow mb-5">Diagnóstico · Ventas por WhatsApp</p>
-        <h1 className="zite-display text-4xl font-semibold sm:text-5xl">Te mostraré qué puede estar frenando tus ventas <span className="zite-accent">online</span>.</h1>
-        <p className="mt-5 max-w-xl text-base leading-relaxed sm:text-lg">
-          En Ecoss Lead ayudamos a negocios que venden productos físicos por internet. Fernanda te hará algunas preguntas para comprender tu proceso comercial y preparar un diagnóstico inicial.
+      <div className="mx-auto flex w-full max-w-2xl flex-col items-start space-y-7 text-left">
+        <span className="zite-eyebrow">Diagnóstico · Ventas por WhatsApp</span>
+        <h1 className="zite-display text-[2.5rem] leading-[1.02] tracking-[-0.045em] sm:text-5xl">
+          Te mostraré qué puede estar frenando tus ventas <span className="zite-accent">online</span>.
+        </h1>
+        <p className="max-w-md text-base leading-relaxed text-muted-foreground">
+          En Ecoss Lead ayudamos a negocios que venden productos físicos por internet, ya sea por WhatsApp o chat,
+          redes sociales o una tienda online: ropa, calzado, tecnología, ferretería, repuestos, cosmética y artículos para el hogar.
         </p>
+        <p className="max-w-md text-base leading-relaxed text-muted-foreground">
+          Fernanda, asistente virtual de Ecoss Lead, te hará algunas preguntas para comprender tu proceso comercial y preparar un diagnóstico inicial.
+        </p>
+        <div className="grid w-full grid-cols-3 gap-px overflow-hidden rounded-xl border bg-border">
+          <div className="flex min-h-[7.5rem] min-w-0 flex-col justify-center bg-card p-3 sm:min-h-[8rem] sm:p-4">
+            <p className="text-2xl font-semibold leading-tight tracking-[-0.04em] sm:text-3xl">20+</p>
+            <p className="zite-mono-label mt-1 text-muted-foreground">Negocios diagnosticados</p>
+          </div>
+          <div className="flex min-h-[7.5rem] min-w-0 flex-col justify-center bg-card p-3 sm:min-h-[8rem] sm:p-4">
+            <p className="text-2xl font-semibold leading-tight tracking-[-0.04em] sm:text-3xl">Sin costo</p>
+            <p className="zite-mono-label mt-1 text-muted-foreground">Diagnóstico inicial</p>
+          </div>
+          <div className="flex min-h-[7.5rem] min-w-0 flex-col justify-center bg-card p-3 sm:min-h-[8rem] sm:p-4">
+            <p className="text-2xl font-semibold leading-tight tracking-[-0.04em] sm:text-3xl">USD 25</p>
+            <p className="zite-mono-label mt-1 text-muted-foreground">Asesoría + Diagnóstico</p>
+          </div>
+        </div>
         <button
           type="button"
+          data-btn
           onClick={onStart}
-          className="zite-primary-button mt-10 inline-flex min-h-12 items-center gap-3 px-7 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+          className="zite-primary-button inline-flex w-full items-center justify-center gap-2 sm:w-auto"
         >
-          Iniciar mi diagnóstico
-          <Send className="h-4 w-4" aria-hidden="true" />
+          Empezar mi diagnóstico <Send className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
     </main>
   );
 }
 
-function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
+function InitialDiagnosticChat({ step, answers, onSelect, onStart, discarded = false }: {
   step: number;
   answers: Answers;
   onSelect: (value: string) => void;
+  onStart: () => void;
   discarded?: boolean;
 }) {
   const [feedback, setFeedback] = useState<Record<string, 'like' | 'dislike'>>({});
@@ -118,6 +139,13 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
             </div>
             <Feedback id="welcome" />
           </div>
+          {step === -1 && !discarded && (
+            <div className="self-start pl-9">
+              <button type="button" onClick={onStart} data-btn className="zite-primary-button inline-flex items-center gap-2 px-5 py-2.5 text-sm">
+                Empezar <Send className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          )}
 
           {QUESTIONS.filter((question, index) => answers[question.key] !== undefined && (discarded || index < step)).map((question) => (
             <div key={question.key} className="space-y-1">
@@ -138,14 +166,13 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
                 <p className="text-sm leading-relaxed text-foreground">{activeQuestion.title}</p>
               </div>
               <Feedback id={`question-${activeQuestion.key}`} />
-              <div className="flex flex-wrap gap-2 pl-9">
+              <div className="flex flex-wrap justify-end gap-1.5">
                 {activeQuestion.options.map((option) => (
                   <button
                     key={option}
                     type="button"
                     onClick={() => onSelect(option)}
-                    className="zite-option-chip rounded-xl border px-4 py-2.5 text-left text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2"
-                  >
+                    className="zite-option-chip rounded-full border px-3 py-1.5 text-left text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2"
                     {option}
                   </button>
                 ))}
@@ -237,9 +264,9 @@ export default function App() {
   return (
     <div className="min-h-[100dvh] w-full bg-background">
       {step === -1 && !chatStarted ? (
-        <DiagnosticLanding onStart={() => { pushGtmEvent('form_start'); setChatStarted(true); setStep(0); }} />
-      ) : inQuestions || step === DISCARD_STEP ? (
-        <InitialDiagnosticChat step={step} answers={answers} onSelect={select} discarded={step === DISCARD_STEP} />
+        <DiagnosticLanding onStart={() => { pushGtmEvent('form_start'); setChatStarted(true); }} />
+      ) : inQuestions || step === DISCARD_STEP || (step === -1 && chatStarted) ? (
+        <InitialDiagnosticChat step={step} answers={answers} onSelect={select} onStart={() => setStep(0)} discarded={step === DISCARD_STEP} />
       ) : (
         <main className="mx-auto flex min-h-[100dvh] w-full max-w-5xl flex-col justify-center px-3 py-4 sm:px-6 sm:py-8">
           <AnimatePresence mode="wait">
