@@ -125,12 +125,6 @@ function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
             </div>
           )}
 
-          {step >= 0 && (
-            <div className="max-w-[82%] self-end rounded-2xl rounded-br-sm bg-[#1717a8] px-4 py-3 text-sm text-white">
-              Sí, comencemos.
-            </div>
-          )}
-
           {QUESTIONS.slice(0, Math.max(0, step)).map((question, index) => (
             <div key={question.key} className="space-y-2">
               <div className="max-w-[88%] rounded-2xl rounded-bl-sm border border-white/10 bg-[#17181f] px-4 py-3 text-sm leading-relaxed text-white/90">
@@ -278,7 +272,7 @@ export default function App() {
   return (
     <div className="min-h-[100dvh] w-full bg-background">
       {step === -1 && !chatStarted ? (
-        <DiagnosticLanding onStart={() => setChatStarted(true)} />
+        <DiagnosticLanding onStart={() => { pushGtmEvent('form_start'); setChatStarted(true); setStep(0); }} />
       ) : step === -1 || inQuestions ? (
         <InitialDiagnosticChat
           step={step}
