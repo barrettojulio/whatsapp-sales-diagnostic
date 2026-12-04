@@ -62,7 +62,8 @@ export type ChatResult = {
 type PendingChatResult = Omit<ChatResult, 'nombresCompletos' | 'whatsApp' | 'nombreNegocio' | 'recordId'>
   & Partial<Pick<ChatResult, 'nombresCompletos' | 'whatsApp' | 'nombreNegocio' | 'recordId'>>;
 
-type Msg = { role: 'user' | 'assistant'; content: string };
+export type ChatMessage = { role: 'user' | 'assistant'; content: string };
+type Msg = ChatMessage;
 type ResponseFeedback = 'like' | 'dislike';
 const isYesNoQuestion = (content: string) => {
   const question = content.match(/¿([^?]+)\?/u)?.[1]?.trim();
@@ -70,7 +71,7 @@ const isYesNoQuestion = (content: string) => {
   return /^(?:sabes|conoces|tienes|usas|utilizas|vendes|inviertes|puedes|quieres|planeas|estás|has|hay|existe|cuentas con|te interesa|te gustaría)\b/iu.test(question);
 };
 
-export default function QualifyChat({ initialContext, onDone, onDiscard, formAnswers }: { initialContext: string; onDone: (r: ChatResult) => void; onDiscard: () => void; formAnswers: Record<string, string> }) {
+export default function QualifyChat({ initialContext, onDone, onDiscard, formAnswers, initialMessages = [] }: { initialContext: string; onDone: (r: ChatResult) => void; onDiscard: () => void; formAnswers: Record<string, string>; initialMessages?: ChatMessage[] }) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [typing, setTyping] = useState(true);
   const [finished, setFinished] = useState(false);
@@ -150,10 +151,9 @@ export default function QualifyChat({ initialContext, onDone, onDiscard, formAns
           return;
         }
         if (r.estadoComercial === 'descartado' || !result.califica) {
+          setMsgs([...all, { role: 'assistant', content: 'Gracias por compartir esta información. Por ahora no se cumplen las condiciones para continuar con el diagnóstico. Te recomiendo revisar primero los puntos que hemos conversado y volver cuando tu proceso esté más preparado.' }]);
+          setCompletionStatus('pending');
           setFinished(true);
-          setFinishingDiscard(true);
-          await new Promise((resolve) => setTimeout(resolve, 2200));
-          onDiscard();
           return;
         }
         setPendingResult(result);
@@ -201,7 +201,7 @@ export default function QualifyChat({ initialContext, onDone, onDiscard, formAns
             setSessionId(recovered.sessionId);
             setToken(recovered.token);
             setSessionReady(true);
-            const restoredMessages = recovered.messages as Msg[];
+            const restoredMessages = [...initialMessages, ...(recovered.messages as Msg[])];
             setMsgs(restoredMessages);
 
             if (recovered.estado === 'En proceso') {
@@ -222,9 +222,10 @@ export default function QualifyChat({ initialContext, onDone, onDiscard, formAns
               return;
             }
             if (commercialState === 'descartado' || !recovered.calificada) {
+              setMsgs([...restoredMessages, { role: 'assistant', content: 'Gracias por compartir esta información. Por ahora no se cumplen las condiciones para continuar con el diagnóstico. Puedes volver cuando tu proceso esté más preparado.' }]);
+              setCompletionStatus('pending');
               setFinished(true);
               setTyping(false);
-              onDiscard();
               return;
             }
 
@@ -241,7 +242,7 @@ export default function QualifyChat({ initialContext, onDone, onDiscard, formAns
                 role: line.startsWith('Fernanda: ') ? 'assistant' as const : 'user' as const,
                 content: line.replace(/^(?:Fernanda|Cliente): /, ''),
               }));
-            const messagesForRecovery = savedConversationMessages.length ? savedConversationMessages : restoredMessages;
+            const messagesForRecovery = [...initialMessages, ...(savedConversationMessages.length ? savedConversationMessages : restoredMessages)];
             const restoredTranscript = messagesForRecovery
               .map((message) => `${message.role === 'assistant' ? 'Fernanda' : 'Cliente'}: ${message.content}`)
               .join('\n');
@@ -320,8 +321,8 @@ export default function QualifyChat({ initialContext, onDone, onDiscard, formAns
           setSessionId(res.sessionId);
           setToken(res.token);
           setSessionReady(true);
-          setMsgs([]);
-          void ask('', res.sessionId, res.token, []);
+          setMsgs(initialMessages);
+          void ask('', res.sessionId, res.token, initialMessages);
         }
       } catch (error) {
         console.error('Error al iniciar o recuperar la sesión del diagnóstico:', error);
@@ -499,9 +500,11 @@ export default function QualifyChat({ initialContext, onDone, onDiscard, formAns
             {msgs.map((m, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
                 className={`flex max-w-[85%] flex-col ${m.role === 'assistant' ? 'self-start' : 'self-end'}`}>
-                <div className={`whitespace-pre-wrap rounded-2xl px-3.5 py-2 text-sm leading-relaxed ${m.role === 'assistant' ? 'zite-assistant-bubble rounded-tl-sm border' : 'zite-user-bubble rounded-tr-sm'}`}>
-                  {m.content}
-                </div>
+                {m.role === 'assistant' ? (
+                  <div className="whitespace-pre-wrap text-sm leading-relaxed text-foreground">{m.content}</div>
+                ) : (
+                  <div className="zite-user-bubble ml-auto w-fit max-w-full whitespace-pre-wrap rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-sm">{m.content}</div>
+                )}
                 {m.role === 'assistant' && (
                   <div className="mt-1 flex items-center gap-1 self-start">
                     <span className="sr-only">Valora esta respuesta:</span>
@@ -529,12 +532,12 @@ export default function QualifyChat({ initialContext, onDone, onDiscard, formAns
             ))}
           </AnimatePresence>
           {finishingDiscard && (
-            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="zite-assistant-bubble flex items-center gap-2 self-start rounded-2xl rounded-tl-sm border px-3.5 py-3 text-sm" role="status" aria-live="polite">
+            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-2 self-start py-2 text-sm text-muted-foreground" role="status" aria-live="polite">
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />Finalizando conversación…
             </motion.div>
           )}
           {typing && (
-            <div className="zite-assistant-bubble flex gap-1 self-start rounded-2xl rounded-tl-sm border px-3.5 py-3" aria-label="El asistente está preparando una respuesta">
+            <div className="flex gap-1 self-start py-3" aria-label="El asistente está preparando una respuesta">
               {[0, 1, 2].map((d) => (
                 <motion.span key={d} className="h-1.5 w-1.5 rounded-full bg-muted-foreground" aria-hidden="true"
                   animate={{ opacity: [0.3, 1, 0.3] }} transition={{ duration: 0.9, repeat: Infinity, delay: d * 0.15 }} />
