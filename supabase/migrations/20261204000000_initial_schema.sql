@@ -82,7 +82,7 @@ CREATE TABLE public.sesiones_de_diagnostico (
   calificada boolean,
   criterio_sector_elegible boolean,
   criterio_problema_comercial boolean,
-  criterio_presupuesto_usd200 boolean,
+  criterio_disposicion_a_invertir boolean,
   criterio_autoridad_de_decision boolean,
   criterio_urgencia boolean,
   lead_asociado_id uuid
