@@ -34,7 +34,6 @@ CREATE TABLE public.diagnosticos_whatsapp (
   costo_por_compra_reportado text,
   meta_muestra_compras_atribuidas text,
   problema_comercial_concreto boolean,
-  presupuesto_minimo_usd200 boolean,
   tiene_autoridad_para_decidir boolean,
   urgencia boolean,
   servicios_complementarios text[],
