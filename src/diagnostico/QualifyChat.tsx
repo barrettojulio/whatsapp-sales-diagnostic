@@ -464,7 +464,7 @@ export default function QualifyChat({ initialContext, onDone, onDiscard, formAns
   };
 
   return (
-    <div className="flex h-[100dvh] min-h-[620px] w-full flex-col overflow-hidden rounded-none border-0 bg-card shadow-none">
+    <div className="flex h-[100dvh] min-h-0 w-full flex-col overflow-hidden rounded-none border-0 bg-card shadow-none">
         <div className="flex items-center gap-3 border-b bg-foreground px-4 py-3 text-background">
           <motion.span
             className="relative flex h-9 w-9 items-center justify-center rounded-full bg-rose-200 text-rose-800"
