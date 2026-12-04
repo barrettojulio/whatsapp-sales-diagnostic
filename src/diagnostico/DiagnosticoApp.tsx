@@ -119,7 +119,7 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
             <Feedback id="welcome" />
           </div>
 
-          {QUESTIONS.slice(0, Math.min(QUESTIONS.length, Math.max(0, step))).map((question) => (
+          {QUESTIONS.filter((question, index) => answers[question.key] !== undefined && (discarded || index < step)).map((question) => (
             <div key={question.key} className="space-y-1">
               <p className="max-w-[88%] text-sm leading-relaxed text-foreground">{question.title}</p>
               <Feedback id={`question-${question.key}`} />
