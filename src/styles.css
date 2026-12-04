@@ -154,3 +154,144 @@
     color: var(--color-foreground);
   }
 }
+
+
+/* Identidad visual trasladada desde la versión Zite de Ecoss Lead */
+@layer base {
+  body {
+    font-family: 'Inter', 'Helvetica Neue', sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+  }
+  h1, h2, h3 {
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+  }
+  ::selection {
+    background: #3165cf;
+    color: #fbfbfb;
+  }
+}
+
+.zite-landing,
+.zite-chat {
+  --zite-cream: #F6F1E9;
+  --zite-paper: #FBF9F5;
+  --zite-sand: #EFE7D9;
+  --zite-ink: #0B0C0D;
+  --zite-muted: #4A463E;
+  --zite-orange: #FF4802;
+  color: var(--zite-ink);
+  font-family: 'Inter', 'Helvetica Neue', sans-serif;
+}
+
+.zite-landing {
+  background: var(--zite-cream);
+}
+.zite-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  color: var(--zite-ink);
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.zite-eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  background: var(--zite-orange);
+}
+.zite-display {
+  color: var(--zite-ink);
+  letter-spacing: -.045em;
+  line-height: 1.02;
+}
+.zite-accent {
+  color: var(--zite-orange);
+  font-style: italic;
+}
+.zite-landing p:not(.zite-eyebrow) {
+  color: var(--zite-muted);
+}
+.zite-primary-button {
+  background: var(--zite-orange);
+  color: #fff;
+  border: 1px solid var(--zite-orange);
+  border-radius: 10px;
+}
+.zite-primary-button:hover {
+  background: #e94000;
+  border-color: #e94000;
+}
+.zite-chat-shell {
+  background: var(--zite-cream);
+  color: var(--zite-ink);
+}
+.zite-chat-header {
+  background: var(--zite-ink);
+  border-color: rgba(255,255,255,.12);
+  color: #fff;
+}
+.zite-chat-avatar {
+  background: #F3C9B8;
+  color: #8C2D0C;
+}
+.zite-online {
+  color: rgba(255,255,255,.75);
+}
+.zite-chat-scroll {
+  background: var(--zite-cream);
+}
+.zite-assistant-bubble {
+  background: var(--zite-paper);
+  border-color: #DED5C8;
+  color: var(--zite-ink);
+  box-shadow: 0 1px 2px rgba(11,12,13,.04);
+}
+.zite-user-bubble {
+  background: var(--zite-orange);
+  color: #fff;
+}
+.zite-option-chip {
+  background: var(--zite-paper);
+  border-color: #D8CFC2;
+  color: var(--zite-ink);
+}
+.zite-option-chip:hover {
+  background: var(--zite-sand);
+  border-color: var(--zite-orange);
+}
+.zite-chat-hint {
+  color: #777066;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.zite-contact-panel {
+  background: var(--zite-cream);
+  border-color: #DED5C8;
+}
+.zite-contact-card {
+  background: var(--zite-paper);
+  border-color: #DED5C8;
+  box-shadow: 0 1px 2px rgba(11,12,13,.04);
+}
+.zite-contact-step {
+  background: #FCE2D7;
+  color: #B83300;
+}
+.zite-chat-input {
+  background: var(--zite-paper);
+  border-color: #D8CFC2;
+  color: var(--zite-ink);
+}
+.zite-chat-input:focus {
+  border-color: var(--zite-orange);
+  --tw-ring-color: rgba(255,72,2,.2);
+}
