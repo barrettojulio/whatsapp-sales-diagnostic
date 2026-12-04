@@ -57,83 +57,102 @@ if (typeof document !== 'undefined' && !document.querySelector('meta[name="robot
   document.head.appendChild(meta);
 }
 
-function Intro({ onStart }: { onStart: () => void }) {
-  return (
-    <div className="space-y-7">
-      <span className="eyebrow">Diagnóstico · Ventas por WhatsApp</span>
-      <h1 className="text-[2.5rem] leading-[1.02] tracking-[-0.045em] sm:text-5xl">
-        Te mostraré qué puede estar frenando tus ventas <span className="em-accent">online</span>.
-      </h1>
-      <p className="max-w-md text-muted-foreground">
-        En Ecoss Lead ayudamos a negocios que venden productos físicos por internet, ya sea por WhatsApp o chat,
-        redes sociales o una tienda online: ropa, calzado, tecnología, ferretería, repuestos, cosmética y artículos para el hogar.
-      </p>
-      <p className="max-w-md text-muted-foreground">Fernanda, asistente virtual de Ecoss Lead, te hará algunas preguntas para comprender tu proceso comercial y preparar un diagnóstico inicial.</p>
-      <div className="grid grid-cols-3 gap-px overflow-hidden rounded-xl border bg-border">
-        <div className="flex min-h-[7.5rem] min-w-0 flex-col justify-center bg-card p-3 sm:min-h-[8rem] sm:p-4">
-          <p className="text-2xl font-semibold leading-tight tracking-[-0.04em] sm:text-3xl">20+</p>
-          <p className="mono-label mt-1 text-muted-foreground">Negocios diagnosticados</p>
-        </div>
-        <div className="flex min-h-[7.5rem] min-w-0 flex-col justify-center bg-card p-3 sm:min-h-[8rem] sm:p-4">
-          <p className="text-2xl font-semibold leading-tight tracking-[-0.04em] sm:text-3xl">Sin costo</p>
-          <p className="mono-label mt-1 text-muted-foreground">Diagnóstico inicial</p>
-        </div>
-        <div className="flex min-h-[7.5rem] min-w-0 flex-col justify-center bg-card p-3 sm:min-h-[8rem] sm:p-4">
-          <p className="text-2xl font-semibold leading-tight tracking-[-0.04em] sm:text-3xl">USD 25</p>
-          <p className="mono-label mt-1 text-muted-foreground">Asesoría + Diagnóstico</p>
-        </div>
-      </div>
-      <div className="space-y-3">
-        <Button data-btn size="lg" onClick={onStart} className="w-full sm:w-auto">
-          Empezar mi diagnóstico <ArrowUpRight className="ml-1 h-4 w-4" />
-        </Button>
-      </div>
-    </div>
-  );
-}
+function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
+  step: number;
+  answers: Answers;
+  onStart: () => void;
+  onSelect: (value: string) => void;
+}) {
+  const activeQuestion = step >= 0 && step < QUESTIONS.length ? QUESTIONS[step] : null;
+  const progress = step >= 0 ? Math.round((step / QUESTIONS.length) * 100) : 0;
 
-const QUESTION_PROGRESS_HINTS = [
-  'Empezaré por tus ventas',
-  'Te preguntaré por WhatsApp',
-  'Te preguntaré por tus productos',
-  'Revisaré tu proceso de pedidos',
-  'Te preguntaré por tus anuncios',
-  'Terminaré con tus planes',
-];
-
-function Question({ index, value, onSelect }: { index: number; value?: string; onSelect: (v: string) => void }) {
-  const q = QUESTIONS[index];
   return (
-    <div className="space-y-5">
-      <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-primary"><q.icon className="h-5 w-5" /></span>
-        <p className="mono-label font-medium text-primary">Pregunta {index + 1} de {TOTAL} · {QUESTION_PROGRESS_HINTS[index]}</p>
+    <section className="flex h-[100dvh] min-h-[620px] w-full flex-col bg-background">
+      <header className="flex shrink-0 items-center gap-3 border-b bg-card px-4 py-3 sm:px-6">
+        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground">
+          <MessageCircle className="h-5 w-5" aria-hidden="true" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold leading-tight">Fernanda</p>
+          <p className="text-xs text-muted-foreground">Asistente de Ecoss Lead</p>
+        </div>
+        <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <span className="h-2 w-2 rounded-full bg-emerald-500" /> En línea
+        </span>
+      </header>
+
+      {step >= 0 && (
+        <div className="h-1 shrink-0 bg-muted">
+          <div className="h-full bg-primary transition-all duration-300" style={{ width: `${progress}%` }} />
+        </div>
+      )}
+
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-muted/20 px-4 py-6 sm:px-8">
+        <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4">
+          <p className="py-2 text-center text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+            Diagnóstico comercial inicial
+          </p>
+          <div className="flex max-w-[88%] items-end gap-2 self-start">
+            <span className="mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+              <MessageCircle className="h-3.5 w-3.5" />
+            </span>
+            <div className="rounded-2xl rounded-bl-sm border bg-card px-4 py-3 text-sm leading-relaxed shadow-sm">
+              Hola. Soy Fernanda, asistente de Ecoss Lead. Te acompañaré con unas preguntas para conocer cómo funciona actualmente tu proceso de ventas y detectar oportunidades de mejora.
+              <p className="mt-2 font-medium">Vamos a iniciar con tu diagnóstico comercial inicial. ¿Comenzamos?</p>
+            </div>
+          </div>
+
+          {step >= 0 && (
+            <div className="max-w-[82%] self-end rounded-2xl rounded-br-sm bg-primary px-4 py-3 text-sm text-primary-foreground shadow-sm">
+              Sí, comencemos.
+            </div>
+          )}
+
+          {QUESTIONS.slice(0, Math.max(0, step)).map((question, index) => (
+            <div key={question.key} className="space-y-2">
+              <div className="max-w-[88%] rounded-2xl rounded-bl-sm border bg-card px-4 py-3 text-sm leading-relaxed shadow-sm">
+                {question.title}
+              </div>
+              <div className="max-w-[82%] self-end rounded-2xl rounded-br-sm bg-primary px-4 py-3 text-sm text-primary-foreground shadow-sm">
+                {answers[question.key]}
+              </div>
+            </div>
+          ))}
+
+          {activeQuestion && (
+            <div className="space-y-3">
+              <div className="flex max-w-[88%] items-end gap-2 self-start">
+                <span className="mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                  <MessageCircle className="h-3.5 w-3.5" />
+                </span>
+                <div className="rounded-2xl rounded-bl-sm border bg-card px-4 py-3 text-sm leading-relaxed shadow-sm">
+                  <span className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                    Pregunta {step + 1} de {QUESTIONS.length}
+                  </span>
+                  {activeQuestion.title}
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2 pl-9">
+                {activeQuestion.options.map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    onClick={() => onSelect(option)}
+                    className="rounded-full border border-primary/25 bg-card px-4 py-2.5 text-left text-sm font-medium transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="mt-auto pt-5 text-center text-xs text-muted-foreground">
+            Tus respuestas nos ayudarán a preparar un diagnóstico más preciso.
+          </div>
+        </div>
       </div>
-      <h2 className="text-[1.75rem] leading-[1.1]">{q.title}<span className="ml-1 text-primary">*</span></h2>
-      <div className="space-y-3" role="radiogroup">
-        {q.options.map((opt, i) => {
-          const selected = value === opt;
-          return (
-            <button
-              key={opt}
-              role="radio"
-              aria-checked={selected}
-              onClick={() => onSelect(opt)}
-              className={`flex w-full items-center gap-3 rounded-xl border bg-card px-4 py-3.5 text-left transition-all hover:border-foreground/40 ${
-                selected ? 'border-primary bg-accent ring-1 ring-primary' : 'border-border'
-              }`}
-            >
-              <span className={`mono-label flex h-7 w-7 shrink-0 items-center justify-center rounded-md border font-medium ${
-                selected ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-muted-foreground'
-              }`}>
-                {selected ? <Check className="h-4 w-4" /> : String.fromCharCode(65 + i)}
-              </span>
-              <span className="font-medium tracking-[-0.01em]">{opt}</span>
-            </button>
-          );
-        })}
-      </div>
-    </div>
+    </section>
   );
 }
 
@@ -244,51 +263,40 @@ export default function App() {
   ].join('\n');
 
   return (
-    <div className="min-h-screen bg-background">
-      {inQuestions && <Progress value={((step + 1) / TOTAL) * 100} className="h-1 rounded-none" />}
-      <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-center px-5 py-10">
-        <AnimatePresence mode="wait">
-          <motion.div key={step} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.25 }}>
-            {step === -1 && <Intro onStart={() => { pushGtmEvent('form_start'); setStep(0); }} />}
-            {inQuestions && <Question index={step} value={answers[QUESTIONS[step].key]} onSelect={select} />}
-            {step === DISCARD_STEP && <Discard />}
-            {step === CHAT_STEP && (
-              <QualifyChat
-                initialContext={chatContext}
-                formAnswers={answers}
-                onDone={(result) => { setChat(result); setRecordId(result.recordId); storeGtmUserData(result); pushGtmEvent('qualified_lead'); setStep(RESULT_STEP); }}
-                onDiscard={() => setStep(DISCARD_STEP)}
-              />
-            )}
-            {step === RESULT_STEP && chat && (
-              <DiagnosisResult
-                items={chat.diagnostico}
-                profile={chat.perfil}
-                recomendaciones={chat.recomendaciones}
-                onNext={() => setStep(BOOKING_STEP)}
-              />
-            )}
-            {step === BOOKING_STEP && chat && <Booking recordId={recordId} sessionId={chat.sessionId} token={chat.token} />}
-          </motion.div>
-        </AnimatePresence>
-        {inQuestions && (
-          <div className="mt-8 flex items-center justify-between">
-            <Button data-btn variant="ghost" onClick={() => setStep((s) => s - 1)}>
-              <ArrowLeft className="mr-2 h-4 w-4" /> Atrás
-            </Button>
-            {isLast ? (
-              <Button data-btn disabled={!answers[QUESTIONS[step].key]}
-                onClick={() => setStep(CHAT_STEP)}>
-                Siguiente
-              </Button>
-            ) : (
-              <Button data-btn variant="outline" disabled={!answers[QUESTIONS[step].key]} onClick={goNext}>
-                Siguiente <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            )}
-          </div>
-        )}
-      </main>
+    <div className="min-h-[100dvh] w-full bg-background">
+      {step === -1 || inQuestions ? (
+        <InitialDiagnosticChat
+          step={step}
+          answers={answers}
+          onStart={() => { pushGtmEvent('form_start'); setStep(0); }}
+          onSelect={select}
+        />
+      ) : (
+        <main className="mx-auto flex min-h-[100dvh] w-full max-w-5xl flex-col justify-center px-3 py-4 sm:px-6 sm:py-8">
+          <AnimatePresence mode="wait">
+            <motion.div key={step} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.25 }} className="w-full">
+              {step === DISCARD_STEP && <Discard />}
+              {step === CHAT_STEP && (
+                <QualifyChat
+                  initialContext={chatContext}
+                  formAnswers={answers}
+                  onDone={(result) => { setChat(result); setRecordId(result.recordId); storeGtmUserData(result); pushGtmEvent('qualified_lead'); setStep(RESULT_STEP); }}
+                  onDiscard={() => setStep(DISCARD_STEP)}
+                />
+              )}
+              {step === RESULT_STEP && chat && (
+                <DiagnosisResult
+                  items={chat.diagnostico}
+                  profile={chat.perfil}
+                  recomendaciones={chat.recomendaciones}
+                  onNext={() => setStep(BOOKING_STEP)}
+                />
+              )}
+              {step === BOOKING_STEP && chat && <Booking recordId={recordId} sessionId={chat.sessionId} token={chat.token} />}
+            </motion.div>
+          </AnimatePresence>
+        </main>
+      )}
     </div>
   );
 }
