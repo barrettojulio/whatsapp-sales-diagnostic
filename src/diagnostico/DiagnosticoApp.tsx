@@ -250,7 +250,6 @@ export default function App() {
                   formAnswers={answers}
                   initialMessages={initialMessages}
                   onDone={(result) => { setChat(result); setRecordId(result.recordId); storeGtmUserData(result); pushGtmEvent('qualified_lead'); setStep(RESULT_STEP); }}
-                  onDiscard={() => setStep(DISCARD_STEP)}
                 />
               )}
               {step === RESULT_STEP && chat && (
