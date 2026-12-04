@@ -66,7 +66,7 @@ function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
   const progress = step >= 0 ? Math.round(((step + 1) / QUESTIONS.length) * 100) : 0;
 
   return (
-    <section className="flex h-[100dvh] min-h-[620px] w-full flex-col bg-background">
+    <section className="flex h-[100dvh] min-h-0 w-full flex-col bg-background">
       <header className="flex shrink-0 items-center gap-3 border-b bg-card px-4 py-3 sm:px-6">
         <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground">
           <MessageCircle className="h-5 w-5" aria-hidden="true" />
