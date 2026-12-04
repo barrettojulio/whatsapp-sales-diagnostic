@@ -1,15 +1,13 @@
 import { z } from 'zod/v3';
 import { createServerFn } from '@tanstack/react-start';
 import { requireCrmAdmin } from '@/lib/crm-auth';
-import { zite } from '@/lib/zite-db.server';
+import { hasLeadActivity, zite } from '@/lib/zite-db.server';
 
 const STAPE_DATA_URL = 'https://sst.juliobarreto.com/data?v=2&event=purchase';
 const PURCHASE_SENT_NOTE = 'Evento Purchase enviado a Stape.';
 
 async function purchaseWasSent(leadId: string) {
-  const { listLeadActivity } = await import('@/lib/zite-db.server');
-  const activities = await listLeadActivity(leadId);
-  return activities.some((activity) => activity.tipo === 'Nota' && activity.nota === PURCHASE_SENT_NOTE);
+  return hasLeadActivity(leadId, 'Nota', PURCHASE_SENT_NOTE);
 }
 
 async function sendPurchaseToStape(leadId: string, value: number) {
