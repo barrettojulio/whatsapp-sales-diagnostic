@@ -16,12 +16,12 @@ function expiresAt() {
 export const createSession = createServerFn({ method: 'POST' })
   .inputValidator((d: unknown) => (z.object({
     respuestas: z.object({
-      vendePorWhatsApp: z.string().min(1),
-      tipoDeWhatsApp: z.string().min(1),
-      comoMuestraProductos: z.string().min(1),
-      gestionDeConversaciones: z.string().min(1),
-      inversionEnPublicidad: z.string().min(1),
-      disposicionAInvertir: z.string().min(1),
+      vendePorWhatsApp: z.enum(['Sí', 'No']),
+      tipoDeWhatsApp: z.enum(['WhatsApp personal', 'WhatsApp Business', 'WhatsApp API', 'No estoy seguro']),
+      comoMuestraProductos: z.enum(['Envío fotos y precios.', 'Catálogo de WhatsApp.', 'Catálogo PDF.', 'Enlace a mi tienda online.', 'Utilizo varias opciones.']),
+      gestionDeConversaciones: z.enum(['Yo atiendo todo.', 'Tengo un equipo.', 'Utilizo un CRM.', 'No tengo un proceso organizado.']),
+      inversionEnPublicidad: z.enum(['No invierto actualmente.', 'Menos de $150', 'Entre $150 y $500', 'Entre $501 y $1000', 'Más de $1000.']),
+      disposicionAInvertir: z.enum(['Sí, estoy dispuesto a invertir.', 'Primero quisiera conocer la propuesta.', 'No tengo previsto invertir por el momento.']),
     }),
   })).parse(d))
   .handler(async ({ data: input }) => {
