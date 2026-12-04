@@ -71,7 +71,7 @@ const isYesNoQuestion = (content: string) => {
   return /^(?:sabes|conoces|tienes|usas|utilizas|vendes|inviertes|puedes|quieres|planeas|estás|has|hay|existe|cuentas con|te interesa|te gustaría)\b/iu.test(question);
 };
 
-export default function QualifyChat({ initialContext, onDone, onDiscard, formAnswers, initialMessages = [] }: { initialContext: string; onDone: (r: ChatResult) => void; onDiscard: () => void; formAnswers: Record<string, string>; initialMessages?: ChatMessage[] }) {
+export default function QualifyChat({ initialContext, onDone, formAnswers, initialMessages = [] }: { initialContext: string; onDone: (r: ChatResult) => void; formAnswers: Record<string, string>; initialMessages?: ChatMessage[] }) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [typing, setTyping] = useState(true);
   const [finished, setFinished] = useState(false);
@@ -242,7 +242,7 @@ export default function QualifyChat({ initialContext, onDone, onDiscard, formAns
                 role: line.startsWith('Fernanda: ') ? 'assistant' as const : 'user' as const,
                 content: line.replace(/^(?:Fernanda|Cliente): /, ''),
               }));
-            const messagesForRecovery = [...initialMessages, ...(savedConversationMessages.length ? savedConversationMessages : restoredMessages)];
+            const messagesForRecovery = savedConversationMessages.length ? [...initialMessages, ...savedConversationMessages] : restoredMessages;
             const restoredTranscript = messagesForRecovery
               .map((message) => `${message.role === 'assistant' ? 'Fernanda' : 'Cliente'}: ${message.content}`)
               .join('\n');
@@ -556,38 +556,37 @@ export default function QualifyChat({ initialContext, onDone, onDiscard, formAns
         )}
         {contactStep !== null && !finished && (
           <form onSubmit={submitContactAnswer} className="zite-contact-panel border-t p-3">
-            <div className="zite-contact-card space-y-3 rounded-xl border p-4">
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-sm font-semibold text-foreground">Confirmación de datos</span>
-                <span className="zite-contact-step rounded-full px-3 py-1 text-xs font-semibold">Dato {contactStep + 1} de 3</span>
-              </div>
-              <div className="h-1.5 overflow-hidden rounded-full bg-muted">
-                <div className="h-full rounded-full bg-primary transition-all duration-300" style={{ width: `${((contactStep + 1) / 3) * 100}%` }} />
-              </div>
-              <p className="text-xs text-muted-foreground">Usaremos estos datos para registrar tu diagnóstico y contactarte sobre este proceso.</p>
-              <div className="space-y-2">
-                {contactStep === 0 && <>
-                  <label htmlFor="contact-full-name" className="text-sm font-medium">Nombres completos</label>
-                  <input id="contact-full-name" autoFocus value={contactName} onChange={(e) => setContactName(e.target.value)} maxLength={150} placeholder="Ej. María Fernanda López" className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20" disabled={contactSaving} />
-                </>}
-                {contactStep === 1 && <>
-                  <label htmlFor="contact-whatsapp" className="text-sm font-medium">Número de WhatsApp</label>
-                  <div className="flex gap-2">
-                    <CountryCodePicker value={contactCountry} onChange={setContactCountry} />
-                    <input id="contact-whatsapp" autoFocus value={contactPhone} onChange={(e) => setContactPhone(e.target.value)} maxLength={25} type="tel" inputMode="tel" placeholder="Ej. 99 123 4567" className="h-11 min-w-0 flex-1 rounded-lg border border-input bg-background px-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20" disabled={contactSaving} />
-                  </div>
-                </>}
-                {contactStep === 2 && <>
-                  <label htmlFor="contact-business-name" className="text-sm font-medium">Nombre del negocio</label>
-                  <input id="contact-business-name" autoFocus value={contactBusiness} onChange={(e) => setContactBusiness(e.target.value)} maxLength={150} placeholder="Ej. Tienda deportiva" className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20" disabled={contactSaving} />
-                </>}
-              </div>
-              {contactError && <p role="alert" className="text-sm text-destructive">{contactError}</p>}
-              <button type="submit" disabled={contactSaving || (contactStep === 0 ? !contactName.trim() : contactStep === 1 ? !contactPhone.trim() : !contactBusiness.trim())} className="zite-primary-button flex h-11 w-full items-center justify-center rounded-lg px-4 text-sm font-medium transition hover:opacity-90 disabled:opacity-50">
-                {contactSaving ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Guardando datos…</> : contactStep === 2 ? 'Confirmar y ver mi diagnóstico' : 'Continuar'}
-                {!contactSaving && <Send className="ml-2 h-4 w-4" />}
+            <div className="flex items-end gap-2">
+              {contactStep === 1 && <CountryCodePicker value={contactCountry} onChange={setContactCountry} />}
+              <label className="sr-only" htmlFor="contact-chat-input">
+                {contactStep === 0 ? 'Nombres completos' : contactStep === 1 ? 'Número de WhatsApp' : 'Nombre del negocio'}
+              </label>
+              <input
+                id="contact-chat-input"
+                autoFocus
+                value={contactStep === 0 ? contactName : contactStep === 1 ? contactPhone : contactBusiness}
+                onChange={(event) => {
+                  if (contactStep === 0) setContactName(event.target.value);
+                  else if (contactStep === 1) setContactPhone(event.target.value);
+                  else setContactBusiness(event.target.value);
+                }}
+                maxLength={contactStep === 1 ? 25 : 150}
+                type={contactStep === 1 ? 'tel' : 'text'}
+                inputMode={contactStep === 1 ? 'tel' : 'text'}
+                placeholder={contactStep === 0 ? 'Escribe tus nombres completos…' : contactStep === 1 ? 'Escribe tu WhatsApp…' : '¿Cómo se llama tu negocio?'}
+                disabled={contactSaving}
+                className="zite-chat-input min-h-11 min-w-0 flex-1 rounded-2xl border px-4 py-3 text-sm outline-none focus-visible:ring-2 disabled:opacity-60"
+              />
+              <button
+                type="submit"
+                disabled={contactSaving || (contactStep === 0 ? !contactName.trim() : contactStep === 1 ? !contactPhone.trim() : !contactBusiness.trim())}
+                aria-label="Enviar respuesta"
+                className="zite-primary-button flex h-11 w-11 shrink-0 items-center justify-center rounded-full disabled:opacity-40"
+              >
+                {contactSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" aria-hidden="true" />}
               </button>
             </div>
+            {contactError && <p role="alert" className="px-2 pt-2 text-sm text-destructive">{contactError}</p>}
           </form>
         )}
         {showQuickReplies && (
