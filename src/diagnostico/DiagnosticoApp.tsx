@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Check, Lightbulb, Loader2, MessageCircle, Package, RefreshCw } from 'lucide-react';
+import { ArrowUpRight, Bot, Lightbulb, MessageCircle, Package, RefreshCw, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import QualifyChat, { type ChatResult } from './QualifyChat';
 import { QUESTIONS, type FieldKey } from './questions';
@@ -54,6 +54,41 @@ if (typeof document !== 'undefined' && !document.querySelector('meta[name="robot
   meta.name = 'robots';
   meta.content = 'noindex, nofollow';
   document.head.appendChild(meta);
+}
+
+function DiagnosticLanding({ onStart }: { onStart: () => void }) {
+  return (
+    <main className="relative flex min-h-[100dvh] w-full items-center justify-center overflow-hidden bg-[#f4f5f7] px-5 py-12">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(186,225,245,0.48)_0%,_rgba(244,245,247,0)_58%)]" />
+      <div className="relative z-10 mx-auto flex w-full max-w-4xl -translate-y-5 flex-col items-center text-center">
+        <div className="mb-5 flex h-28 w-28 items-center justify-center rounded-full border border-white/80 bg-white/90 shadow-[0_8px_30px_rgba(35,70,100,0.08)]">
+          <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-sky-100 to-blue-200 text-slate-700">
+            <Bot className="h-12 w-12" strokeWidth={1.5} aria-hidden="true" />
+          </div>
+        </div>
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">ECOSS LEAD</p>
+        <h1 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Diagnóstico comercial</h1>
+        <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+          👋 Descubre cómo está funcionando tu proceso de ventas por WhatsApp y dónde puedes mejorar.
+        </p>
+
+        <button
+          type="button"
+          onClick={onStart}
+          className="mt-16 flex min-h-[126px] w-full max-w-3xl flex-col justify-between rounded-[22px] border border-white bg-white px-5 py-5 text-left shadow-[0_12px_36px_rgba(20,35,50,0.07)] transition-shadow hover:shadow-[0_16px_42px_rgba(20,35,50,0.11)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-4 sm:px-7"
+        >
+          <span className="text-sm text-slate-400 sm:text-base">Inicia tu diagnóstico comercial...</span>
+          <span className="flex items-center justify-between">
+            <span className="text-xs text-slate-400">Te tomará unos minutos</span>
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-800 transition-colors group-hover:bg-slate-200">
+              <Send className="h-5 w-5" aria-hidden="true" />
+            </span>
+          </span>
+        </button>
+        <p className="mt-5 text-xs text-slate-400">Conversación guiada con Fernanda, asistente de Ecoss Lead</p>
+      </div>
+    </main>
+  );
 }
 
 function InitialDiagnosticChat({ step, answers, onStart, onSelect }: {
@@ -228,6 +263,7 @@ export default function App() {
   const saved = (() => { try { return JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch { return null; } })();
   const resumable = saved && saved.step >= 0 && saved.step < QUESTIONS.length;
   const [step, setStep] = useState<number>(resumable ? saved.step : -1); // -1 intro, QUESTIONS.length = done
+  const [chatStarted, setChatStarted] = useState<boolean>(Boolean(resumable));
   const [answers, setAnswers] = useState<Answers>(resumable ? saved.answers ?? {} : {});
   const [chat, setChat] = useState<ChatResult | null>(null);
   const [recordId, setRecordId] = useState('');
@@ -267,7 +303,9 @@ export default function App() {
 
   return (
     <div className="min-h-[100dvh] w-full bg-background">
-      {step === -1 || inQuestions ? (
+      {step === -1 && !chatStarted ? (
+        <DiagnosticLanding onStart={() => setChatStarted(true)} />
+      ) : step === -1 || inQuestions ? (
         <InitialDiagnosticChat
           step={step}
           answers={answers}
