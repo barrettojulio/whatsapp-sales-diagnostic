@@ -38,7 +38,7 @@ export const createSession = createServerFn({ method: 'POST' })
         calificada: false,
         criterioSectorElegible: false,
         criterioProblemaComercial: false,
-        criterioPresupuestoUsd200: false,
+        criterioDisposicionAInvertir: false,
         criterioAutoridadDeDecision: false,
         criterioUrgencia: false,
         leadAsociado: null,

@@ -1,0 +1,32 @@
+name: Clean expired Google Calendar holds
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cleanup-calendar-holds
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Release unpaid temporary holds
+        env:
+          CLEANUP_URL: ${{ vars.LOVABLE_CLEANUP_URL }}
+          CRON_SECRET: ${{ secrets.LOVABLE_CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "$CLEANUP_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "Configure repository variable LOVABLE_CLEANUP_URL and secret LOVABLE_CRON_SECRET."
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 30 \
+            -X POST \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "$CLEANUP_URL"

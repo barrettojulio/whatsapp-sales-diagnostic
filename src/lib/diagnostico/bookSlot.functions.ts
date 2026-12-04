@@ -6,7 +6,6 @@ import {
   getAppointmentSyncPatch,
   listConfirmedDiagnosisEvents,
   listPendingPaymentHolds,
-  addBusinessHours,
   PAYMENT_HOLD_TYPE,
   SLOT_MIN,
 } from '@/lib/calendar.server';
@@ -59,7 +58,7 @@ export const bookSlot = createServerFn({ method: 'POST' })
     // 3. Buscar el diagnóstico y verificar que esté calificado
     const rec = await zite.diagnosticosWhatsApp.findOne({ id: input.recordId });
     if (!rec || !rec.califica || !rec.correo) throw new Error('No se puede agendar para este registro.');
-    const { slots, cal, timeZone } = await freeSlots();
+    const { slots, cal } = await freeSlots();
     const confirmedEvents = await listConfirmedDiagnosisEvents(cal, rec.id, rec.citaAgendada);
     if (confirmedEvents.length > 1) {
       throw new Error('Este lead tiene más de una cita confirmada; revisa Google Calendar y el CRM antes de agendar.');
@@ -83,7 +82,7 @@ export const bookSlot = createServerFn({ method: 'POST' })
     if (!slots.includes(start)) throw new Error('Ese horario ya no está disponible. Elige otro.');
     const end = new Date(Date.parse(start) + SLOT_MIN * 60_000).toISOString();
     const now = Date.now();
-    const holdExpiresAt = Math.min(addBusinessHours(now, 4, timeZone), Date.parse(start) - 30 * 60_000);
+    const holdExpiresAt = Math.min(now + 15 * 60_000, Date.parse(start) - 30 * 60_000);
     const paymentMethodLabel = input.paymentMethod === 'transfer' ? 'transferencia o depósito' : 'tarjeta mediante PayPhone';
     let calendarEventId: string | undefined;
     const holdDetails = {

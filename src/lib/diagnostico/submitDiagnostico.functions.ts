@@ -50,7 +50,7 @@ export const submitDiagnostico = createServerFn({ method: 'POST' })
     }
 
     // 5. Confirmar que los cinco criterios se cumplen en el servidor
-    if (!(session.criterioSectorElegible && session.criterioProblemaComercial && session.criterioPresupuestoUsd200 && session.criterioAutoridadDeDecision && session.criterioUrgencia)) {
+    if (!(session.criterioSectorElegible && session.criterioProblemaComercial && session.criterioDisposicionAInvertir && session.criterioAutoridadDeDecision && session.criterioUrgencia)) {
       throw new Error('No se cumplen los cinco criterios de calificación.');
     }
 

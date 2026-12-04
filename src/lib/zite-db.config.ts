@@ -37,7 +37,6 @@ export const TABLES = {
    "costoPorCompraReportado": "costo_por_compra_reportado",
    "metaMuestraComprasAtribuidas": "meta_muestra_compras_atribuidas",
    "problemaComercialConcreto": "problema_comercial_concreto",
-   "presupuestoMinimoUsd200": "presupuesto_minimo_usd200",
    "tieneAutoridadParaDecidir": "tiene_autoridad_para_decidir",
    "urgencia": "urgencia",
    "serviciosComplementarios": "servicios_complementarios",
@@ -82,7 +81,7 @@ export const TABLES = {
    "calificada": "calificada",
    "criterioSectorElegible": "criterio_sector_elegible",
    "criterioProblemaComercial": "criterio_problema_comercial",
-   "criterioPresupuestoUsd200": "criterio_presupuesto_usd200",
+   "criterioDisposicionAInvertir": "criterio_presupuesto_usd200",
    "criterioAutoridadDeDecision": "criterio_autoridad_de_decision",
    "criterioUrgencia": "criterio_urgencia",
    "leadAsociado": "lead_asociado_id"
