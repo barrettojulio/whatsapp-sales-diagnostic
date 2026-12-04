@@ -7,14 +7,9 @@ const STAPE_DATA_URL = 'https://sst.juliobarreto.com/data?v=2&event=purchase';
 const PURCHASE_SENT_NOTE = 'Evento Purchase enviado a Stape.';
 
 async function purchaseWasSent(leadId: string) {
-  const { rows } = await zite.sql({
-    query: `SELECT a."id" FROM "ActividadLeads" a
-      JOIN "ActividadLeadsDiagnosticosWhatsApp" l ON l."actividadLeadsId" = a.id
-      WHERE l."diagnosticosWhatsAppId" = $1 AND a."tipo" = $2 AND a."nota" = $3
-      LIMIT 1`,
-    params: [leadId, 'Nota', PURCHASE_SENT_NOTE],
-  });
-  return rows.length > 0;
+  const { listLeadActivity } = await import('@/lib/zite-db.server');
+  const activities = await listLeadActivity(leadId);
+  return activities.some((activity) => activity.tipo === 'Nota' && activity.nota === PURCHASE_SENT_NOTE);
 }
 
 async function sendPurchaseToStape(leadId: string, value: number) {
