@@ -521,9 +521,9 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
               <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
                 className={`flex max-w-[92%] flex-col sm:max-w-[85%] ${m.role === 'assistant' ? 'self-start' : 'self-end'}`}>
                 {m.role === 'assistant' ? (
-                  <div className="whitespace-pre-wrap pt-1 text-[16px] leading-relaxed text-foreground">{m.content}</div>
+                  <div className="whitespace-pre-wrap pt-1 text-[15px] leading-relaxed text-foreground">{m.content}</div>
                 ) : (
-                  <div className="zite-user-bubble ml-auto w-fit max-w-full whitespace-pre-wrap rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-[16px] leading-relaxed text-foreground">{m.content}</div>
+                  <div className="zite-user-bubble ml-auto w-fit max-w-full whitespace-pre-wrap rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-[15px] leading-relaxed text-foreground">{m.content}</div>
                 )}
                 {m.role === 'assistant' && (
                   <div className="mt-1 flex items-center gap-1 self-start">
