@@ -601,7 +601,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
         </div>
         {requestError && (
           <div className="flex flex-wrap items-center justify-between gap-3 border-t bg-destructive/5 px-4 py-3 text-[15px]" role="alert">
-            <span>No pude obtener una respuesta. Inténtalo de nuevo.</span>
+            <span>Fernanda no pudo responder en este momento. Puedes intentarlo nuevamente.</span>
             <button type="button" onClick={retry} disabled={typing} className="min-h-[38px] px-3 font-medium text-primary underline underline-offset-4 disabled:opacity-50">
               Reintentar
             </button>
@@ -666,12 +666,9 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
                 className="zite-chat-input max-h-28 min-h-[42px] min-w-0 flex-1 resize-none rounded-full border-0 bg-transparent px-4 py-2.5 text-[15px] leading-relaxed text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-0 disabled:opacity-60"
               />
               <button type="submit" disabled={typing || !text.trim()} aria-label="Enviar respuesta"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-orange-500 transition-colors hover:bg-orange-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 disabled:opacity-40">
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-500 text-white transition-colors hover:bg-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 disabled:bg-orange-300 disabled:text-white">
                 <Send className="h-[18px] w-[18px]" aria-hidden="true" />
               </button>
-            </div>
-            <div className="mt-1.5 flex justify-between gap-2 px-1 text-[15px] text-muted-foreground">
-              <span className="ml-auto" aria-live="off">{text.length}/1000</span>
             </div>
           </form>
         )}
