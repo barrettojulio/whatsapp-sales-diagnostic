@@ -154,8 +154,8 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
           <Bot className="h-5 w-5" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold leading-tight text-foreground">Fernanda</p>
-          <p className="text-[13px] leading-5 text-muted-foreground" role="status" aria-live="polite">{discarded ? 'Diagnóstico finalizado' : isTyping ? 'Escribiendo…' : 'En línea'}</p>
+          <p className="text-[15px] font-semibold leading-tight text-foreground">Fernanda</p>
+          <p className="text-[15px] leading-relaxed text-muted-foreground" role="status" aria-live="polite">{discarded ? 'Diagnóstico finalizado' : isTyping ? 'Escribiendo…' : 'En línea'}</p>
         </div>
       </header>
 
@@ -212,13 +212,13 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
 
           {discarded && (
             <div className="space-y-3 pt-2">
-              <p className="text-sm leading-relaxed text-foreground">Gracias por responder. Por ahora, tu negocio no cumple las condiciones para continuar con este diagnóstico. Esto no significa que no puedas mejorar tu proceso comercial; puedes empezar por estas acciones:</p>
-              <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground">{TIPS.map((tip) => <li key={tip}>{tip}</li>)}</ul>
-              <p className="text-sm text-foreground">Cuando tu proceso esté más preparado, puedes volver a realizar el diagnóstico.</p>
+              <p className="text-[15px] leading-relaxed text-foreground">Gracias por responder. Por ahora, tu negocio no cumple las condiciones para continuar con este diagnóstico. Esto no significa que no puedas mejorar tu proceso comercial; puedes empezar por estas acciones:</p>
+              <ul className="list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-foreground">{TIPS.map((tip) => <li key={tip}>{tip}</li>)}</ul>
+              <p className="text-[15px] text-foreground">Cuando tu proceso esté más preparado, puedes volver a realizar el diagnóstico.</p>
               <Feedback id="discard" />
             </div>
           )}
-          {!discarded && <div className="zite-chat-hint mt-auto pt-5 text-center text-xs">Puedes responder seleccionando una opción.</div>}
+          {!discarded && <div className="zite-chat-hint mt-auto pt-5 text-center text-[15px]">Puedes responder seleccionando una opción.</div>}
         </div>
       </div>
     </section>
