@@ -112,7 +112,14 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
   const [token, setToken] = useState<string | null>(null);
   const [sessionReady, setSessionReady] = useState(false);
   const [sessionStartAttempt, setSessionStartAttempt] = useState(0);
-  const initialQuestion = !initialComplete ? QUESTIONS[initialStep] : null;
+  const [initialQuestionReady, setInitialQuestionReady] = useState(false);
+  useEffect(() => {
+    setInitialQuestionReady(false);
+    if (initialComplete) return;
+    const timeout = window.setTimeout(() => setInitialQuestionReady(true), 1100);
+    return () => window.clearTimeout(timeout);
+  }, [initialStep, initialComplete]);
+  const initialQuestion = !initialComplete && initialQuestionReady ? QUESTIONS[initialStep] : null;
   const visibleMessages = msgs.length > 0 ? msgs : initialMessages;
 
   const ask = async (
@@ -508,7 +515,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
             <p className="flex items-center gap-1.5 text-[15px] leading-relaxed text-muted-foreground" role="status" aria-live="polite">
               {finishingDiscard
                 ? <><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />Finalizando conversación…</>
-                : typing
+                : typing || (!initialComplete && !initialQuestionReady)
                   ? <><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />Escribiendo…</>
                   : finished
                     ? completionStatus === 'discarded' ? 'Chat finalizado' : 'Diagnóstico finalizado'
@@ -589,7 +596,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />Finalizando conversación…
             </motion.div>
           )}
-          {typing && (
+          {(typing || (!initialComplete && !initialQuestionReady)) && (
             <div className="flex gap-1 self-start py-3" aria-label="El asistente está preparando una respuesta">
               {[0, 1, 2].map((d) => (
                 <motion.span key={d} className="h-1.5 w-1.5 rounded-full bg-muted-foreground" aria-hidden="true"
@@ -667,7 +674,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
               />
               <button type="submit" disabled={typing || !text.trim()} aria-label="Enviar respuesta"
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-orange-500 text-white transition-colors hover:bg-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 disabled:bg-orange-300 disabled:text-white">
-                <Send className="h-5 w-5" aria-hidden="true" />
+                <Send className="h-[22px] w-[22px]" aria-hidden="true" />
               </button>
             </div>
           </form>
