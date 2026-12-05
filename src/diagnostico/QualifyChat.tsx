@@ -567,7 +567,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
                     key={option}
                     type="button"
                     onClick={() => onInitialSelect(option)}
-                    className="zite-option-chip inline-flex min-h-[44px] max-w-full shrink-0 items-center justify-center whitespace-nowrap rounded-2xl border px-4 py-2.5 text-center text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2"
+                    className="zite-option-chip inline-flex min-h-[44px] min-w-[88px] max-w-full shrink-0 items-center justify-center whitespace-nowrap rounded-full border px-4 py-2.5 text-center text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2"
                   >
                     {option}
                   </button>
@@ -653,7 +653,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
         )}
         {initialComplete && !finished && contactStep === null && (
           <form onSubmit={(e) => { e.preventDefault(); send(); }} className="border-t p-3">
-            <div className="flex items-end gap-2">
+            <div className="flex items-end gap-1 rounded-full border bg-background p-1.5 shadow-sm">
               <label className="sr-only" htmlFor="diagnostic-chat-input">Tu respuesta</label>
               <textarea
                 id="diagnostic-chat-input"
@@ -663,11 +663,11 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
                 rows={1}
                 placeholder="Escribe tu respuesta…"
                 disabled={typing}
-                className="zite-chat-input max-h-28 min-h-11 flex-1 resize-y rounded-2xl border bg-background px-4 py-3 text-[15px] leading-relaxed text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 disabled:opacity-60"
+                className="zite-chat-input max-h-28 min-h-[42px] min-w-0 flex-1 resize-none rounded-full border-0 bg-transparent px-4 py-2.5 text-[15px] leading-relaxed text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-0 disabled:opacity-60"
               />
               <button type="submit" disabled={typing || !text.trim()} aria-label="Enviar respuesta"
-                className="zite-primary-button flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full transition-opacity focus-visible:outline-none focus-visible:ring-2 disabled:opacity-40">
-                <Send className="h-4 w-4" aria-hidden="true" />
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-orange-500 transition-colors hover:bg-orange-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 disabled:opacity-40">
+                <Send className="h-[18px] w-[18px]" aria-hidden="true" />
               </button>
             </div>
             <div className="mt-1.5 flex justify-between gap-2 px-1 text-[15px] text-muted-foreground">
