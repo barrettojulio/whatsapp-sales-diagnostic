@@ -128,7 +128,10 @@ export const submitDiagnostico = createServerFn({ method: 'POST' })
       });
     } catch (err) {
       await zite.clientes.delete({ id: client.id }).catch(() => {});
-      throw new Error(`No se pudo crear el diagnóstico: ${err instanceof Error ? err.message : String(err)}`);
+      console.error('No se pudo crear el diagnóstico.', {
+        errorName: err instanceof Error ? err.name : 'UnknownError',
+      });
+      throw new Error('No se pudo registrar el diagnóstico. Inténtalo nuevamente.');
     }
 
     // 10b. Persistir la relación inversa que utiliza el CRM para recuperar el cliente.
@@ -141,7 +144,10 @@ export const submitDiagnostico = createServerFn({ method: 'POST' })
     } catch (err) {
       await zite.diagnosticosWhatsApp.delete({ id: rec.id }).catch(() => {});
       await zite.clientes.delete({ id: client.id }).catch(() => {});
-      throw new Error(`No se pudo vincular el cliente con el diagnóstico: ${err instanceof Error ? err.message : String(err)}`);
+      console.error('No se pudo vincular el cliente con el diagnóstico.', {
+        errorName: err instanceof Error ? err.name : 'UnknownError',
+      });
+      throw new Error('No se pudo completar el registro del diagnóstico. Inténtalo nuevamente.');
     }
 
     // 11. Vincular el diagnóstico a la sesión solo si aún no tiene lead.
