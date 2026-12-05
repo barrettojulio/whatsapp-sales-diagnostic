@@ -142,8 +142,8 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
   const activeQuestion = !discarded && step >= 0 && step < QUESTIONS.length ? QUESTIONS[step] : null;
   const Feedback = ({ id }: { id: string }) => (
     <div className="mt-1 flex items-center gap-1">
-      <button type="button" aria-label="Me gustó esta respuesta" aria-pressed={feedback[id] === 'like'} onClick={() => rate(id, 'like')} className={`flex h-[35px] w-[35px] items-center justify-center rounded-md p-1.5 ${feedback[id] === 'like' ? 'text-primary' : 'text-muted-foreground'}`}><ThumbsUp className="h-4 w-4" /></button>
-      <button type="button" aria-label="No me gustó esta respuesta" aria-pressed={feedback[id] === 'dislike'} onClick={() => rate(id, 'dislike')} className={`flex h-[35px] w-[35px] items-center justify-center rounded-md p-1.5 ${feedback[id] === 'dislike' ? 'text-primary' : 'text-muted-foreground'}`}><ThumbsDown className="h-4 w-4" /></button>
+      <button type="button" aria-label="Me gustó esta respuesta" aria-pressed={feedback[id] === 'like'} onClick={() => rate(id, 'like')} className={`flex h-[38px] w-[38px] items-center justify-center rounded-md p-1.5 ${feedback[id] === 'like' ? 'text-primary' : 'text-muted-foreground'}`}><ThumbsUp className="h-4 w-4" /></button>
+      <button type="button" aria-label="No me gustó esta respuesta" aria-pressed={feedback[id] === 'dislike'} onClick={() => rate(id, 'dislike')} className={`flex h-[38px] w-[38px] items-center justify-center rounded-md p-1.5 ${feedback[id] === 'dislike' ? 'text-primary' : 'text-muted-foreground'}`}><ThumbsDown className="h-4 w-4" /></button>
     </div>
   );
 
@@ -194,13 +194,13 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
                 <p className="text-[15px] leading-relaxed text-foreground">{activeQuestion.title}</p>
               </div>
               <Feedback id={`question-${activeQuestion.key}`} />
-              <div className="flex flex-wrap justify-end gap-1.5">
+              <div className="flex flex-wrap items-start justify-start gap-2">
                 {activeQuestion.options.map((option) => (
                   <button
                     key={option}
                     type="button"
                     onClick={() => onSelect(option)}
-                    className="zite-option-chip min-h-[35px] rounded-full border px-5 py-1.5 text-left text-base font-medium leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2">
+                    className="zite-option-chip min-h-[38px] rounded-full border px-4 py-1.5 text-left text-[15px] font-medium leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2">
                     {option}
                   </button>
                 ))}
