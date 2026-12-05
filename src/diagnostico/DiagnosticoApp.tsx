@@ -172,7 +172,7 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
             <div key={question.key} className="space-y-1">
               <p className="max-w-[88%] text-[15px] leading-relaxed text-foreground">{question.title}</p>
               <Feedback id={`question-${question.key}`} />
-              <div className="zite-user-bubble ml-auto w-fit max-w-[82%] rounded-2xl rounded-br-sm px-4 py-2.5 text-[15px] leading-relaxed shadow-sm">
+              <div className="zite-user-bubble ml-auto flex min-h-[48px] w-fit max-w-[82%] items-center justify-end rounded-2xl rounded-br-sm px-4 py-2.5 text-[15px] font-medium leading-relaxed shadow-sm">
                 {answers[question.key]}
               </div>
             </div>
@@ -206,9 +206,7 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
                         key={option}
                         type="button"
                         onClick={() => onSelect(option)}
-                        className={`zite-option-chip flex h-[68px] w-full items-center justify-center rounded-2xl border px-3.5 py-2 text-center text-[13.5px] font-medium leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 ${
-                          isLastOdd ? 'col-span-2 max-w-[75%] justify-self-end' : ''
-                        }`}
+                        className="zite-option-chip flex min-h-[48px] w-full items-center justify-center rounded-2xl rounded-br-sm border px-4 py-2.5 text-center text-[15px] font-medium leading-relaxed transition-colors focus-visible:outline-none focus-visible:ring-2"
                       >
                         {option}
                       </button>
