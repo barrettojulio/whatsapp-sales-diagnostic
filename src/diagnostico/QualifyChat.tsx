@@ -486,7 +486,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
 
   return (
     <div className="zite-chat flex h-[100dvh] min-h-0 w-full flex-col overflow-hidden rounded-none border-0 shadow-none">
-        <div className="zite-chat-header flex items-center gap-3 border-b px-4 py-3">
+        <div className="zite-chat-header flex items-center gap-3 border-b bg-background px-4 py-3 text-foreground">
           <motion.span
             className="zite-chat-avatar relative flex h-9 w-9 items-center justify-center rounded-full"
             animate={{ y: [0, -2, 0], rotate: typing ? [0, -3, 3, 0] : 0 }}
@@ -496,8 +496,8 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
             <Bot className="h-5 w-5" />
           </motion.span>
           <div className="min-w-0 flex-1">
-            <p className="font-semibold leading-tight">Fernanda</p>
-            <p className="flex items-center gap-1.5 text-xs opacity-70" role="status" aria-live="polite">
+            <p className="font-semibold leading-tight text-foreground">Fernanda</p>
+            <p className="flex items-center gap-1.5 text-xs text-muted-foreground" role="status" aria-live="polite">
               {finishingDiscard
                 ? <><Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />Finalizando conversación…</>
                 : typing
@@ -527,7 +527,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
                     <div className="whitespace-pre-wrap pt-1 text-sm leading-relaxed text-foreground">{m.content}</div>
                   </div>
                 ) : (
-                  <div className="zite-user-bubble ml-auto w-fit max-w-full whitespace-pre-wrap rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-sm">{m.content}</div>
+                  <div className="zite-user-bubble ml-auto w-fit max-w-full whitespace-pre-wrap rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-sm text-foreground">{m.content}</div>
                 )}
                 {m.role === 'assistant' && (
                   <div className="mt-1 flex items-center gap-1 self-start">
@@ -634,7 +634,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
                 rows={1}
                 placeholder="Escribe tu respuesta…"
                 disabled={typing}
-                className="zite-chat-input max-h-28 min-h-11 flex-1 resize-y rounded-2xl border px-4 py-3 text-sm outline-none focus-visible:ring-2 disabled:opacity-60"
+                className="zite-chat-input max-h-28 min-h-11 flex-1 resize-y rounded-2xl border bg-background px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 disabled:opacity-60"
               />
               <button type="submit" disabled={typing || !text.trim()} aria-label="Enviar respuesta"
                 className="zite-primary-button flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-opacity focus-visible:outline-none focus-visible:ring-2 disabled:opacity-40">
