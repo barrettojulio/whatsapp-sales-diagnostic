@@ -194,17 +194,26 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
                 <p className="text-[15px] leading-relaxed text-foreground">{activeQuestion.title}</p>
               </div>
               <Feedback id={`question-${activeQuestion.key}`} />
-              <div className="ml-auto w-full max-w-md">
+              <div className="ml-auto w-full max-w-[92%] sm:max-w-md">
                 <div className="grid grid-cols-2 gap-2.5">
-                  {activeQuestion.options.map((option) => (
-                    <button
-                      key={option}
-                      type="button"
-                      onClick={() => onSelect(option)}
-                      className="zite-option-chip flex min-h-[46px] w-full items-center justify-center rounded-2xl border px-3.5 py-2 text-center text-[15px] font-medium leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2">
-                      {option}
-                    </button>
-                  ))}
+                  {activeQuestion.options.map((option, index) => {
+                    const isLastOdd =
+                      activeQuestion.options.length % 2 !== 0 &&
+                      index === activeQuestion.options.length - 1;
+
+                    return (
+                      <button
+                        key={option}
+                        type="button"
+                        onClick={() => onSelect(option)}
+                        className={`zite-option-chip flex h-[52px] w-full items-center justify-center rounded-2xl border px-3 py-2 text-center text-[14px] font-medium leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 ${
+                          isLastOdd ? 'col-span-2 max-w-[75%] justify-self-end' : ''
+                        }`}
+                      >
+                        {option}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>
