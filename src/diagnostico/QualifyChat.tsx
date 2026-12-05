@@ -521,9 +521,9 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
               <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
                 className={`flex max-w-[85%] flex-col ${m.role === 'assistant' ? 'self-start' : 'self-end'}`}>
                 {m.role === 'assistant' ? (
-                  <div className="whitespace-pre-wrap pt-1 text-[17px] leading-relaxed text-foreground">{m.content}</div>
+                  <div className="whitespace-pre-wrap pt-1 text-[18px] leading-relaxed text-foreground">{m.content}</div>
                 ) : (
-                  <div className="zite-user-bubble ml-auto w-fit max-w-full whitespace-pre-wrap rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-[17px] text-foreground">{m.content}</div>
+                  <div className="zite-user-bubble ml-auto w-fit max-w-full whitespace-pre-wrap rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-[18px] leading-relaxed text-foreground">{m.content}</div>
                 )}
                 {m.role === 'assistant' && (
                   <div className="mt-1 flex items-center gap-1 self-start">
@@ -533,7 +533,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
                       onClick={() => rateResponse(i, 'like')}
                       aria-label="Me gustó esta respuesta"
                       aria-pressed={responseFeedback[i] === 'like'}
-                      className={`rounded-md p-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${responseFeedback[i] === 'like' ? 'text-primary' : 'text-muted-foreground hover:text-primary'}`}
+                      className={`flex h-11 w-11 items-center justify-center rounded-md p-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${responseFeedback[i] === 'like' ? 'text-primary' : 'text-muted-foreground hover:text-primary'}`}
                     >
                       <ThumbsUp className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -542,7 +542,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
                       onClick={() => rateResponse(i, 'dislike')}
                       aria-label="No me gustó esta respuesta"
                       aria-pressed={responseFeedback[i] === 'dislike'}
-                      className={`rounded-md p-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${responseFeedback[i] === 'dislike' ? 'text-destructive' : 'text-muted-foreground hover:text-destructive'}`}
+                      className={`flex h-11 w-11 items-center justify-center rounded-md p-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${responseFeedback[i] === 'dislike' ? 'text-destructive' : 'text-muted-foreground hover:text-destructive'}`}
                     >
                       <ThumbsDown className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -595,7 +595,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
                 inputMode={contactStep === 1 ? 'tel' : 'text'}
                 placeholder={contactStep === 0 ? 'Escribe tus nombres completos…' : contactStep === 1 ? 'Escribe tu WhatsApp…' : '¿Cómo se llama tu negocio?'}
                 disabled={contactSaving}
-                className="zite-chat-input min-h-11 min-w-0 flex-1 rounded-2xl border px-4 py-3 text-sm outline-none focus-visible:ring-2 disabled:opacity-60"
+                className="zite-chat-input min-h-11 min-w-0 flex-1 rounded-2xl border px-4 py-3 text-base leading-relaxed outline-none focus-visible:ring-2 disabled:opacity-60"
               />
               <button
                 type="submit"
@@ -630,7 +630,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
                 rows={1}
                 placeholder="Escribe tu respuesta…"
                 disabled={typing}
-                className="zite-chat-input max-h-28 min-h-11 flex-1 resize-y rounded-2xl border bg-background px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 disabled:opacity-60"
+                className="zite-chat-input max-h-28 min-h-11 flex-1 resize-y rounded-2xl border bg-background px-4 py-3 text-base leading-relaxed text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 disabled:opacity-60"
               />
               <button type="submit" disabled={typing || !text.trim()} aria-label="Enviar respuesta"
                 className="zite-primary-button flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-opacity focus-visible:outline-none focus-visible:ring-2 disabled:opacity-40">
