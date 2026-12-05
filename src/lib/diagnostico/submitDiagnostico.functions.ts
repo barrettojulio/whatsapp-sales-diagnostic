@@ -160,10 +160,13 @@ export const submitDiagnostico = createServerFn({ method: 'POST' })
         record: { leadAsociado: rec.id },
       });
     } catch (err) {
-      // Si falla el vínculo, limpiamos el diagnóstico recién creado
+      // Si falla el vínculo, limpiamos el diagnóstico recién creado.
       await zite.diagnosticosWhatsApp.delete({ id: rec.id }).catch(() => {});
       await zite.clientes.delete({ id: client.id }).catch(() => {});
-      throw new Error(`No se pudo vincular el diagnóstico a la sesión: ${err instanceof Error ? err.message : String(err)}`);
+      console.error('No se pudo vincular la sesión con el diagnóstico.', {
+        errorName: err instanceof Error ? err.name : 'UnknownError',
+      });
+      throw new Error('No se pudo completar el registro del diagnóstico. Inténtalo nuevamente.');
     }
 
     // Verificar que conseguimos el vínculo antes que otra solicitud concurrente
