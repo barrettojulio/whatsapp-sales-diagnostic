@@ -521,9 +521,9 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
               <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
                 className={`flex max-w-[92%] flex-col sm:max-w-[85%] ${m.role === 'assistant' ? 'self-start' : 'self-end'}`}>
                 {m.role === 'assistant' ? (
-                  <div className="whitespace-pre-wrap pt-1 text-[18px] leading-relaxed text-foreground">{m.content}</div>
+                  <div className="whitespace-pre-wrap pt-1 text-[16px] leading-relaxed text-foreground">{m.content}</div>
                 ) : (
-                  <div className="zite-user-bubble ml-auto w-fit max-w-full whitespace-pre-wrap rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-[18px] leading-relaxed text-foreground">{m.content}</div>
+                  <div className="zite-user-bubble ml-auto w-fit max-w-full whitespace-pre-wrap rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-[16px] leading-relaxed text-foreground">{m.content}</div>
                 )}
                 {m.role === 'assistant' && (
                   <div className="mt-1 flex items-center gap-1 self-start">
@@ -533,7 +533,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
                       onClick={() => rateResponse(i, 'like')}
                       aria-label="Me gustó esta respuesta"
                       aria-pressed={responseFeedback[i] === 'like'}
-                      className={`flex h-11 w-11 items-center justify-center rounded-md p-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${responseFeedback[i] === 'like' ? 'text-primary' : 'text-muted-foreground hover:text-primary'}`}
+                      className={`flex h-10 w-10 items-center justify-center rounded-md p-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${responseFeedback[i] === 'like' ? 'text-primary' : 'text-muted-foreground hover:text-primary'}`}
                     >
                       <ThumbsUp className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -569,7 +569,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
         {requestError && (
           <div className="flex flex-wrap items-center justify-between gap-3 border-t bg-destructive/5 px-4 py-3 text-sm" role="alert">
             <span>No pude obtener una respuesta. Inténtalo de nuevo.</span>
-            <button type="button" onClick={retry} disabled={typing} className="font-medium text-primary underline underline-offset-4 disabled:opacity-50">
+            <button type="button" onClick={retry} disabled={typing} className="min-h-10 px-3 font-medium text-primary underline underline-offset-4 disabled:opacity-50">
               Reintentar
             </button>
           </div>
@@ -601,7 +601,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
                 type="submit"
                 disabled={contactSaving || (contactStep === 0 ? !contactName.trim() : contactStep === 1 ? !contactPhone.trim() : !contactBusiness.trim())}
                 aria-label="Enviar respuesta"
-                className="zite-primary-button flex h-11 w-11 shrink-0 items-center justify-center rounded-full disabled:opacity-40"
+                className="zite-primary-button flex h-10 w-10 shrink-0 items-center justify-center rounded-full disabled:opacity-40"
               >
                 {contactSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" aria-hidden="true" />}
               </button>
@@ -612,7 +612,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
         {showQuickReplies && (
           <div className="flex flex-wrap gap-2 border-t px-3 py-3" role="group" aria-label="Respuestas rápidas">
             {['Sí', 'No', 'No lo sé'].map((reply) => (
-              <button key={reply} type="button" onClick={() => send(reply)} className="zite-option-chip min-h-12 max-w-full touch-manipulation rounded-full border px-5 py-3 text-base font-medium leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 sm:min-h-11">
+              <button key={reply} type="button" onClick={() => send(reply)} className="zite-option-chip min-h-10 max-w-full touch-manipulation rounded-full border px-5 py-2.5 text-base font-medium leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2">
                 {reply}
               </button>
             ))}
