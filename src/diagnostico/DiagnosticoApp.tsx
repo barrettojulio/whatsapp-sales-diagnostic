@@ -58,6 +58,7 @@ function DiagnosticLanding({ onStart }: { onStart: () => void }) {
   return (
     <main className="zite-landing flex min-h-[100dvh] w-full items-center justify-center px-5 py-10">
       <div className="mx-auto flex w-full max-w-2xl flex-col items-start space-y-7 text-left">
+        <span className="zite-chat-avatar flex h-12 w-12 items-center justify-center rounded-xl"><Bot className="h-6 w-6" aria-hidden="true" /></span>
         <span className="zite-eyebrow">Diagnóstico · Ventas por WhatsApp</span>
         <h1 className="zite-display text-[2.5rem] leading-[1.02] tracking-[-0.045em] sm:text-5xl">
           Te mostraré qué puede estar frenando tus ventas <span className="zite-accent">online</span>.
@@ -132,6 +133,12 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
   discarded?: boolean;
 }) {
   const [feedback, setFeedback] = useState<Record<string, 'like' | 'dislike'>>({});
+  const [isTyping, setIsTyping] = useState(true);
+  useEffect(() => {
+    setIsTyping(true);
+    const timeout = window.setTimeout(() => setIsTyping(false), 850);
+    return () => window.clearTimeout(timeout);
+  }, [step, discarded]);
   const rate = (key: string, value: 'like' | 'dislike') => setFeedback((current) => ({ ...current, [key]: value }));
   const activeQuestion = !discarded && step >= 0 && step < QUESTIONS.length ? QUESTIONS[step] : null;
   const Feedback = ({ id }: { id: string }) => (
@@ -145,22 +152,20 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
     <section className="zite-chat-shell flex h-[100dvh] min-h-0 w-full flex-col">
       <header className="zite-chat-header flex shrink-0 items-center gap-3 border-b px-4 py-3 sm:px-6">
         <span className="zite-chat-avatar flex h-9 w-9 items-center justify-center rounded-full">
-          <MessageCircle className="h-4 w-4" aria-hidden="true" />
+          <Bot className="h-5 w-5" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold leading-tight">Fernanda</p>
-          <p className="text-xs opacity-70">Asistente virtual · Ecoss Lead</p>
+          <p className="text-xs opacity-70">{isTyping ? 'Escribiendo…' : discarded ? 'Diagnóstico finalizado' : 'Esperando tu respuesta'}</p>
         </div>
-        <span className="zite-online flex items-center gap-1.5 text-xs">
-          <span className="h-2 w-2 rounded-full bg-emerald-500" /> En línea
-        </span>
+        <span className={`h-2 w-2 rounded-full ${isTyping ? 'animate-pulse bg-amber-500' : 'bg-emerald-500'}`} aria-label={isTyping ? 'Fernanda está escribiendo' : 'Fernanda está esperando tu respuesta'} />
       </header>
 
       <div className="zite-chat-scroll flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-8">
         <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6">
           <div className="flex max-w-[88%] items-end gap-2 self-start">
             <span className="zite-chat-avatar mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full">
-              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              <Bot className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="max-w-[88%] text-sm leading-relaxed text-foreground">
               ¡Hola! Soy Fernanda, asistente de Ecoss Lead. Voy a hacerte unas preguntas para conocer cómo funciona tu proceso de ventas por WhatsApp.
@@ -178,11 +183,22 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
             </div>
           ))}
 
-          {activeQuestion && (
+          {isTyping && !discarded && (
+            <div className="flex items-end gap-2 self-start" aria-live="polite">
+              <span className="zite-chat-avatar mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full"><Bot className="h-4 w-4" aria-hidden="true" /></span>
+              <div className="flex items-center gap-1 rounded-2xl bg-muted px-4 py-3" aria-label="Fernanda está escribiendo">
+                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground [animation-delay:-0.2s]" />
+                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground [animation-delay:-0.1s]" />
+                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground" />
+              </div>
+            </div>
+          )}
+
+          {activeQuestion && !isTyping && (
             <div className="space-y-3">
               <div className="flex max-w-[88%] items-end gap-2 self-start">
                 <span className="mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                  <MessageCircle className="h-3.5 w-3.5" />
+                  <Bot className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <p className="text-sm leading-relaxed text-foreground">{activeQuestion.title}</p>
               </div>
