@@ -127,14 +127,15 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
     setTyping(true);
     setRequestError(false);
     try {
-      const [r] = await Promise.all([
-        qualifyChat({ data: {
-          sessionId: effectiveSessionId,
-          token: effectiveToken,
-          userResponse,
-        } }),
-        new Promise((resolve) => window.setTimeout(resolve, 750)),
-      ]);
+      const r = await qualifyChat({ data: {
+        sessionId: effectiveSessionId,
+        token: effectiveToken,
+        userResponse,
+      } });
+      // Mantiene el indicador visible el tiempo suficiente para que la conversación
+      // se sienta natural, ajustando ligeramente la pausa a la longitud de la respuesta.
+      const responseDelay = Math.min(2600, Math.max(1200, 850 + r.reply.length * 14));
+      await new Promise((resolve) => window.setTimeout(resolve, responseDelay));
       let perfil: QualificationProfile | undefined;
       if (r.done) {
         if (!r.perfil) throw new Error('El chat no devolvió el perfil de calificación.');
@@ -504,7 +505,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
                   ? <><Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />Escribiendo…</>
                   : finished
                     ? completionStatus === 'pending' ? 'Evaluación finalizada' : 'Diagnóstico listo'
-                    : <><motion.span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" animate={{ opacity: [0.35, 1, 0.35] }} transition={{ duration: 1.2, repeat: Infinity }} />Esperando tu respuesta</>}
+                    : <><span className="inline-flex items-center gap-0.5" aria-hidden="true">{[0, 1, 2].map((dot) => <motion.span key={dot} className="h-1 w-1 rounded-full bg-emerald-500" animate={{ opacity: [0.25, 1, 0.25], y: [0, -2, 0] }} transition={{ duration: 0.9, repeat: Infinity, delay: dot * 0.16 }} />)}</span>Esperando tu respuesta</>}
             </p>
           </div>
         </div>
@@ -520,9 +521,9 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
               <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
                 className={`flex max-w-[85%] flex-col ${m.role === 'assistant' ? 'self-start' : 'self-end'}`}>
                 {m.role === 'assistant' ? (
-                  <div className="whitespace-pre-wrap pt-1 text-sm leading-relaxed text-foreground">{m.content}</div>
+                  <div className="whitespace-pre-wrap pt-1 text-base leading-relaxed text-foreground">{m.content}</div>
                 ) : (
-                  <div className="zite-user-bubble ml-auto w-fit max-w-full whitespace-pre-wrap rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-sm text-foreground">{m.content}</div>
+                  <div className="zite-user-bubble ml-auto w-fit max-w-full whitespace-pre-wrap rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-base text-foreground">{m.content}</div>
                 )}
                 {m.role === 'assistant' && (
                   <div className="mt-1 flex items-center gap-1 self-start">
