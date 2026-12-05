@@ -498,7 +498,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
           </motion.span>
           <div className="min-w-0 flex-1">
             <p className="font-semibold leading-tight text-foreground">Fernanda</p>
-            <p className="flex items-center gap-1.5 text-[13px] leading-5 text-muted-foreground" role="status" aria-live="polite">
+            <p className="flex items-center gap-1.5 text-[15px] leading-relaxed text-muted-foreground" role="status" aria-live="polite">
               {finishingDiscard
                 ? <><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />Finalizando conversación…</>
                 : typing
@@ -552,7 +552,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
             ))}
           </AnimatePresence>
           {finishingDiscard && (
-            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-2 self-start py-2 text-sm text-muted-foreground" role="status" aria-live="polite">
+            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-2 self-start py-2 text-[15px] text-muted-foreground" role="status" aria-live="polite">
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />Finalizando conversación…
             </motion.div>
           )}
@@ -567,7 +567,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
           <div ref={endRef} />
         </div>
         {requestError && (
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t bg-destructive/5 px-4 py-3 text-sm" role="alert">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t bg-destructive/5 px-4 py-3 text-[15px]" role="alert">
             <span>No pude obtener una respuesta. Inténtalo de nuevo.</span>
             <button type="button" onClick={retry} disabled={typing} className="min-h-[38px] px-3 font-medium text-primary underline underline-offset-4 disabled:opacity-50">
               Reintentar
@@ -595,7 +595,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
                 inputMode={contactStep === 1 ? 'tel' : 'text'}
                 placeholder={contactStep === 0 ? 'Escribe tus nombres completos…' : contactStep === 1 ? 'Escribe tu WhatsApp…' : '¿Cómo se llama tu negocio?'}
                 disabled={contactSaving}
-                className="zite-chat-input min-h-11 min-w-0 flex-1 rounded-2xl border px-4 py-3 text-base leading-relaxed outline-none focus-visible:ring-2 disabled:opacity-60"
+                className="zite-chat-input min-h-11 min-w-0 flex-1 rounded-2xl border px-4 py-3 text-[15px] leading-relaxed outline-none focus-visible:ring-2 disabled:opacity-60"
               />
               <button
                 type="submit"
@@ -606,7 +606,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
                 {contactSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" aria-hidden="true" />}
               </button>
             </div>
-            {contactError && <p role="alert" className="px-2 pt-2 text-sm text-destructive">{contactError}</p>}
+            {contactError && <p role="alert" className="px-2 pt-2 text-[15px] text-destructive">{contactError}</p>}
           </form>
         )}
         {showQuickReplies && (
@@ -630,14 +630,14 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
                 rows={1}
                 placeholder="Escribe tu respuesta…"
                 disabled={typing}
-                className="zite-chat-input max-h-28 min-h-11 flex-1 resize-y rounded-2xl border bg-background px-4 py-3 text-base leading-relaxed text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 disabled:opacity-60"
+                className="zite-chat-input max-h-28 min-h-11 flex-1 resize-y rounded-2xl border bg-background px-4 py-3 text-[15px] leading-relaxed text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 disabled:opacity-60"
               />
               <button type="submit" disabled={typing || !text.trim()} aria-label="Enviar respuesta"
                 className="zite-primary-button flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full transition-opacity focus-visible:outline-none focus-visible:ring-2 disabled:opacity-40">
                 <Send className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
-            <div className="mt-1.5 flex justify-between gap-2 px-1 text-[11px] text-muted-foreground">
+            <div className="mt-1.5 flex justify-between gap-2 px-1 text-[15px] text-muted-foreground">
               <span className="ml-auto" aria-live="off">{text.length}/1000</span>
             </div>
           </form>
