@@ -87,7 +87,7 @@ function DiagnosticLanding({ onStart }: { onStart: () => void }) {
           type="button"
           data-btn
           onClick={onStart}
-          className="zite-primary-button inline-flex w-full items-center justify-center gap-2 sm:w-auto"
+          className="zite-primary-button inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-semibold shadow-md transition-all hover:shadow-lg sm:w-auto"
         >
           Empezar mi diagnóstico <Send className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -116,7 +116,7 @@ function FernandaPresentation({ onStart }: { onStart: () => void }) {
           type="button"
           data-btn
           onClick={onStart}
-          className="zite-primary-button inline-flex w-full items-center justify-center gap-2 sm:w-auto"
+          className="zite-primary-button inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-semibold shadow-md transition-all hover:shadow-lg sm:w-auto"
         >
           Conversar con Fernanda <Send className="h-4 w-4" aria-hidden="true" />
         </button>
