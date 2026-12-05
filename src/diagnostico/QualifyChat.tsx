@@ -486,8 +486,8 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
   };
 
   return (
-    <div className="zite-chat flex h-[100dvh] min-h-0 w-full flex-col overflow-hidden rounded-none border-0 shadow-none">
-        <div className="zite-chat-header flex items-center gap-3 border-b bg-background px-4 py-3 text-foreground">
+    <div className="zite-chat-shell flex h-[100dvh] min-h-0 w-full flex-col">
+        <div className="zite-chat-header flex shrink-0 items-center gap-3 border-b bg-background px-4 py-3 text-foreground sm:px-6">
           <motion.span
             className="zite-chat-avatar relative flex h-9 w-9 items-center justify-center rounded-full"
             animate={{ y: [0, -2, 0], rotate: typing ? [0, -3, 3, 0] : 0 }}
@@ -510,7 +510,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
           </div>
         </div>
         <div
-          className="zite-chat-scroll flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4 sm:px-8"
+          className="zite-chat-scroll flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-4 py-6 sm:px-8"
           role="log"
           aria-label="Conversación con Fernanda"
           aria-live="polite"
@@ -642,6 +642,6 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
             </div>
           </form>
         )}
-    </div>
+    </section>
   );
 }
