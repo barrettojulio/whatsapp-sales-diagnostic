@@ -561,7 +561,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
           {initialQuestion && (
             <div className="flex w-full flex-col gap-3 pt-2">
               <p className="max-w-[88%] text-[15px] leading-relaxed text-foreground">{initialQuestion.title}</p>
-              <div className="ml-auto flex w-full flex-col items-end gap-2" role="group" aria-label="Opciones de respuesta">
+              <div className="ml-auto flex w-full flex-wrap items-center justify-end gap-2" role="group" aria-label="Opciones de respuesta">
                 {initialQuestion.options.map((option) => (
                   <button
                     key={option}
