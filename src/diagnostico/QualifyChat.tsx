@@ -8,6 +8,7 @@ import { saveLeadDetails } from '@/lib/diagnostico/saveLeadDetails.functions';
 import { submitDiagnostico } from '@/lib/diagnostico/submitDiagnostico.functions';
 import { getCountryCallingCode, isValidPhoneNumber, parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js';
 import CountryCodePicker from './CountryCodePicker';
+import { QUESTIONS } from './questions';
 
 export type QualificationProfile = {
   sector: string;
@@ -88,7 +89,7 @@ const isYesNoQuestion = (content: string) => {
   return /^(?:sabes|conoces|tienes|usas|utilizas|vendes|inviertes|puedes|quieres|planeas|estás|has|hay|existe|cuentas con|te interesa|te gustaría)\b/iu.test(question);
 };
 
-export default function QualifyChat({ initialContext, onDone, formAnswers, initialMessages = [] }: { initialContext: string; onDone: (r: ChatResult) => void; formAnswers: Record<string, string>; initialMessages?: ChatMessage[] }) {
+export default function QualifyChat({ initialContext, onDone, formAnswers, initialMessages = [], initialStep, initialComplete, onInitialSelect }: { initialContext: string; onDone: (r: ChatResult) => void; formAnswers: Record<string, string>; initialMessages?: ChatMessage[]; initialStep: number; initialComplete: boolean; onInitialSelect: (value: string) => void }) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [typing, setTyping] = useState(true);
   const [finished, setFinished] = useState(false);
@@ -111,6 +112,8 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
   const [token, setToken] = useState<string | null>(null);
   const [sessionReady, setSessionReady] = useState(false);
   const [sessionStartAttempt, setSessionStartAttempt] = useState(0);
+  const initialQuestion = !initialComplete ? QUESTIONS[initialStep] : null;
+  const visibleMessages = msgs.length > 0 ? msgs : initialMessages;
 
   const ask = async (
     userResponse: string,
@@ -173,7 +176,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
         }
         if (r.estadoComercial === 'descartado' || !result.califica) {
           setMsgs([...all, { role: 'assistant', content: 'Gracias por compartir esta información. Por ahora no se cumplen las condiciones para continuar con el diagnóstico. Te recomiendo revisar primero los puntos que hemos conversado y volver cuando tu proceso esté más preparado.' }]);
-          setCompletionStatus('pending');
+          setCompletionStatus('discarded');
           setFinished(true);
           return;
         }
@@ -193,6 +196,10 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
   };
 
   useEffect(() => {
+    if (!initialComplete) {
+      setTyping(false);
+      return;
+    }
     let mounted = true;
     const startSession = async () => {
       setTyping(true);
@@ -244,7 +251,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
             }
             if (commercialState === 'descartado' || !recovered.calificada) {
               setMsgs([...restoredMessages, { role: 'assistant', content: 'Gracias por compartir esta información. Por ahora no se cumplen las condiciones para continuar con el diagnóstico. Puedes volver cuando tu proceso esté más preparado.' }]);
-              setCompletionStatus('pending');
+              setCompletionStatus('discarded');
               setFinished(true);
               setTyping(false);
               return;
@@ -356,7 +363,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
     void startSession();
     return () => { mounted = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [formAnswers, sessionStartAttempt]);
+  }, [formAnswers, sessionStartAttempt, initialComplete]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -517,7 +524,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
           aria-relevant="additions"
         >
           <AnimatePresence initial={false}>
-            {msgs.map((m, i) => (
+            {visibleMessages.map((m, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
                 className={`flex max-w-[92%] flex-col sm:max-w-[85%] ${m.role === 'assistant' ? 'self-start' : 'self-end'}`}>
                 {m.role === 'assistant' ? (
@@ -551,6 +558,32 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
               </motion.div>
             ))}
           </AnimatePresence>
+          {initialQuestion && (
+            <div className="flex w-full flex-col gap-3 pt-2">
+              <p className="max-w-[88%] text-[15px] leading-relaxed text-foreground">{initialQuestion.title}</p>
+              <div className="ml-auto flex w-full flex-wrap items-center justify-end gap-2" role="group" aria-label="Opciones de respuesta">
+                {initialQuestion.options.map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    onClick={() => onInitialSelect(option)}
+                    className="zite-option-chip inline-flex min-h-[44px] max-w-full shrink-0 items-center justify-center whitespace-normal rounded-2xl border px-4 py-2.5 text-center text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2"
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
+              <p className="text-right text-xs text-muted-foreground">Selecciona una opción para continuar.</p>
+            </div>
+          )}
+          {finished && completionStatus === 'discarded' && (
+            <div className="self-start pt-2">
+              <a href="https://www.youtube.com/@barrettojulio" target="_blank" rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] w-fit items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                Ver más ideas en YouTube
+              </a>
+            </div>
+          )}
           {finishingDiscard && (
             <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-2 self-start py-2 text-[15px] text-muted-foreground" role="status" aria-live="polite">
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />Finalizando conversación…
