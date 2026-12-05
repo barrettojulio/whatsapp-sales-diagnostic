@@ -498,14 +498,14 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
           </motion.span>
           <div className="min-w-0 flex-1">
             <p className="font-semibold leading-tight text-foreground">Fernanda</p>
-            <p className="flex items-center gap-1.5 text-xs text-muted-foreground" role="status" aria-live="polite">
+            <p className="flex items-center gap-1.5 text-[13px] leading-5 text-muted-foreground" role="status" aria-live="polite">
               {finishingDiscard
-                ? <><Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />Finalizando conversación…</>
+                ? <><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />Finalizando conversación…</>
                 : typing
-                  ? <><Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />Escribiendo…</>
+                  ? <><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />Escribiendo…</>
                   : finished
                     ? completionStatus === 'pending' ? 'Evaluación finalizada' : 'Diagnóstico listo'
-                    : <><span className="inline-flex items-center gap-0.5" aria-hidden="true">{[0, 1, 2].map((dot) => <motion.span key={dot} className="h-1 w-1 rounded-full bg-emerald-500" animate={{ opacity: [0.25, 1, 0.25], y: [0, -2, 0] }} transition={{ duration: 0.9, repeat: Infinity, delay: dot * 0.16 }} />)}</span>Esperando tu respuesta</>}
+                    : <><span className="inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />En línea</>}
             </p>
           </div>
         </div>
@@ -519,7 +519,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
           <AnimatePresence initial={false}>
             {msgs.map((m, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-                className={`flex max-w-[85%] flex-col ${m.role === 'assistant' ? 'self-start' : 'self-end'}`}>
+                className={`flex max-w-[92%] flex-col sm:max-w-[85%] ${m.role === 'assistant' ? 'self-start' : 'self-end'}`}>
                 {m.role === 'assistant' ? (
                   <div className="whitespace-pre-wrap pt-1 text-[18px] leading-relaxed text-foreground">{m.content}</div>
                 ) : (
@@ -612,7 +612,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
         {showQuickReplies && (
           <div className="flex flex-wrap gap-2 border-t px-3 py-3" role="group" aria-label="Respuestas rápidas">
             {['Sí', 'No', 'No lo sé'].map((reply) => (
-              <button key={reply} type="button" onClick={() => send(reply)} className="zite-option-chip min-h-11 rounded-full border px-5 py-2.5 text-base font-medium leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2">
+              <button key={reply} type="button" onClick={() => send(reply)} className="zite-option-chip min-h-12 max-w-full touch-manipulation rounded-full border px-5 py-3 text-base font-medium leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 sm:min-h-11">
                 {reply}
               </button>
             ))}
