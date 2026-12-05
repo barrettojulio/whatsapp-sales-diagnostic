@@ -304,15 +304,18 @@ export default function App() {
         <DiagnosticLanding onStart={() => { pushGtmEvent('form_start'); setChatStarted(true); }} />
       ) : step === -1 && chatStarted ? (
         <FernandaPresentation onStart={() => setStep(0)} />
-      ) : inQuestions || step === DISCARD_STEP ? (
-        <InitialDiagnosticChat step={step} answers={answers} onSelect={select} discarded={step === DISCARD_STEP} />
-      ) : step === CHAT_STEP ? (
+      ) : inQuestions || step === CHAT_STEP ? (
         <QualifyChat
           initialContext={chatContext}
           formAnswers={answers}
           initialMessages={initialMessages}
+          initialStep={inQuestions ? step : QUESTIONS.length}
+          initialComplete={step === CHAT_STEP}
+          onInitialSelect={select}
           onDone={(result) => { setChat(result); setRecordId(result.recordId); storeGtmUserData(result); pushGtmEvent('qualified_lead'); setStep(RESULT_STEP); }}
         />
+      ) : step === DISCARD_STEP ? (
+        <InitialDiagnosticChat step={step} answers={answers} onSelect={select} discarded />
       ) : (
         <main className="mx-auto flex min-h-[100dvh] w-full max-w-5xl flex-col justify-center px-3 py-4 sm:px-6 sm:py-8">
           <AnimatePresence mode="wait">
