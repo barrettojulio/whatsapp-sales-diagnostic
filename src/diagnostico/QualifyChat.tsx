@@ -600,9 +600,9 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
           <div ref={endRef} />
         </div>
         {requestError && (
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t bg-destructive/5 px-4 py-3 text-[15px]" role="alert">
-            <span>Fernanda no pudo responder en este momento. Puedes intentarlo nuevamente.</span>
-            <button type="button" onClick={retry} disabled={typing} className="min-h-[38px] px-3 font-medium text-primary underline underline-offset-4 disabled:opacity-50">
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 border-t px-4 py-2 text-xs text-muted-foreground" role="status">
+            <span>Fernanda no puede responder en este momento. Puedes intentar nuevamente.</span>
+            <button type="button" onClick={retry} disabled={typing} className="font-medium text-primary underline underline-offset-2 disabled:opacity-50">
               Intentar de nuevo
             </button>
           </div>
