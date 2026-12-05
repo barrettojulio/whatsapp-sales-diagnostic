@@ -155,7 +155,7 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
         </span>
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold leading-tight text-foreground">Fernanda</p>
-          <p className="text-xs text-muted-foreground">{discarded ? 'Diagnóstico finalizado' : isTyping ? 'Escribiendo…' : 'Esperando tu respuesta'}</p>
+          <p className="text-[13px] leading-5 text-muted-foreground" role="status" aria-live="polite">{discarded ? 'Diagnóstico finalizado' : isTyping ? 'Escribiendo…' : 'En línea'}</p>
         </div>
         <span className={`h-2 w-2 rounded-full ${isTyping ? 'animate-pulse bg-amber-500' : 'bg-emerald-500'}`} aria-label={isTyping ? 'Fernanda está escribiendo' : 'Fernanda está esperando tu respuesta'} />
       </header>
@@ -163,7 +163,7 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
       <div className="zite-chat-scroll flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-8">
         <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6">
           <div className="max-w-[88%] self-start">
-            <div className="text-sm leading-relaxed text-foreground">
+            <div className="text-[18px] leading-relaxed text-foreground">
               ¡Hola! Soy Fernanda, asistente de Ecoss Lead. Voy a hacerte unas preguntas para conocer cómo funciona tu proceso de ventas por WhatsApp.
             </div>
             <Feedback id="welcome" />
@@ -171,9 +171,9 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
 
           {QUESTIONS.filter((question, index) => answers[question.key] !== undefined && (discarded || index < step)).map((question) => (
             <div key={question.key} className="space-y-1">
-              <p className="max-w-[88%] text-sm leading-relaxed text-foreground">{question.title}</p>
+              <p className="max-w-[88%] text-[18px] leading-relaxed text-foreground">{question.title}</p>
               <Feedback id={`question-${question.key}`} />
-              <div className="zite-user-bubble ml-auto w-fit max-w-[82%] rounded-2xl rounded-br-sm px-4 py-2.5 text-sm shadow-sm">
+              <div className="zite-user-bubble ml-auto w-fit max-w-[82%] rounded-2xl rounded-br-sm px-4 py-2.5 text-[18px] leading-relaxed shadow-sm">
                 {answers[question.key]}
               </div>
             </div>
@@ -192,7 +192,7 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
           {activeQuestion && !isTyping && (
             <div className="space-y-3">
               <div className="max-w-[88%] self-start">
-                <p className="text-sm leading-relaxed text-foreground">{activeQuestion.title}</p>
+                <p className="text-[18px] leading-relaxed text-foreground">{activeQuestion.title}</p>
               </div>
               <Feedback id={`question-${activeQuestion.key}`} />
               <div className="flex flex-wrap justify-end gap-1.5">
@@ -201,7 +201,7 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
                     key={option}
                     type="button"
                     onClick={() => onSelect(option)}
-                    className="zite-option-chip min-h-11 rounded-full border px-4 py-2.5 text-left text-sm font-medium leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2">
+                    className="zite-option-chip min-h-12 rounded-full border px-5 py-3 text-left text-base font-medium leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2">
                     {option}
                   </button>
                 ))}
