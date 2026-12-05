@@ -666,8 +666,8 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
                 className="zite-chat-input max-h-28 min-h-[42px] min-w-0 flex-1 resize-none rounded-full border-0 bg-transparent px-4 py-2.5 text-[15px] leading-relaxed text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-0 disabled:opacity-60"
               />
               <button type="submit" disabled={typing || !text.trim()} aria-label="Enviar respuesta"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-500 text-white transition-colors hover:bg-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 disabled:bg-orange-300 disabled:text-white">
-                <Send className="h-[18px] w-[18px]" aria-hidden="true" />
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50">
+                <Send className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
           </form>
