@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { MessageCircle, Send, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { Bot, MessageCircle, Send, ThumbsDown, ThumbsUp } from 'lucide-react';
 import QualifyChat, { type ChatResult } from './QualifyChat';
 import { QUESTIONS, type FieldKey } from './questions';
 import { Booking, DiagnosisResult, TIPS } from './Steps';
@@ -96,6 +96,35 @@ function DiagnosticLanding({ onStart }: { onStart: () => void }) {
   );
 }
 
+
+function FernandaPresentation({ onStart }: { onStart: () => void }) {
+  return (
+    <main className="zite-landing flex min-h-[100dvh] w-full items-center justify-center px-5 py-10">
+      <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-6 text-center">
+        <span className="zite-chat-avatar flex h-18 w-18 items-center justify-center rounded-2xl p-5">
+          <Bot className="h-10 w-10" aria-hidden="true" />
+        </span>
+        <div className="space-y-3">
+          <h1 className="zite-display text-3xl leading-tight tracking-[-0.04em] sm:text-4xl">
+            Fernanda, tu aliada digital
+          </h1>
+          <p className="mx-auto max-w-lg text-base leading-relaxed text-muted-foreground">
+            Asistente virtual de Ecoss Lead que te ayudará a descubrir oportunidades de crecimiento y mejorar tu proceso de ventas por WhatsApp.
+          </p>
+        </div>
+        <button
+          type="button"
+          data-btn
+          onClick={onStart}
+          className="zite-primary-button inline-flex w-full items-center justify-center gap-2 sm:w-auto"
+        >
+          Conversar con Fernanda <Send className="h-4 w-4" aria-hidden="true" />
+        </button>
+      </div>
+    </main>
+  );
+}
+
 function InitialDiagnosticChat({ step, answers, onSelect, onStart, discarded = false }: {
   step: number;
   answers: Answers;
@@ -130,23 +159,6 @@ function InitialDiagnosticChat({ step, answers, onSelect, onStart, discarded = f
 
       <div className="zite-chat-scroll flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-8">
         <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6">
-          <div className="flex max-w-[88%] items-end gap-2 self-start">
-            <span className="zite-chat-avatar mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full">
-              <MessageCircle className="h-3.5 w-3.5" />
-            </span>
-            <div className="max-w-[88%] text-sm leading-relaxed text-foreground">
-              ¡Hola! Soy Fernanda, asistente de Ecoss Lead. Voy a hacerte unas preguntas para conocer cómo funciona tu proceso de ventas por WhatsApp. ¿Comenzamos?
-            </div>
-            <Feedback id="welcome" />
-          </div>
-          {step === -1 && !discarded && (
-            <div className="self-start pl-9">
-              <button type="button" onClick={onStart} data-btn className="zite-primary-button inline-flex items-center gap-2 px-5 py-2.5 text-sm">
-                Empezar <Send className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-            </div>
-          )}
-
           {QUESTIONS.filter((question, index) => answers[question.key] !== undefined && (discarded || index < step)).map((question) => (
             <div key={question.key} className="space-y-1">
               <p className="max-w-[88%] text-sm leading-relaxed text-foreground">{question.title}</p>
@@ -265,7 +277,9 @@ export default function App() {
     <div className="min-h-[100dvh] w-full bg-background">
       {step === -1 && !chatStarted ? (
         <DiagnosticLanding onStart={() => { pushGtmEvent('form_start'); setChatStarted(true); }} />
-      ) : inQuestions || step === DISCARD_STEP || (step === -1 && chatStarted) ? (
+      ) : step === -1 && chatStarted ? (
+        <FernandaPresentation onStart={() => setStep(0)} />
+      ) : inQuestions || step === DISCARD_STEP ? (
         <InitialDiagnosticChat step={step} answers={answers} onSelect={select} onStart={() => setStep(0)} discarded={step === DISCARD_STEP} />
       ) : (
         <main className="mx-auto flex min-h-[100dvh] w-full max-w-5xl flex-col justify-center px-3 py-4 sm:px-6 sm:py-8">
