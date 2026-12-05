@@ -58,7 +58,6 @@ function DiagnosticLanding({ onStart }: { onStart: () => void }) {
   return (
     <main className="zite-landing flex min-h-[100dvh] w-full items-center justify-center px-5 py-10">
       <div className="mx-auto flex w-full max-w-2xl flex-col items-start space-y-7 text-left">
-        <span className="zite-chat-avatar flex h-12 w-12 items-center justify-center rounded-xl"><Bot className="h-6 w-6" aria-hidden="true" /></span>
         <span className="zite-eyebrow">Diagnóstico · Ventas por WhatsApp</span>
         <h1 className="zite-display text-[2.5rem] leading-[1.02] tracking-[-0.045em] sm:text-5xl">
           Te mostraré qué puede estar frenando tus ventas <span className="zite-accent">online</span>.
@@ -202,7 +201,7 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
                     key={option}
                     type="button"
                     onClick={() => onSelect(option)}
-                    className="zite-option-chip rounded-full border px-3 py-1.5 text-left text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2">
+                    className="zite-option-chip min-h-11 rounded-full border px-4 py-2.5 text-left text-sm font-medium leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2">
                     {option}
                   </button>
                 ))}
