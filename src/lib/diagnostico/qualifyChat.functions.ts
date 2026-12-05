@@ -331,7 +331,7 @@ export const qualifyChat = createServerFn({ method: 'POST' })
         role: 'user' as const,
         content: recentMessages.length
           ? 'Continúa el diagnóstico siguiendo las instrucciones del sistema y teniendo en cuenta el historial de esta conversación.'
-          : 'Inicia el diagnóstico. Saluda brevemente como Fernanda, asistente virtual de Ecoss Lead. Haz únicamente esta primera pregunta: «¿Qué productos vendes actualmente?». No preguntes todavía a qué tipo de clientes llega ni añadas otra pregunta.',
+          : 'Continúa la conversación como Fernanda. Ya saludaste al prospecto en el diagnóstico inicial, así que NO vuelvas a saludar ni te presentes. Haz una transición breve y natural reconociendo que ya tienes sus respuestas iniciales. Luego pregunta únicamente: «¿Qué productos vendes exactamente en tu negocio?». No añadas otra pregunta.',
       },
       ...recentMessages.map((m) => ({ role: m.role, content: m.content })),
     ];
