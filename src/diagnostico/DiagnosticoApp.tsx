@@ -150,13 +150,13 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
 
   return (
     <section className="zite-chat-shell flex h-[100dvh] min-h-0 w-full flex-col">
-      <header className="zite-chat-header flex shrink-0 items-center gap-3 border-b px-4 py-3 sm:px-6">
+      <header className="zite-chat-header flex shrink-0 items-center gap-3 border-b bg-background px-4 py-3 text-foreground sm:px-6">
         <span className="zite-chat-avatar flex h-9 w-9 items-center justify-center rounded-full">
           <Bot className="h-5 w-5" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold leading-tight">Fernanda</p>
-          <p className="text-xs opacity-70">{discarded ? 'Diagnóstico finalizado' : isTyping ? 'Escribiendo…' : 'Esperando tu respuesta'}</p>
+          <p className="text-sm font-semibold leading-tight text-foreground">Fernanda</p>
+          <p className="text-xs text-muted-foreground">{discarded ? 'Diagnóstico finalizado' : isTyping ? 'Escribiendo…' : 'Esperando tu respuesta'}</p>
         </div>
         <span className={`h-2 w-2 rounded-full ${isTyping ? 'animate-pulse bg-amber-500' : 'bg-emerald-500'}`} aria-label={isTyping ? 'Fernanda está escribiendo' : 'Fernanda está esperando tu respuesta'} />
       </header>
@@ -197,7 +197,7 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
           {activeQuestion && !isTyping && (
             <div className="space-y-3">
               <div className="flex max-w-[88%] items-end gap-2 self-start">
-                <span className="mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                <span className="zite-chat-avatar mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full">
                   <Bot className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <p className="text-sm leading-relaxed text-foreground">{activeQuestion.title}</p>
