@@ -214,6 +214,14 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
               <p className="text-[15px] leading-relaxed text-foreground">Gracias por responder. Por ahora, tu negocio no cumple las condiciones para continuar con este diagnóstico. Esto no significa que no puedas mejorar tu proceso comercial; puedes empezar por estas acciones:</p>
               <ul className="list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-foreground">{TIPS.map((tip) => <li key={tip}>{tip}</li>)}</ul>
               <p className="text-[15px] text-foreground">Cuando tu proceso esté más preparado, puedes volver a realizar el diagnóstico.</p>
+              <a
+                href="https://www.youtube.com/@barrettojulio"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="zite-primary-button inline-flex min-h-[44px] w-full items-center justify-center gap-2 sm:w-auto"
+              >
+                Ver más ideas en YouTube
+              </a>
               <Feedback id="discard" />
             </div>
           )}
