@@ -163,11 +163,8 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
 
       <div className="zite-chat-scroll flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-8">
         <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6">
-          <div className="flex max-w-[88%] items-end gap-2 self-start">
-            <span className="zite-chat-avatar mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full">
-              <Bot className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <div className="max-w-[88%] text-sm leading-relaxed text-foreground">
+          <div className="max-w-[88%] self-start">
+            <div className="text-sm leading-relaxed text-foreground">
               ¡Hola! Soy Fernanda, asistente de Ecoss Lead. Voy a hacerte unas preguntas para conocer cómo funciona tu proceso de ventas por WhatsApp.
             </div>
             <Feedback id="welcome" />
@@ -185,7 +182,6 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
 
           {isTyping && !discarded && (
             <div className="flex items-end gap-2 self-start" aria-live="polite">
-              <span className="zite-chat-avatar mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full"><Bot className="h-4 w-4" aria-hidden="true" /></span>
               <div className="flex items-center gap-1 rounded-2xl bg-muted px-4 py-3" aria-label="Fernanda está escribiendo">
                 <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground [animation-delay:-0.2s]" />
                 <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground [animation-delay:-0.1s]" />
@@ -196,10 +192,7 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
 
           {activeQuestion && !isTyping && (
             <div className="space-y-3">
-              <div className="flex max-w-[88%] items-end gap-2 self-start">
-                <span className="zite-chat-avatar mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full">
-                  <Bot className="h-4 w-4" aria-hidden="true" />
-                </span>
+              <div className="max-w-[88%] self-start">
                 <p className="text-sm leading-relaxed text-foreground">{activeQuestion.title}</p>
               </div>
               <Feedback id={`question-${activeQuestion.key}`} />
