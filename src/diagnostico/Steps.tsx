@@ -352,7 +352,7 @@ export function Booking({ recordId, sessionId, token }: { recordId: string; sess
                     head_cell: 'text-muted-foreground flex-1 min-w-0 rounded-md font-normal text-xs sm:text-base',
                     row: 'flex w-full mt-2',
                     cell: 'relative flex-1 min-w-0 p-0 text-center text-sm focus-within:relative focus-within:z-20',
-                    day: `${buttonVariants({ variant: 'ghost' })} mx-auto h-8 w-8 !rounded-full p-0 text-sm font-medium aria-selected:opacity-100 hover:!rounded-full focus-visible:!rounded-full sm:h-9 sm:w-9 sm:text-base`,
+                    day: `${buttonVariants({ variant: 'ghost' })} mx-auto h-11 w-11 !rounded-full p-0 text-sm font-medium touch-manipulation aria-selected:opacity-100 hover:!rounded-full focus-visible:!rounded-full sm:h-10 sm:w-10 sm:text-base`,
                     day_selected: '!bg-primary !text-primary-foreground !rounded-full hover:!bg-primary focus:!bg-primary',
                     day_today: '!bg-primary !text-primary-foreground !opacity-100 !rounded-full hover:!bg-primary focus:!bg-primary',
                     day_disabled: 'text-muted-foreground line-through opacity-50',
@@ -366,7 +366,7 @@ export function Booking({ recordId, sessionId, token }: { recordId: string; sess
                       {(days.get(dayKey(day)) ?? []).map((s) => {
                         const available = availableSlots.has(s);
                         return (
-                          <Button data-btn key={s} variant={selectedSlot === s ? 'default' : 'outline'} disabled={!available || !!busy} className={!available ? 'line-through' : undefined} onClick={() => { setSelectedSlot(s); setSelectionConfirmed(false); }}>
+                          <Button data-btn key={s} variant={selectedSlot === s ? 'default' : 'outline'} disabled={!available || !!busy} className={`min-h-[44px] touch-manipulation ${!available ? 'line-through' : ''}`} onClick={() => { setSelectedSlot(s); setSelectionConfirmed(false); }}>
                             {new Date(s).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}
                           </Button>
                         );
