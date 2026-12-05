@@ -127,11 +127,14 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
     setTyping(true);
     setRequestError(false);
     try {
-      const r = await qualifyChat({ data: {
-        sessionId: effectiveSessionId,
-        token: effectiveToken,
-        userResponse,
-      } });
+      const [r] = await Promise.all([
+        qualifyChat({ data: {
+          sessionId: effectiveSessionId,
+          token: effectiveToken,
+          userResponse,
+        } }),
+        new Promise((resolve) => window.setTimeout(resolve, 750)),
+      ]);
       let perfil: QualificationProfile | undefined;
       if (r.done) {
         if (!r.perfil) throw new Error('El chat no devolvió el perfil de calificación.');
@@ -494,17 +497,16 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
           </motion.span>
           <div className="min-w-0 flex-1">
             <p className="font-semibold leading-tight">Fernanda</p>
-            <p className="text-xs opacity-70">Asistente virtual · Ecoss Lead</p>
+            <p className="flex items-center gap-1.5 text-xs opacity-70" role="status" aria-live="polite">
+              {finishingDiscard
+                ? <><Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />Finalizando conversación…</>
+                : typing
+                  ? <><Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />Escribiendo…</>
+                  : finished
+                    ? completionStatus === 'pending' ? 'Evaluación finalizada' : 'Diagnóstico listo'
+                    : <><motion.span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" animate={{ opacity: [0.35, 1, 0.35] }} transition={{ duration: 1.2, repeat: Infinity }} />Esperando tu respuesta</>}
+            </p>
           </div>
-          <span className="inline-flex items-center gap-1 text-right text-xs opacity-80" role="status" aria-live="polite">
-            {finishingDiscard
-              ? <><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />Finalizando conversación</>
-              : typing
-                ? <><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />Pensando…</>
-                : finished
-                  ? completionStatus === 'pending' ? 'Evaluación finalizada' : 'Diagnóstico listo'
-                : <><motion.span className="h-2 w-2 rounded-full bg-current" aria-hidden="true" animate={{ opacity: [0.35, 1, 0.35], scale: [0.85, 1.15, 0.85] }} transition={{ duration: 1.2, repeat: Infinity }} />Esperando respuesta</>}
-          </span>
         </div>
         <div
           className="zite-chat-scroll flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4 sm:px-8"
@@ -518,7 +520,12 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
               <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
                 className={`flex max-w-[85%] flex-col ${m.role === 'assistant' ? 'self-start' : 'self-end'}`}>
                 {m.role === 'assistant' ? (
-                  <div className="whitespace-pre-wrap text-sm leading-relaxed text-foreground">{m.content}</div>
+                  <div className="flex items-start gap-2">
+                    <span className="zite-chat-avatar mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full" aria-hidden="true">
+                      <Bot className="h-4 w-4" />
+                    </span>
+                    <div className="whitespace-pre-wrap pt-1 text-sm leading-relaxed text-foreground">{m.content}</div>
+                  </div>
                 ) : (
                   <div className="zite-user-bubble ml-auto w-fit max-w-full whitespace-pre-wrap rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-sm">{m.content}</div>
                 )}
