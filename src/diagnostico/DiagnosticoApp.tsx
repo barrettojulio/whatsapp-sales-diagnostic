@@ -200,7 +200,7 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
                     key={option}
                     type="button"
                     onClick={() => onSelect(option)}
-                    className="zite-option-chip inline-flex min-h-[44px] max-w-full shrink-0 items-center justify-center whitespace-nowrap rounded-2xl border px-4 py-2.5 text-center text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2"
+                    className="zite-option-chip inline-flex min-h-[44px] min-w-[88px] max-w-full shrink-0 items-center justify-center whitespace-nowrap rounded-full border px-4 py-2.5 text-center text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2"
                   >
                     {option}
                   </button>
