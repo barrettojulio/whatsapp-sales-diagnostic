@@ -4,8 +4,10 @@ const GATEWAY = 'https://connector-gateway.lovable.dev';
 export class GatewayHttpError extends Error {
   code: number;
   response: { status: number };
-  constructor(status: number, body: string) {
-    super(`Provider request failed [${status}]: ${body.slice(0, 500)}`);
+  constructor(status: number) {
+    // Provider response bodies can contain personal data or credential details.
+    // Keep the public error generic and expose only the HTTP status.
+    super(`Provider request failed [${status}]`);
     this.code = status;
     this.response = { status };
   }
@@ -31,9 +33,11 @@ export async function gatewayFetch(connector: 'google_calendar' | 'google_mail',
     ...(init.body !== undefined ? { body: JSON.stringify(init.body) } : {}),
   });
   if (!res.ok) {
-    const text = await res.text();
-    console.error(`Gateway ${connector} ${path} [${res.status}]: ${text}`);
-    throw new GatewayHttpError(res.status, text);
+    // Do not log or propagate provider response bodies: they may include PII,
+    // request payloads, or connector diagnostics that should remain private.
+    await res.body?.cancel().catch(() => {});
+    console.error(`Gateway ${connector} request failed [${res.status}]`);
+    throw new GatewayHttpError(res.status);
   }
   if (res.status === 204) return {};
   const text = await res.text();
