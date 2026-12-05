@@ -298,18 +298,17 @@ export default function App() {
         <FernandaPresentation onStart={() => setStep(0)} />
       ) : inQuestions || step === DISCARD_STEP ? (
         <InitialDiagnosticChat step={step} answers={answers} onSelect={select} discarded={step === DISCARD_STEP} />
+      ) : step === CHAT_STEP ? (
+        <QualifyChat
+          initialContext={chatContext}
+          formAnswers={answers}
+          initialMessages={initialMessages}
+          onDone={(result) => { setChat(result); setRecordId(result.recordId); storeGtmUserData(result); pushGtmEvent('qualified_lead'); setStep(RESULT_STEP); }}
+        />
       ) : (
         <main className="mx-auto flex min-h-[100dvh] w-full max-w-5xl flex-col justify-center px-3 py-4 sm:px-6 sm:py-8">
           <AnimatePresence mode="wait">
             <motion.div key={step} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.25 }} className="w-full">
-              {step === CHAT_STEP && (
-                <QualifyChat
-                  initialContext={chatContext}
-                  formAnswers={answers}
-                  initialMessages={initialMessages}
-                  onDone={(result) => { setChat(result); setRecordId(result.recordId); storeGtmUserData(result); pushGtmEvent('qualified_lead'); setStep(RESULT_STEP); }}
-                />
-              )}
               {step === RESULT_STEP && chat && (
                 <DiagnosisResult
                   items={chat.diagnostico}
