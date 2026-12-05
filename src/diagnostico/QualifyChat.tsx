@@ -611,7 +611,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
         {showQuickReplies && (
           <div className="flex flex-wrap gap-2 border-t px-3 py-3" role="group" aria-label="Respuestas rápidas">
             {['Sí', 'No', 'No lo sé'].map((reply) => (
-              <button key={reply} type="button" onClick={() => send(reply)} className="zite-option-chip rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2">
+              <button key={reply} type="button" onClick={() => send(reply)} className="zite-option-chip min-h-11 rounded-full border px-5 py-2.5 text-base font-medium leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2">
                 {reply}
               </button>
             ))}
