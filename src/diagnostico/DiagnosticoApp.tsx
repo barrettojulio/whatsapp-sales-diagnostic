@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Bot, MessageCircle, Send, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { Bot, Send, ThumbsDown, ThumbsUp } from 'lucide-react';
 import QualifyChat, { type ChatResult } from './QualifyChat';
 import { QUESTIONS, type FieldKey } from './questions';
 import { Booking, DiagnosisResult, TIPS } from './Steps';
@@ -156,7 +156,7 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
         </span>
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold leading-tight">Fernanda</p>
-          <p className="text-xs opacity-70">{isTyping ? 'Escribiendo…' : discarded ? 'Diagnóstico finalizado' : 'Esperando tu respuesta'}</p>
+          <p className="text-xs opacity-70">{discarded ? 'Diagnóstico finalizado' : isTyping ? 'Escribiendo…' : 'Esperando tu respuesta'}</p>
         </div>
         <span className={`h-2 w-2 rounded-full ${isTyping ? 'animate-pulse bg-amber-500' : 'bg-emerald-500'}`} aria-label={isTyping ? 'Fernanda está escribiendo' : 'Fernanda está esperando tu respuesta'} />
       </header>
