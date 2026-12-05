@@ -9,9 +9,26 @@ import { submitDiagnostico } from '@/lib/diagnostico/submitDiagnostico.functions
 import { getCountryCallingCode, isValidPhoneNumber, parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js';
 import CountryCodePicker from './CountryCodePicker';
 
-export type QualificationProfile = NonNullable<QualifyChatOutputType['perfil']>;
-export type SystemLevel = NonNullable<QualificationProfile['nivelRecomendado']>;
-export const SYSTEM_LEVEL_LABELS: Record<SystemLevel, string> = {
+export type QualificationProfile = {
+  sector: string;
+  nivelesActuales: string[];
+  nivelRecomendado?: string;
+  plataforma?: string;
+  crm?: string;
+  presupuestoMejoras?: string;
+  inversionPublicidad?: string;
+  conoceCostoPorCompra?: string;
+  costoPorCompra?: string;
+  metaMuestraCompras?: string;
+  problemaComercial?: boolean;
+  disposicionAInvertir?: boolean;
+  autoridad?: boolean;
+  urgencia?: boolean;
+  serviciosComplementarios?: string[];
+  motivoCalificacion?: string;
+};
+export type SystemLevel = 'whatsapp_business' | 'crm_whatsapp' | 'tienda_online';
+export const SYSTEM_LEVEL_LABELS: Record<string, string> = {
   whatsapp_business: 'WhatsApp Business bien organizado',
   crm_whatsapp: 'CRM conectado a WhatsApp',
   tienda_online: 'Tienda online',
@@ -196,7 +213,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
 
         if (savedSessionId && savedToken && savedFingerprint === formFingerprint) {
           try {
-            const recovered = await getSession({ data: { sessionId: savedSessionId, token: savedToken } });
+            const recovered = (await getSession({ data: { sessionId: savedSessionId, token: savedToken } })) as any;
             if (!mounted) return;
             setSessionId(recovered.sessionId);
             setToken(recovered.token);

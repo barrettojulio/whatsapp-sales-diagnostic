@@ -9,6 +9,7 @@ export type FernandaMessage = {
 };
 
 export async function callFernandaModel(params: {
+  model?: string;
   max_tokens: number;
   system: string;
   messages: { role: 'user' | 'assistant'; content: string }[];

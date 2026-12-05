@@ -172,7 +172,7 @@ function InitialDiagnosticChat({ step, answers, onSelect, onStart, discarded = f
                     key={option}
                     type="button"
                     onClick={() => onSelect(option)}
-                    className="zite-option-chip rounded-full border px-3 py-1.5 text-left text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2"
+                    className="zite-option-chip rounded-full border px-3 py-1.5 text-left text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2">
                     {option}
                   </button>
                 ))}

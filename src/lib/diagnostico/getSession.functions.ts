@@ -22,7 +22,7 @@ export const getSession = createServerFn({ method: 'POST' })
     }
 
     let messages: Array<{ role: 'user' | 'assistant'; content: string }> = [];
-    let responses: Record<string, unknown> = {};
+    let responses: Record<string, any> = {};
     try {
       const parsedMessages = session.historialDeConversacion ? JSON.parse(session.historialDeConversacion) : [];
       if (Array.isArray(parsedMessages)) {
@@ -34,7 +34,7 @@ export const getSession = createServerFn({ method: 'POST' })
       }
       const parsedResponses = session.respuestasDelUsuario ? JSON.parse(session.respuestasDelUsuario) : {};
       if (parsedResponses && typeof parsedResponses === 'object' && !Array.isArray(parsedResponses)) {
-        responses = parsedResponses as Record<string, unknown>;
+        responses = parsedResponses as Record<string, any>;
       }
     } catch {
       throw new Error('No se pudo recuperar el historial de esta sesión.');
