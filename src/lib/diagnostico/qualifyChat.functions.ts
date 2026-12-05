@@ -299,7 +299,7 @@ export const qualifyChat = createServerFn({ method: 'POST' })
 
     const followUpAnswers = storedMessages.filter((m) => m.role === 'user').length + (newUserResponse ? 1 : 0);
     const currentCallNumber = previousCalls + 1;
-    const forceClose = followUpAnswers >= MAX_FOLLOW_UP_REPLIES || currentCallNumber >= MAX_MODEL_CALLS_PER_SESSION;
+    let forceClose = followUpAnswers >= MAX_FOLLOW_UP_REPLIES || currentCallNumber >= MAX_MODEL_CALLS_PER_SESSION;
     const callPhaseInstruction = currentCallNumber <= 8
       ? 'FASE DE INVESTIGACIÓN (llamadas 1–8): conversa con naturalidad y reúne información útil sin repetir preguntas.'
       : currentCallNumber <= 11
@@ -386,26 +386,49 @@ export const qualifyChat = createServerFn({ method: 'POST' })
       }
     };
 
+    let modelCallsThisTurn = 1;
     let response = await callModel(false);
     let parsed = tryParse(response);
-    if (parsed === null) {
+
+    // Una respuesta malformada puede requerir un segundo intento, pero cada
+    // solicitud al modelo debe consumir el presupuesto real de llamadas.
+    if (parsed === null && previousCalls + modelCallsThisTurn < MAX_MODEL_CALLS_PER_SESSION) {
+      const firstResponse = response;
       const firstUsage = response.usage;
-      response = await callModel(true);
-      response.usage.input_tokens += firstUsage.input_tokens;
-      response.usage.output_tokens += firstUsage.output_tokens;
-      parsed = tryParse(response);
-      if (parsed === null) {
-        if (forceClose) {
-          // Permite que el cierre determinista pendiente se ejecute aunque el modelo
-          // devuelva JSON inválido en la última llamada.
-          parsed = {
-            reply: 'No fue posible confirmar toda la información necesaria.',
-            done: false,
-            memoria: String(storedResponses.memoriaDiagnostico ?? ''),
-          };
-        } else {
-          throw new Error('Fernanda no pudo estructurar la respuesta. Puedes intentar nuevamente.');
-        }
+      try {
+        response = await callModel(true);
+        modelCallsThisTurn += 1;
+        response.usage.input_tokens += firstUsage.input_tokens;
+        response.usage.output_tokens += firstUsage.output_tokens;
+        response.usage.cache_read_input_tokens += firstUsage.cache_read_input_tokens;
+        response.usage.cache_creation_input_tokens += firstUsage.cache_creation_input_tokens;
+        parsed = tryParse(response);
+      } catch {
+        // Cuenta conservadoramente el intento de recuperación para impedir que
+        // los reintentos del navegador permitan superar el límite de gasto.
+        modelCallsThisTurn += 1;
+        response = firstResponse;
+        parsed = null;
+      }
+    }
+
+    if (parsed === null) {
+      if (forceClose || previousCalls + modelCallsThisTurn >= MAX_MODEL_CALLS_PER_SESSION) {
+        forceClose = true;
+        // Cierre determinista sin calificar cuando se agota el presupuesto.
+        parsed = {
+          reply: 'No fue posible confirmar toda la información necesaria.',
+          done: false,
+          memoria: String(storedResponses.memoriaDiagnostico ?? ''),
+        };
+      } else {
+        // Conserva el consumo y permite un último intento del prospecto con otra
+        // formulación, en lugar de dejar la sesión sin contabilizar.
+        parsed = {
+          reply: 'No pude procesar tu respuesta correctamente. ¿Puedes explicármela de otra forma?',
+          done: false,
+          memoria: String(storedResponses.memoriaDiagnostico ?? ''),
+        };
       }
     }
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
@@ -414,7 +437,7 @@ export const qualifyChat = createServerFn({ method: 'POST' })
 
     const tokenUsage = {
       model: QUESTION_MODEL,
-      calls: Number(previousUsage.calls ?? 0) + 1,
+      calls: Number(previousUsage.calls ?? 0) + modelCallsThisTurn,
       inputTokens: Number(previousUsage.inputTokens ?? 0) + Number(response.usage?.input_tokens ?? 0),
       outputTokens: Number(previousUsage.outputTokens ?? 0) + Number(response.usage?.output_tokens ?? 0),
       cacheReadInputTokens: Number(previousUsage.cacheReadInputTokens ?? 0) + Number(response.usage?.cache_read_input_tokens ?? 0),
