@@ -93,7 +93,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [typing, setTyping] = useState(true);
   const [finished, setFinished] = useState(false);
-  const [completionStatus, setCompletionStatus] = useState<'pending' | 'qualified' | null>(null);
+  const [completionStatus, setCompletionStatus] = useState<'pending' | 'qualified' | 'discarded' | null>(null);
   const [finishingDiscard, setFinishingDiscard] = useState(false);
   const [text, setText] = useState('');
   const [requestError, setRequestError] = useState(false);
@@ -511,7 +511,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
                 : typing
                   ? <><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />Escribiendo…</>
                   : finished
-                    ? completionStatus === 'pending' ? 'Evaluación finalizada' : 'Diagnóstico listo'
+                    ? completionStatus === 'pending' ? 'Evaluación finalizada' : completionStatus === 'discarded' ? 'Diagnóstico finalizado' : 'Diagnóstico listo'
                     : <><span className="inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />En línea</>}
             </p>
           </div>
@@ -651,7 +651,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
             ))}
           </div>
         )}
-        {!finished && contactStep === null && (
+        {initialComplete && !finished && contactStep === null && (
           <form onSubmit={(e) => { e.preventDefault(); send(); }} className="border-t p-3">
             <div className="flex items-end gap-2">
               <label className="sr-only" htmlFor="diagnostic-chat-input">Tu respuesta</label>
