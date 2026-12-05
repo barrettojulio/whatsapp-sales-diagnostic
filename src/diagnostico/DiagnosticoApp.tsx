@@ -218,7 +218,7 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
                 href="https://www.youtube.com/@barrettojulio"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="zite-primary-button inline-flex min-h-[44px] w-full items-center justify-center gap-2 sm:w-auto"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-fit"
               >
                 Ver más ideas en YouTube
               </a>
