@@ -162,7 +162,7 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
       <div className="zite-chat-scroll flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-8">
         <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6">
           <div className="max-w-[88%] self-start">
-            <div className="text-[16px] leading-relaxed text-foreground">
+            <div className="text-[15px] leading-relaxed text-foreground">
               ¡Hola! Soy Fernanda, asistente de Ecoss Lead. Voy a hacerte unas preguntas para conocer cómo funciona tu proceso de ventas por WhatsApp.
             </div>
             <Feedback id="welcome" />
@@ -170,9 +170,9 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
 
           {QUESTIONS.filter((question, index) => answers[question.key] !== undefined && (discarded || index < step)).map((question) => (
             <div key={question.key} className="space-y-1">
-              <p className="max-w-[88%] text-[16px] leading-relaxed text-foreground">{question.title}</p>
+              <p className="max-w-[88%] text-[15px] leading-relaxed text-foreground">{question.title}</p>
               <Feedback id={`question-${question.key}`} />
-              <div className="zite-user-bubble ml-auto w-fit max-w-[82%] rounded-2xl rounded-br-sm px-4 py-2.5 text-[16px] leading-relaxed shadow-sm">
+              <div className="zite-user-bubble ml-auto w-fit max-w-[82%] rounded-2xl rounded-br-sm px-4 py-2.5 text-[15px] leading-relaxed shadow-sm">
                 {answers[question.key]}
               </div>
             </div>
@@ -191,7 +191,7 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
           {activeQuestion && !isTyping && (
             <div className="space-y-3">
               <div className="max-w-[88%] self-start">
-                <p className="text-[16px] leading-relaxed text-foreground">{activeQuestion.title}</p>
+                <p className="text-[15px] leading-relaxed text-foreground">{activeQuestion.title}</p>
               </div>
               <Feedback id={`question-${activeQuestion.key}`} />
               <div className="flex flex-wrap justify-end gap-1.5">
