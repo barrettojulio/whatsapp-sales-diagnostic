@@ -194,13 +194,13 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
                 <p className="text-[15px] leading-relaxed text-foreground">{activeQuestion.title}</p>
               </div>
               <Feedback id={`question-${activeQuestion.key}`} />
-              <div className="ml-auto flex w-full flex-wrap items-center justify-end gap-2">
+              <div className="ml-auto flex w-full flex-col items-end gap-2">
                 {activeQuestion.options.map((option) => (
                   <button
                     key={option}
                     type="button"
                     onClick={() => onSelect(option)}
-                    className="zite-option-chip inline-flex min-h-[44px] max-w-full shrink-0 items-center justify-center whitespace-normal rounded-2xl border px-5 py-2.5 text-center text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2"
+                    className="zite-option-chip inline-flex min-h-[44px] max-w-full shrink-0 items-center justify-center whitespace-nowrap rounded-2xl border px-5 py-2.5 text-center text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2"
                   >
                     {option}
                   </button>
