@@ -603,7 +603,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
           <div className="flex flex-wrap items-center justify-between gap-3 border-t bg-destructive/5 px-4 py-3 text-[15px]" role="alert">
             <span>Fernanda no pudo responder en este momento. Puedes intentarlo nuevamente.</span>
             <button type="button" onClick={retry} disabled={typing} className="min-h-[38px] px-3 font-medium text-primary underline underline-offset-4 disabled:opacity-50">
-              Reintentar
+              Intentar de nuevo
             </button>
           </div>
         )}
