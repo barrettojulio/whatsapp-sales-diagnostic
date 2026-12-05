@@ -5,10 +5,13 @@ import {
   freeSlots,
   getAppointmentSyncPatch,
   listConfirmedDiagnosisEvents,
+  listAllPendingPaymentHolds,
   listPendingPaymentHolds,
   PAYMENT_HOLD_TYPE,
   SLOT_MIN,
 } from '@/lib/calendar.server';
+
+const MAX_ACTIVE_HOLDS = 4;
 
 function isCalendarConflict(error: unknown) {
   if (!error || typeof error !== 'object') return false;
@@ -78,6 +81,17 @@ export const bookSlot = createServerFn({ method: 'POST' })
     }
     const activeHolds = await listPendingPaymentHolds(cal, rec.id);
     if (activeHolds.length > 0) throw new Error('Ya tienes una pre-reserva pendiente. Envía el comprobante por WhatsApp para confirmarla.');
+    // Límites contra pre-reservas masivas: un solo bloqueo pendiente por número de
+    // WhatsApp y un tope global, para que nadie acapare la agenda con leads falsos.
+    const whatsDigits = String(rec.whatsApp ?? '').replace(/\D/g, '');
+    if (!whatsDigits) throw new Error('No se puede agendar sin un WhatsApp válido.');
+    const allHolds = await listAllPendingPaymentHolds(cal);
+    if (allHolds.some((e) => e.extendedProperties?.private?.whatsDigits === whatsDigits)) {
+      throw new Error('Ya existe una pre-reserva pendiente para este WhatsApp. Envía el comprobante para confirmarla.');
+    }
+    if (allHolds.length >= MAX_ACTIVE_HOLDS) {
+      throw new Error('Hay varias pre-reservas en curso. Inténtalo de nuevo en unos minutos.');
+    }
     const start = new Date(input.start).toISOString();
     if (!slots.includes(start)) throw new Error('Ese horario ya no está disponible. Elige otro.');
     const end = new Date(Date.parse(start) + SLOT_MIN * 60_000).toISOString();
@@ -103,6 +117,7 @@ export const bookSlot = createServerFn({ method: 'POST' })
           leadId: rec.id,
           holdExpiresAt: new Date(holdExpiresAt).toISOString(),
           paymentMethod: input.paymentMethod,
+          whatsDigits,
         },
       },
     };

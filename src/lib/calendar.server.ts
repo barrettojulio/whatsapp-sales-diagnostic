@@ -91,6 +91,14 @@ export async function listPendingPaymentHolds(cal: calendar_v3.Calendar, leadId:
   });
 }
 
+export async function listAllPendingPaymentHolds(cal: calendar_v3.Calendar, now = Date.now()) {
+  const events = await listPaymentHoldEvents(cal, undefined, now);
+  return events.filter((event) => {
+    const expiresAt = Date.parse(event.extendedProperties?.private?.holdExpiresAt ?? '');
+    return Number.isFinite(expiresAt) && expiresAt > now;
+  });
+}
+
 export async function listConfirmedDiagnosisEvents(
   cal: calendar_v3.Calendar,
   leadId: string,
@@ -181,13 +189,6 @@ export function getAppointmentSyncPatch(
   return Object.keys(patch).length > 0 ? patch : null;
 }
 
-async function listAllPendingPaymentHolds(cal: calendar_v3.Calendar, now: number) {
-  const events = await listPaymentHoldEvents(cal, undefined, now);
-  return events.filter((event) => {
-    const expiresAt = Date.parse(event.extendedProperties?.private?.holdExpiresAt ?? '');
-    return Number.isFinite(expiresAt) && expiresAt > now;
-  });
-}
 
 export async function cleanupExpiredPaymentHolds(cal: calendar_v3.Calendar, now = Date.now()) {
   const events = await listPaymentHoldEvents(cal, undefined, now);

@@ -4,6 +4,9 @@ import { zite } from '@/lib/zite-db.server';
 
 const TOKEN_LENGTH = 32;
 const SESSION_TTL_MS = 30 * 60 * 1000; // 30 minutos
+// Tope global de diagnósticos nuevos en 24 h: limita el gasto máximo en IA si alguien
+// automatiza la creación de sesiones (cada sesión ya tiene su propio tope de llamadas).
+const MAX_SESSIONS_PER_DAY = 300;
 
 function generateToken() {
   return Array.from(crypto.getRandomValues(new Uint8Array(TOKEN_LENGTH)), (b) => b.toString(16).padStart(2, '0')).join('');
@@ -25,6 +28,17 @@ export const createSession = createServerFn({ method: 'POST' })
     }),
   })).parse(d))
   .handler(async ({ data: input }) => {
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+    const since = new Date(Date.now() - 24 * 3600_000 + SESSION_TTL_MS).toISOString();
+    const { count, error } = await supabaseAdmin
+      .from('sesiones_de_diagnostico')
+      .select('id', { count: 'exact', head: true })
+      .gt('fecha_de_expiracion', since);
+    if (error) throw new Error('No se pudo iniciar el diagnóstico. Inténtalo de nuevo.');
+    if ((count ?? 0) >= MAX_SESSIONS_PER_DAY) {
+      throw new Error('Hoy hemos recibido muchos diagnósticos. Inténtalo de nuevo más tarde.');
+    }
+
     const token = generateToken();
     const expires = expiresAt();
 

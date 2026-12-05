@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - TypeScript strictness: exactOptionalPropertyTypes, noUncheckedIndexedAccess, noPropertyAccessFromIndexSignature and noImplicitReturns are off because the code ported from Zite was written without them.
+- Abuse limits on the public diagnostic: daily session cap in createSession and pending-hold caps (one per WhatsApp, global max) in bookSlot; the diagnostic stays public by design.
