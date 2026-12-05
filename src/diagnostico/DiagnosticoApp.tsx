@@ -158,6 +158,16 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
 
       <div className="zite-chat-scroll flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-8">
         <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6">
+          <div className="flex max-w-[88%] items-end gap-2 self-start">
+            <span className="zite-chat-avatar mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full">
+              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
+            <div className="max-w-[88%] text-sm leading-relaxed text-foreground">
+              ¡Hola! Soy Fernanda, asistente de Ecoss Lead. Voy a hacerte unas preguntas para conocer cómo funciona tu proceso de ventas por WhatsApp.
+            </div>
+            <Feedback id="welcome" />
+          </div>
+
           {QUESTIONS.filter((question, index) => answers[question.key] !== undefined && (discarded || index < step)).map((question) => (
             <div key={question.key} className="space-y-1">
               <p className="max-w-[88%] text-sm leading-relaxed text-foreground">{question.title}</p>
@@ -261,7 +271,7 @@ export default function App() {
 
   const inQuestions = step >= 0 && step < QUESTIONS.length;
   const initialMessages = [
-    { role: 'assistant' as const, content: '¡Hola! Soy Fernanda, asistente de Ecoss Lead. Voy a hacerte unas preguntas para conocer cómo funciona tu proceso de ventas por WhatsApp. ¿Comenzamos?' },
+    { role: 'assistant' as const, content: '¡Hola! Soy Fernanda, asistente de Ecoss Lead. Voy a hacerte unas preguntas para conocer cómo funciona tu proceso de ventas por WhatsApp.' },
     ...QUESTIONS.slice(0, QUESTIONS.findIndex((question) => !answers[question.key]) < 0 ? QUESTIONS.length : QUESTIONS.findIndex((question) => !answers[question.key])).flatMap((question) => [
       { role: 'assistant' as const, content: question.title },
       { role: 'user' as const, content: answers[question.key] ?? '' },
