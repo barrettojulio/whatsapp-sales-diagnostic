@@ -157,7 +157,7 @@ function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
           <p className="text-sm font-semibold leading-tight text-foreground">Fernanda</p>
           <p className="text-[13px] leading-5 text-muted-foreground" role="status" aria-live="polite">{discarded ? 'Diagnóstico finalizado' : isTyping ? 'Escribiendo…' : 'En línea'}</p>
         </div>
-        <span className={`h-2 w-2 rounded-full ${isTyping ? 'animate-pulse bg-amber-500' : 'bg-emerald-500'}`} aria-label={isTyping ? 'Fernanda está escribiendo' : 'Fernanda está esperando tu respuesta'} />
+        <span className={`h-2 w-2 rounded-full ${isTyping ? 'animate-pulse bg-amber-500' : 'bg-emerald-500'}`} aria-label={isTyping ? 'Fernanda está escribiendo' : discarded ? 'Diagnóstico finalizado' : 'Fernanda está en línea'} />
       </header>
 
       <div className="zite-chat-scroll flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-8">
