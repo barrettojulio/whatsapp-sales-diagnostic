@@ -125,11 +125,10 @@ function FernandaPresentation({ onStart }: { onStart: () => void }) {
   );
 }
 
-function InitialDiagnosticChat({ step, answers, onSelect, onStart, discarded = false }: {
+function InitialDiagnosticChat({ step, answers, onSelect, discarded = false }: {
   step: number;
   answers: Answers;
   onSelect: (value: string) => void;
-  onStart: () => void;
   discarded?: boolean;
 }) {
   const [feedback, setFeedback] = useState<Record<string, 'like' | 'dislike'>>({});
@@ -280,7 +279,7 @@ export default function App() {
       ) : step === -1 && chatStarted ? (
         <FernandaPresentation onStart={() => setStep(0)} />
       ) : inQuestions || step === DISCARD_STEP ? (
-        <InitialDiagnosticChat step={step} answers={answers} onSelect={select} onStart={() => setStep(0)} discarded={step === DISCARD_STEP} />
+        <InitialDiagnosticChat step={step} answers={answers} onSelect={select} discarded={step === DISCARD_STEP} />
       ) : (
         <main className="mx-auto flex min-h-[100dvh] w-full max-w-5xl flex-col justify-center px-3 py-4 sm:px-6 sm:py-8">
           <AnimatePresence mode="wait">
