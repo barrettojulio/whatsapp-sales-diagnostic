@@ -152,6 +152,7 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
       }
       const all: Msg[] = [...historyBeforeReply, { role: 'assistant', content: r.reply }];
       setMsgs(all);
+      if (r.estadoComercial === 'pendiente') setCompletionStatus('pending');
       if (r.done && perfil) {
         const etapa = r.etapa ?? 1;
         const transcript = all.map((message, index) => {
@@ -518,7 +519,9 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
                   ? <><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />Escribiendo…</>
                   : finished
                     ? completionStatus === 'discarded' ? 'Chat finalizado' : 'Diagnóstico finalizado'
-                    : <><span className="inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />En línea · Esperando respuesta</>}
+                    : completionStatus === 'pending'
+                      ? 'Falta confirmar información'
+                      : <><span className="inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />En línea · Esperando respuesta</>}
             </p>
           </div>
         </div>
