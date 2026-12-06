@@ -1,12 +1,29 @@
 # Ecoss Lead Platform — arquitectura y plan de implementación
 
-> Documento de trabajo para preparar la evolución del diagnóstico actual hacia una plataforma CRM multi-negocio. No autoriza despliegue, migración de datos ni activación de integraciones externas.
+> Documento de trabajo para evolucionar el proyecto hacia una plataforma CRM orientada principalmente a e-commerce, con soporte configurable para negocios de servicios. No autoriza despliegue, migración de datos ni activación de integraciones externas.
 
 ## 1. Decisión de producto
 
-Ecoss Lead será una plataforma multi-tenant. Cada negocio opera dentro de un **espacio de trabajo (workspace)** independiente. El equipo de Ecoss Lead utiliza su propio workspace, igual que lo haría un futuro cliente.
+Ecoss Lead será una plataforma multi-tenant orientada principalmente a **e-commerce y comercios que venden productos físicos por canales digitales** (tienda online, WhatsApp, redes sociales y otros canales). Cada negocio opera dentro de un **espacio de trabajo (workspace)** independiente.
 
-El primer workspace será **Ecoss Lead**. Fernanda será el primer asistente de IA asociado a ese workspace. La arquitectura no debe asumir que existe un único negocio ni que todos los usuarios son administradores globales.
+La experiencia estándar, los módulos, indicadores, ejemplos, automatizaciones y plantillas deben priorizar e-commerce: catálogo y productos, pedidos, clientes, pagos, entregas, recuperación de carritos o ventas pendientes, seguimiento posventa, campañas y conversión. No convertir el producto en un CRM genérico de servicios.
+
+La plataforma también debe admitir negocios de servicios mediante una configuración de tipo de negocio, sin imponer esa experiencia a los demás clientes. El workspace interno **Ecoss Lead** será la excepción inicial: se configurará para servicios porque el usuario propietario está utilizando la plataforma para probar y gestionar su propio proceso comercial de servicios. Esta configuración es propia del workspace y de sus datos; no debe cambiar la experiencia predeterminada de otros usuarios ni contaminar sus métricas, campos, flujos o plantillas.
+
+Los nuevos workspaces deben iniciar con el perfil **E-commerce** por defecto. El perfil **Servicios** solo se activa cuando el propietario lo selecciona o cuando se configura explícitamente para un workspace. Los permisos de usuario y el tipo de negocio son conceptos distintos: no codificar la vertical como una excepción por correo electrónico ni como una condición global de la cuenta.
+
+Fernanda será el primer asistente de IA asociado al workspace Ecoss Lead. La arquitectura no debe asumir que existe un único negocio ni que todos los usuarios son administradores globales.
+
+### Configuración de vertical por workspace
+
+Cada workspace debe tener un `business_type` o configuración equivalente, con valores iniciales `ecommerce` y `services`. La estructura debe permitir incorporar otras verticales más adelante sin rehacer la autorización multi-tenant.
+
+- **E-commerce (predeterminado):** contactos/clientes, catálogo, productos, pedidos, pagos, envíos/entregas, devoluciones, conversaciones comerciales, recuperación de ventas y métricas de conversión/ingresos.
+- **Servicios (workspace Ecoss Lead inicial):** prospectos, oportunidades, etapas comerciales, agenda/citas, asesorías, seguimiento y métricas de conversión del proceso comercial.
+- Los módulos compartidos (contactos, conversaciones, tareas, informes, asistentes y automatizaciones) pueden reutilizar componentes, pero los campos, estados, indicadores y flujos específicos dependen de `business_type`.
+- Los informes deben comparar métricas de la misma vertical. No mezclar pedidos e ingresos de e-commerce con citas, asesorías u oportunidades de servicios.
+- Las plantillas, automatizaciones, prompts y casos de prueba deben etiquetarse por vertical y workspace. No aplicar automáticamente una plantilla de servicios a una tienda online.
+- La selección de vertical debe ser explícita, validada en servidor y persistida en el workspace; nunca inferida solo del nombre, correo o rol del usuario.
 
 ### Objetivos por etapa
 
@@ -22,9 +39,9 @@ La aplicación autenticada debe tener un shell persistente con sidebar, selector
 | Ruta propuesta | Etiqueta | Alcance |
 |---|---|---|
 | `/app` | Inicio | Resumen del workspace, actividad reciente, tareas pendientes y accesos rápidos. |
-| `/app/contactos` | Contactos y prospectos | Lista, búsqueda, filtros, detalle y seguimiento. Reutilizar los leads/clientes actuales sin duplicarlos. |
+| `/app/contactos` | Clientes y contactos | En e-commerce: clientes, historial de pedidos y seguimiento. En servicios: prospectos y oportunidades. Reutilizar registros actuales sin duplicarlos. |
 | `/app/conversaciones` | Conversaciones | Bandeja unificada futura. Por ahora, historial disponible del diagnóstico y estado de preparación. No inventar conversaciones ni permitir envío de mensajes. |
-| `/app/agenda` | Agenda | Reutilizar la lógica de citas existente. Diferenciar citas reales de pruebas. |
+| `/app/agenda` | Agenda | En servicios: citas y asesorías. En e-commerce: tareas y seguimiento operativo; no imponer agenda de citas como módulo central. Diferenciar datos reales de pruebas. |
 | `/app/informes` | Informes | Métricas derivadas de datos existentes; mostrar estados vacíos cuando no haya datos. |
 
 ### Inteligencia artificial
@@ -50,7 +67,7 @@ El aislamiento se implementa en servidor y base de datos. Ocultar opciones en el
 
 ### Entidades nuevas
 
-- **workspaces:** id UUID, name, slug único, status, created_at, created_by.
+- **workspaces:** id UUID, name, slug único, `business_type` (ecommerce/services), configuración de vertical, status, created_at, created_by.
 - **workspace_members:** workspace_id, user_id, role, status, joined_at. Restricción única workspace_id + user_id.
 - **assistants:** id, workspace_id, name, description, avatar, status, created_at, updated_at.
 - **assistant_versions:** id, workspace_id, assistant_id, version_number, instructions, model_provider, model_id, model_parameters JSONB, behavior JSONB, flow_config JSONB, status (draft/published/archived), created_by, created_at, published_at.
@@ -164,6 +181,8 @@ Antes de activar Meta/WhatsApp se necesitarán:
 ### Etapa A — Fundamentos de navegación
 - Shell autenticado y responsive.
 - Selector de workspace (inicialmente solo Ecoss Lead).
+- Configuración de vertical por workspace; Ecoss Lead en Servicios y perfil predeterminado de nuevos workspaces en E-commerce.
+- Navegación y módulos priorizados para e-commerce, con módulos/campos de servicios activados solo en workspaces configurados para esa vertical.
 - Rutas y navegación.
 - Reubicar la pantalla CRM existente bajo el shell sin alterar sus operaciones.
 - Pantallas placeholder claramente identificadas como “En preparación”.
@@ -193,7 +212,9 @@ Antes de activar Meta/WhatsApp se necesitarán:
 ## 10. Criterios de aceptación y pruebas
 
 - El diagnóstico público actual conserva rutas y comportamiento.
-- El usuario autorizado puede entrar y seleccionar el workspace Ecoss Lead.
+- El usuario autorizado puede entrar y seleccionar el workspace Ecoss Lead, configurado como Servicios.
+- Un workspace nuevo adopta E-commerce por defecto; un workspace de Servicios no altera la experiencia de otros workspaces.
+- Los campos, automatizaciones e informes respetan la vertical y no mezclan métricas de e-commerce con servicios.
 - Un usuario sin membresía no puede acceder al workspace.
 - Dos workspaces de prueba no pueden leer, modificar ni asociar datos entre sí.
 - Los roles agent/viewer no pueden editar asistentes ni publicar configuraciones.
@@ -207,4 +228,4 @@ Antes de activar Meta/WhatsApp se necesitarán:
 
 ## 11. Instrucción de implementación para Lovable
 
-Antes de escribir código, inspecciona el repositorio y el esquema real de Supabase/Lovable Cloud. Respeta `AGENTS.md`: no edites archivos generados ni migraciones administradas por Lovable desde GitHub. Presenta primero las diferencias del esquema y el plan de migración. Implementa la Etapa A sin cambiar el flujo público; luego solicita aprobación para cambios de base de datos de la Etapa B. No crees datos falsos para rellenar dashboards. No publiques automáticamente. Al terminar cada etapa informa archivos, rutas, tablas/políticas modificadas, pruebas ejecutadas y limitaciones.
+Antes de escribir código, inspecciona el repositorio y el esquema real de Supabase/Lovable Cloud. Respeta `AGENTS.md`: no edites archivos generados ni migraciones administradas por Lovable desde GitHub. Presenta primero las diferencias del esquema y el plan de migración. Diseña la experiencia estándar para e-commerce y configura únicamente el workspace Ecoss Lead como Servicios. No uses una excepción global por usuario/correo para cambiar la vertical de otros workspaces. Implementa la Etapa A sin cambiar el flujo público; luego solicita aprobación para cambios de base de datos de la Etapa B. No crees datos falsos para rellenar dashboards. No publiques automáticamente. Al terminar cada etapa informa archivos, rutas, tablas/políticas modificadas, pruebas ejecutadas y limitaciones.
