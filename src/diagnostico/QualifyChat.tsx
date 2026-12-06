@@ -142,9 +142,8 @@ export default function QualifyChat({ initialContext, onDone, formAnswers, initi
         token: effectiveToken,
         userResponse,
       } });
-      // Mantiene el indicador visible el tiempo suficiente para que la conversación
-      // se sienta natural, ajustando ligeramente la pausa a la longitud de la respuesta.
-      const responseDelay = Math.min(5000, 2000 + Math.min(3000, r.reply.length * 22));
+      // Pausa breve para evitar una respuesta instantánea sin prolongar la espera.
+      const responseDelay = Math.min(1500, 500 + Math.min(1000, r.reply.length * 5));
       await new Promise((resolve) => window.setTimeout(resolve, responseDelay));
       let perfil: QualificationProfile | undefined;
       if (r.done) {
