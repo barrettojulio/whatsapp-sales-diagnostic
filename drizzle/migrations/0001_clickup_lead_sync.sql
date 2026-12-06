@@ -1,0 +1,2 @@
+ALTER TABLE public.diagnosticos_whatsapp ADD COLUMN clickup_task_id text, ADD COLUMN clickup_sync_error text, ADD COLUMN clickup_sync_started_at timestamptz, ADD COLUMN clickup_booking_details jsonb;
+COMMENT ON COLUMN public.diagnosticos_whatsapp.clickup_task_id IS 'Task in ClickUp Ventas; written by validated server workflows.';

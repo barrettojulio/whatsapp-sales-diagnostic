@@ -1,6 +1,7 @@
 import { z } from 'zod/v3';
 import { createServerFn } from '@tanstack/react-start';
 import { zite } from '@/lib/zite-db.server';
+import { syncLeadToClickUp } from '@/lib/clickup.server';
 import {
   freeSlots,
   getAppointmentSyncPatch,
@@ -145,5 +146,6 @@ export const bookSlot = createServerFn({ method: 'POST' })
     if (!calendarEventId) {
       throw new Error('No pude renovar el identificador de la pre-reserva anterior. Actualiza la agenda e inténtalo de nuevo.');
     }
+    await syncLeadToClickUp(rec.id, { start, expiresAt: new Date(holdExpiresAt).toISOString(), paymentMethod: input.paymentMethod });
     return { success: true, start, expiresAt: new Date(holdExpiresAt).toISOString(), paymentMethod: input.paymentMethod };
   });

@@ -2,6 +2,7 @@ import { z } from 'zod/v3';
 import { createServerFn } from '@tanstack/react-start';
 import { requireCrmAdmin } from '@/lib/crm-auth';
 import { zite } from '@/lib/zite-db.server';
+import { syncLeadToClickUp } from '@/lib/clickup.server';
 import {
   CONFIRMED_DIAGNOSIS_TYPE,
   getAppointmentSyncPatch,
@@ -117,5 +118,6 @@ export const confirmPayment = createServerFn({ method: 'POST' }).middleware([req
       throw error;
     }
 
+    await syncLeadToClickUp(lead.id, { start, paid: true, joinUrl: meeting.joinUrl });
     return { success: true, start, joinUrl: meeting.joinUrl };
   });

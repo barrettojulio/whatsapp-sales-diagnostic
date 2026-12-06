@@ -5,7 +5,12 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 
 export const Route = createFileRoute('/auth')({
-  head: () => ({ meta: [{ title: 'Ingresar al CRM – Ecoss Lead' }, { name: 'robots', content: 'noindex' }] }),
+  head: () => ({ meta: [{ title: 'Ingresar al CRM – Ecoss Lead' }, { name: 'robots', content: 'noindex' },
+    { name: 'description', content: 'Acceso del equipo comercial de Ecoss Lead al seguimiento de leads.' },
+    { property: 'og:title', content: 'Ingresar al CRM – Ecoss Lead' },
+    { property: 'og:description', content: 'Acceso del equipo comercial al CRM de Ecoss Lead.' },
+    { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' },
+  ] }),
   component: AuthPage,
 });
 

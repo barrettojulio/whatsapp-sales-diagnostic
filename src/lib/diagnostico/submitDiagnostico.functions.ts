@@ -1,10 +1,7 @@
 import { z } from 'zod/v3';
 import { createServerFn } from '@tanstack/react-start';
 import { zite } from '@/lib/zite-db.server';
-import { Email } from '@/lib/email.server';
-
-const NOTIFY_TO = 'ecosslead@gmail.com';
-const esc = (s?: string) => (s ?? '—').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+import { syncLeadToClickUp } from '@/lib/clickup.server';
 
 export const submitDiagnostico = createServerFn({ method: 'POST' })
   .inputValidator((d: unknown) => (z.object({
@@ -93,6 +90,7 @@ export const submitDiagnostico = createServerFn({ method: 'POST' })
     if (existingLeadId) {
       const existingLead = await zite.diagnosticosWhatsApp.findOne({ id: existingLeadId });
       if (!existingLead) throw new Error('La sesión tiene un lead vinculado que no se pudo recuperar.');
+      await syncLeadToClickUp(existingLeadId);
       return { success: true, id: existingLeadId, estadoComercial: 'proceso_confirmado' as const };
     }
 
@@ -180,18 +178,8 @@ export const submitDiagnostico = createServerFn({ method: 'POST' })
       throw new Error('Este diagnóstico ya fue registrado previamente.');
     }
 
-    // 12. Enviar notificación por correo (no bloqueante)
-    if (etapaDeCompra >= 4 && input.correo) {
-      await Email.send({
-        to: NOTIFY_TO,
-        subject: `🔥 Lead etapa ${etapaDeCompra}: ${input.nombresCompletos ?? 'Sin nombre'}`,
-        html: `<h2>Nuevo lead caliente (etapa ${etapaDeCompra}/5)</h2>
-<p><b>Nombre:</b> ${esc(input.nombresCompletos)}<br><b>WhatsApp:</b> ${esc(input.whatsApp)}<br><b>Correo:</b> ${esc(input.correo)}<br><b>Ciudad:</b> ${esc(input.ciudad)}<br><b>Origen:</b> ${esc(input.origen)}</p>
-<h3>Resumen</h3><p>${esc(resumenDelLead).replace(/\n/g, '<br>')}</p>
-<h3>Respuestas</h3><p>Tipo de WhatsApp: ${esc(storedResponses.tipoDeWhatsApp)}<br>Cómo muestra productos: ${esc(storedResponses.comoMuestraProductos)}<br>Gestión: ${esc(storedResponses.gestionDeConversaciones)}<br>Publicidad: ${esc(storedResponses.inversionEnPublicidad)}<br>Disposición: ${esc(storedResponses.disposicionAInvertir)}</p>
-${input.whatsApp ? `<p><a href="https://wa.me/${input.whatsApp.replace(/\D/g, '')}">Escribirle por WhatsApp</a></p>` : ''}`,
-      }).catch((e) => console.error('Aviso por correo falló:', JSON.stringify({ name: e instanceof Error ? e.name : 'UnknownError' })));
-    }
+    // ClickUp replaces the Gmail notification; provider failures never discard the lead.
+    await syncLeadToClickUp(rec.id);
 
     return { success: true, id: rec.id, estadoComercial: 'proceso_confirmado' as const };
   });

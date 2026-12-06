@@ -4,6 +4,7 @@ import { requireCrmAdmin } from '@/lib/crm-auth';
 import { zite } from '@/lib/zite-db.server';
 
 const lead = z.object({
+  clickupTaskId: z.string().optional(), clickupSyncError: z.string().optional(),
   id: z.string(), numero: z.number().optional(), fecha: z.string().optional(),
   nombresCompletos: z.string().optional(), nombreNegocio: z.string().optional(), whatsApp: z.string().optional(), correo: z.string().optional(), ciudad: z.string().optional(),
   etapaDeCompra: z.number().optional(), califica: z.boolean().optional(), contactado: z.boolean().optional(),

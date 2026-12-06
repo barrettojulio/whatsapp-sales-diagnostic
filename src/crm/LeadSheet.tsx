@@ -14,6 +14,8 @@ import { fromDateOnly, toDateOnly } from './utils';
 import type { ListLeadsOutputType } from '@/lib/crm/listLeads.functions';
 import { getPendingBooking, type GetPendingBookingOutputType } from '@/lib/crm/getPendingBooking.functions';
 import { confirmPayment } from '@/lib/crm/confirmPayment.functions';
+import { syncClickUp } from '@/lib/crm/syncClickUp.functions';
+import { useServerFn } from '@tanstack/react-start';
 
 export type Lead = ListLeadsOutputType['leads'][0];
 
@@ -43,6 +45,8 @@ export default function LeadSheet({ lead, onClose, onUpdate, onDelete, activityK
   const [bookingSynchronized, setBookingSynchronized] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [syncingClickUp, setSyncingClickUp] = useState(false);
+  const syncClickUpFn = useServerFn(syncClickUp);
 
   useEffect(() => {
     if (!lead) return;
@@ -100,6 +104,21 @@ export default function LeadSheet({ lead, onClose, onUpdate, onDelete, activityK
             </div>
           </SheetHeader>
           <div className="mt-4 space-y-4">
+            <Section title="ClickUp">
+              {lead.clickupTaskId && <a className="text-sm text-primary underline" href={`https://app.clickup.com/t/${lead.clickupTaskId}`} target="_blank" rel="noopener noreferrer">Abrir en Ventas</a>}
+              {lead.clickupSyncError && <p role="alert" className="text-sm text-destructive">{lead.clickupSyncError}</p>}
+              <Button variant="outline" disabled={syncingClickUp} onClick={async () => {
+                setSyncingClickUp(true);
+                try {
+                  const result = await syncClickUpFn({ data: { leadId: lead.id } });
+                  if (result.synced) { toast.success('Lead actualizado en ClickUp.'); onBookingConfirmed(); }
+                  else toast.error('La sincronización sigue pendiente. Inténtalo nuevamente.');
+                } catch { toast.error('No pude sincronizar el lead con ClickUp.'); }
+                finally { setSyncingClickUp(false); }
+              }}>
+                {syncingClickUp && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Sincronizar ClickUp
+              </Button>
+            </Section>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="space-y-1"><p className="text-xs text-muted-foreground">Etapa</p>
                 <Select value={lead.etapaCrm} onValueChange={(v) => onUpdate(lead, { etapaCrm: v })}><SelectTrigger><SelectValue /></SelectTrigger>

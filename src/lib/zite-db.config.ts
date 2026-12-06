@@ -3,6 +3,9 @@ export const TABLES = {
  "diagnosticosWhatsApp": {
   "table": "diagnosticos_whatsapp",
   "cols": {
+   "clickupTaskId": "clickup_task_id",
+   "clickupSyncError": "clickup_sync_error",
+   "clickupBookingDetails": "clickup_booking_details",
    "numero": "numero",
    "fecha": "fecha",
    "vendePorWhatsApp": "vende_por_whats_app",

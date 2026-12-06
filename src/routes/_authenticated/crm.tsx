@@ -5,6 +5,14 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 
 export const Route = createFileRoute('/_authenticated/crm')({
+  head: () => ({ meta: [
+    { title: 'Seguimiento de leads | CRM Ecoss Lead' },
+    { name: 'description', content: 'Gestiona diagnósticos comerciales, pagos y citas de Ecoss Lead.' },
+    { property: 'og:title', content: 'Seguimiento de leads | CRM Ecoss Lead' },
+    { property: 'og:description', content: 'Gestión comercial de diagnósticos y citas de Ecoss Lead.' },
+    { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' },
+    { name: 'robots', content: 'noindex' },
+  ] }),
   beforeLoad: async () => {
     await assertCrmAccess();
   },

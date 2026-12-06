@@ -106,6 +106,10 @@ export type Database = {
           califica: boolean | null
           cita_agendada: string | null
           ciudad: string | null
+          clickup_booking_details: Json | null
+          clickup_sync_error: string | null
+          clickup_sync_started_at: string | null
+          clickup_task_id: string | null
           comentarios_adicionales: string | null
           como_muestra_productos: string | null
           conoce_su_costo_por_compra: string | null
@@ -149,6 +153,10 @@ export type Database = {
           califica?: boolean | null
           cita_agendada?: string | null
           ciudad?: string | null
+          clickup_booking_details?: Json | null
+          clickup_sync_error?: string | null
+          clickup_sync_started_at?: string | null
+          clickup_task_id?: string | null
           comentarios_adicionales?: string | null
           como_muestra_productos?: string | null
           conoce_su_costo_por_compra?: string | null
@@ -191,6 +199,10 @@ export type Database = {
           califica?: boolean | null
           cita_agendada?: string | null
           ciudad?: string | null
+          clickup_booking_details?: Json | null
+          clickup_sync_error?: string | null
+          clickup_sync_started_at?: string | null
+          clickup_task_id?: string | null
           comentarios_adicionales?: string | null
           como_muestra_productos?: string | null
           conoce_su_costo_por_compra?: string | null

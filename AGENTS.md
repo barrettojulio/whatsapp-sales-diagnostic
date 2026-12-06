@@ -32,3 +32,4 @@ use the editor.
 - TypeScript strictness: exactOptionalPropertyTypes, noUncheckedIndexedAccess, noPropertyAccessFromIndexSignature and noImplicitReturns are off because the code ported from Zite was written without them.
 - Abuse limits on the public diagnostic: daily session cap in createSession and pending-hold caps (one per WhatsApp, global max) in bookSlot; the diagnostic stays public by design.
 - CRM routes live under src/routes/_authenticated/ (ssr:false session gate, redirect to /auth with Google sign-in); /crm additionally runs assertCrmAccess for the admin role.
+- ClickUp lead writes run in a server-only helper after session/admin validation, with a persisted task identity and lease; retry synchronization without recreating bookings or payments.
