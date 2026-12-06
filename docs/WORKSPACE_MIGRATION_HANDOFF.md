@@ -211,3 +211,44 @@ La etapa no se considera terminada hasta que Lovable entregue:
 - lista de archivos modificados y riesgos pendientes.
 
 No publicar a producción sin aprobación explícita.
+
+## 11. Hallazgos de código que condicionan la migración
+
+Inspección adicional de `src/lib/zite-db.config.ts`, `src/lib/zite-db.server.ts`, `src/lib/crm-auth.ts`, `src/integrations/supabase/auth-middleware.ts`, `createSession.functions.ts` y `submitDiagnostico.functions.ts`:
+
+### 11.1 Mapa real de persistencia
+
+- `diagnosticosWhatsApp` → `diagnosticos_whatsapp`.
+- `sesionesDeDiagnostico` → `sesiones_de_diagnostico`.
+- `clientes` → `clientes`; la relación con diagnósticos se guarda en `clientes.leads_ids`.
+- `actividadLeads` → `actividad_leads`; la relación usa `lead_ids`.
+- La columna lógica `criterioDisposicionAInvertir` se mapea a la columna histórica `criterio_presupuesto_usd200`. No renombrar ni eliminar sin una migración compatible del adaptador.
+- El nombre comercial capturado por Fernanda se guarda en `clientes.negocio`; no asumir que existe `diagnosticos_whatsapp.nombre_del_negocio` sin volver a comprobar el esquema y el código desplegado.
+
+### 11.2 El adaptador actual no aplica aislamiento por workspace
+
+`src/lib/zite-db.server.ts` consulta y modifica las tablas mediante `supabaseAdmin`. No filtra por `workspace_id` ni valida membresía; las funciones que lo consumen dependen de la validación de negocio de cada endpoint. Por tanto, añadir la columna `workspace_id` por sí solo NO crea aislamiento multi-tenant.
+
+Antes de habilitar un segundo workspace o permitir usuarios externos:
+- Crear un contexto de workspace confiable en servidor.
+- Validar la membresía en cada función autenticada.
+- Añadir filtros de workspace a cada consulta y escritura.
+- Revisar especialmente `findOne`, `findAll`, `update`, `delete` y las consultas inversas de `attachInverse`.
+- Evitar que un ID de registro de otro workspace pueda recuperarse o modificarse aunque el cliente conozca el UUID.
+- Mantener los endpoints públicos del diagnóstico separados del CRM autenticado. Su autorización actual se basa en token aleatorio de sesión y reglas de negocio, no en membresía de usuario.
+
+No cambiar globalmente el adaptador para exigir sesión de usuario: el diagnóstico público de Fernanda crea y recupera sesiones sin login. Implementar un contexto explícito que diferencie el flujo público de diagnóstico (workspace Ecoss Lead fijo del lado servidor) de las operaciones autenticadas del CRM (workspace validado por membresía).
+
+### 11.3 Restricción de CRM actual
+
+`src/lib/crm-auth.ts` comprueba el email exacto `ecosslead@gmail.com` y el RPC `has_role` con rol `admin`. `requireSupabaseAuth` valida JWT y obtiene el `userId`. No reemplazar esta puerta hasta que el nuevo helper de membresía esté probado en todas las funciones CRM.
+
+### 11.4 Reglas para endpoints públicos
+
+- `createSession.functions.ts` crea sesiones mediante el cliente admin y aplica un límite global de sesiones activas/recientes. No debe confiar en un `workspace_id` enviado por navegador.
+- `submitDiagnostico.functions.ts` valida token, expiración, estado, calificación y datos confirmados antes de crear cliente/diagnóstico. Mantener estas validaciones y la idempotencia.
+- Las sesiones y leads originados por la página pública actual deben asignarse al workspace Ecoss Lead desde el servidor, sin permitir que el usuario anónimo elija un tenant.
+- Mantener la política de abuso/rate limiting y la expiración de sesiones; no hacer públicas las tablas para resolver la escritura de formularios.
+- Probar reanudación de sesión, doble envío, reservas pendientes y confirmadas tras añadir el tenant scope.
+
+Estos puntos son bloqueantes para activar workspaces de terceros. La primera migración de base de datos puede ser aditiva, pero no se debe dar acceso a nuevos usuarios hasta completar la migración del adaptador y de todas las funciones.
