@@ -527,7 +527,7 @@ export const qualifyChat = createServerFn({ method: 'POST' })
       }
 
       let assistantReply = keepFirstQuestion(progress.data.reply);
-      const prematureClosing = /diagnóstico inicial (?:está listo|lo estoy preparando)|panorama claro para armar tu diagnóstico|información suficiente para armar/i.test(progress.data.reply);
+      const prematureClosing = /(?:diagn[oó]stico inicial|diagn[oó]stico comercial).{0,100}(?:est[aá] listo|listo para|te lo presento|a continuaci[oó]n|ya tengo lo necesario)|(?:ya tengo lo necesario|tengo la informaci[oó]n suficiente).{0,100}(?:diagn[oó]stico|presento)|panorama claro para armar tu diagn[oó]stico|informaci[oó]n suficiente para armar/i.test(progress.data.reply);
       if (prematureClosing) {
         const asked = (pattern: RegExp) => allMessages.some((message) => message.role === 'assistant' && pattern.test(message.content));
         const formDisposition = String(storedResponses.disposicionAInvertir ?? '').toLowerCase();
@@ -536,7 +536,7 @@ export const qualifyChat = createServerFn({ method: 'POST' })
           assistantReply = 'Si el costo está dentro de tu presupuesto, ¿estarías dispuesto a invertir?';
         } else if (!asked(/principal dificultad|qué.*cuesta|qué problema/i)) {
           assistantReply = '¿Cuál es la principal dificultad que tienes actualmente al atender y cerrar ventas?';
-        } else if (!asked(/seguimiento|retomas|vuelves a escribir/i)) {
+        } else if (!asked(/seguimiento|retomas|vuelves a escribir|personas que preguntan.*(?:no compran|finalmente no compran)|quienes preguntan.*no compran/i)) {
           assistantReply = '¿Qué haces con las personas que preguntan por un producto y finalmente no compran?';
         } else if (!asked(/cuántas.*(consultas|preguntas)|volumen.*consultas/i)) {
           assistantReply = '¿Cuántas consultas recibes aproximadamente por semana?';
@@ -697,6 +697,69 @@ export const qualifyChat = createServerFn({ method: 'POST' })
       : califica
         ? immediateUrgency ? 5 : 4
         : confirmedCriteriaCount >= 3 ? 3 : confirmedCriteriaCount >= 1 ? 2 : 1;
+    if (estadoComercial === 'pendiente') {
+      const wasAsked = (pattern: RegExp) => allMessages.some(
+        (message) => message.role === 'assistant' && pattern.test(message.content),
+      );
+      let pendingQuestion = '¿Qué productos físicos vendes actualmente y cómo los comercializas por internet?';
+      if (criteria.problemaComercial === 'pendiente') {
+        pendingQuestion = wasAsked(/principal dificultad|qué.*cuesta.*(?:atender|ventas)|problema.*(?:ventas|atender|cerrar)/i)
+          ? 'De lo que me contaste, ¿qué parte del proceso comercial te genera hoy la mayor dificultad?'
+          : '¿Cuál es la principal dificultad que tienes actualmente al atender y cerrar ventas?';
+      } else if (criteria.disposicionAInvertir === 'pendiente') {
+        pendingQuestion = wasAsked(/estarías abierto a invertir|estarías dispuesto a invertir|considerarías invertir/i)
+          ? 'Para confirmar este punto: si el costo está dentro de tu presupuesto, ¿estarías dispuesto a invertir?'
+          : 'Si el costo está dentro de tu presupuesto, ¿estarías dispuesto a invertir?';
+      } else if (criteria.autoridad === 'pendiente') {
+        pendingQuestion = wasAsked(/quién.*(?:decide|aprueba)|quien.*(?:decide|aprueba)|quién toma la decisión/i)
+          ? '¿La persona que debe aprobar esta inversión puede participar en la evaluación comercial?'
+          : '¿Quién toma la decisión de implementar mejoras comerciales en tu negocio?';
+      } else if (criteria.urgencia === 'pendiente') {
+        pendingQuestion = wasAsked(/en qué plazo|cuándo.*(?:resolver|solucionar)|qué tan pronto|prioridad/i)
+          ? '¿Te gustaría resolver esta dificultad esta semana, durante el mes o más adelante?'
+          : '¿En qué plazo te gustaría resolver esta dificultad?';
+      } else if (criteria.sector === 'pendiente') {
+        pendingQuestion = '¿Qué productos físicos vendes y actualmente los vendes por internet o quieres empezar a hacerlo?';
+      }
+
+      const pendingReply = pendingQuestion;
+      const pendingHistory = JSON.stringify([...allMessages, { role: 'assistant', content: pendingReply }]);
+      const pendingResponses = JSON.stringify({
+        ...storedResponses,
+        memoriaDiagnostico: memory,
+        criteriosCalificacion: criteria,
+        estadoComercial: 'pendiente',
+        tokenUsage,
+        etapa: etapaDeCompra,
+        perfil: profile,
+        conversacionDelChat: pendingHistory,
+      });
+      await zite.sesionesDeDiagnostico.update({
+        id: session.id,
+        record: {
+          historialDeConversacion: pendingHistory,
+          respuestasDelUsuario: pendingResponses,
+          estado: 'En proceso',
+          calificada: false,
+          criterioSectorElegible: criteria.sector === 'confirmado',
+          criterioProblemaComercial: criteria.problemaComercial === 'confirmado',
+          criterioDisposicionAInvertir: criteria.disposicionAInvertir === 'confirmado',
+          criterioAutoridadDeDecision: criteria.autoridad === 'confirmado',
+          criterioUrgencia: criteria.urgencia === 'confirmado',
+        },
+      });
+      return {
+        reply: pendingReply,
+        done: false,
+        sessionId: session.id,
+        token: session.tokenDeSesion,
+        etapa: etapaDeCompra,
+        califica: false,
+        criterios: criteria,
+        estadoComercial: 'pendiente',
+      };
+    }
+
     const reply = estadoComercial === 'calificado'
       ? 'Tu negocio cumple las condiciones para recibir el diagnóstico inicial. Antes de prepararlo, necesito confirmar tres datos. Te los pediré uno por uno.'
       : estadoComercial === 'pendiente'
