@@ -229,3 +229,9 @@ Antes de activar Meta/WhatsApp se necesitarán:
 ## 11. Instrucción de implementación para Lovable
 
 Antes de escribir código, inspecciona el repositorio y el esquema real de Supabase/Lovable Cloud. Respeta `AGENTS.md`: no edites archivos generados ni migraciones administradas por Lovable desde GitHub. Presenta primero las diferencias del esquema y el plan de migración. Diseña la experiencia estándar para e-commerce y configura únicamente el workspace Ecoss Lead como Servicios. No uses una excepción global por usuario/correo para cambiar la vertical de otros workspaces. Implementa la Etapa A sin cambiar el flujo público; luego solicita aprobación para cambios de base de datos de la Etapa B. No crees datos falsos para rellenar dashboards. No publiques automáticamente. Al terminar cada etapa informa archivos, rutas, tablas/políticas modificadas, pruebas ejecutadas y limitaciones.
+
+## 12. Paquete de implementación multi-workspace
+
+La especificación ejecutable por etapas, inventario de tablas legacy, diseño de `workspaces` / `workspace_members`, estrategia de backfill, matriz de roles, criterios RLS y pruebas de aceptación está en [docs/WORKSPACE_MIGRATION_HANDOFF.md](docs/WORKSPACE_MIGRATION_HANDOFF.md).
+
+Ese documento complementa esta arquitectura y es la referencia operativa para la primera migración. Debe respetarse `AGENTS.md`: Lovable administra el esquema, migraciones y tipos generados. No crear migraciones manuales desde GitHub. La primera etapa solo prepara la pertenencia y el aislamiento por workspace; catálogo, pedidos, asistentes, automatizaciones y canales se implementan después de validar la seguridad multi-tenant.
