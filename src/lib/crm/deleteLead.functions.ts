@@ -56,7 +56,13 @@ export const deleteLead = createServerFn({ method: 'POST' }).middleware([require
     }
 
     const uniqueMeetingIds = new Set(meetingIds.filter((meetingId): meetingId is string => meetingId !== null));
-    await Promise.all([...uniqueMeetingIds].map(deleteZoomMeeting));
+    await Promise.all([...uniqueMeetingIds].map(async (meetingId) => {
+      try {
+        await deleteZoomMeeting(meetingId);
+      } catch (error) {
+        console.warn(`No se pudo eliminar la reunión de Zoom ${meetingId}:`, error);
+      }
+    }));
     await Promise.all(events.map(async (event) => {
       try {
         await calendar.events.delete({
